@@ -1,0 +1,16 @@
+---
+title: "`mlabeledtr` (binary)"
+layout: function
+function-name: mlabeledtr
+function-type: binary
+---
+
+[[mlabeledtr]]
+== mlabeledtr
+
+=== UnicodeMath
+
+[source,unicodemath]
+----
+𝑑 #[2]
+----

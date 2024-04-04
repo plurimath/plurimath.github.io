@@ -1,0 +1,16 @@
+---
+title: "`intent` (binary)"
+layout: function
+function-name: intent
+function-type: binary
+---
+
+[[intent]]
+== intent
+
+=== UnicodeMath
+
+[source,unicodemath]
+----
+ⓘ("d" 𝑑)
+----
