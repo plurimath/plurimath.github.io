@@ -6,6 +6,7 @@ import { converter, renderPreview, capitalize, inputTimeouts, flashMessage } fro
   document.addEventListener("DOMContentLoaded", demoConvert);
   document.querySelector("#swap-button").addEventListener("click", swapInputOutput)
   document.querySelector("#engine-toggle").addEventListener("change", updateEngineName);
+  document.querySelector("#inline-toggle").addEventListener("change", updateDisplayState);
   document.querySelector("#from").addEventListener("input", function(event) {
     if (document.querySelector("#fromfmt").value == "latex"){
       updateSpecialCharacters(event);
@@ -78,6 +79,16 @@ function updateEngineName() {
   const engineNameElement = document.querySelector("#toggle-state")
   engineNameElement.innerHTML = isDemoEngineMathJax() ? "MathJax" : "Browser native"
   changeDemoEngine();
+}
+
+function updateDisplayState() {
+  const displayStateElement = document.querySelector("#inline-state")
+  displayStateElement.innerHTML = isPreviewInline() ? "Inline" : "Block"
+  demoConvert();
+}
+
+function isPreviewInline() {
+  return document.getElementById("inline-toggle").checked
 }
 
 function demoEngine(returnBoolean = false) {
