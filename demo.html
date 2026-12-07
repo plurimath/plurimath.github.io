@@ -165,11 +165,13 @@ description: Demo.
       transition: all 0.25s ease-out;
     }
 
-    #engine-toggle:checked+.toggle {
+    #engine-toggle:checked+.toggle,
+    #inline-toggle:checked+.toggle {
       background-color: #6e31ed;
     }
 
-    #engine-toggle:checked+.toggle::after {
+    #engine-toggle:checked+.toggle::after,
+    #inline-toggle:checked+.toggle::after {
       transform: translateX(24px);
     }
 
@@ -327,6 +329,13 @@ description: Demo.
           <label for="engine-toggle" class="toggle"></label>
           <div id="cb-label">
             <span id="toggle-state">MathJax</span>
+          </div>
+        </div>
+        <div class="engine-toggler">
+          <input id="inline-toggle" type="checkbox" class="hide-me">
+          <label for="inline-toggle" class="toggle"></label>
+          <div id="cb-label">
+            <span id="inline-state">Block</span>
           </div>
         </div>
       </div>
