@@ -5,7 +5,10 @@ const license = await readFile("javascript/plurimath-ts/LICENSE", "utf8");
 
 await build({
   stdin: {
-    contents: 'export { default } from "./javascript/plurimath-ts/src/index.ts";',
+    contents: [
+      'export { default } from "./javascript/plurimath-ts/src/index.ts";',
+      'export { toMathml } from "./javascript/plurimath-ts/src/formats/mathml/index.ts";',
+    ].join("\n"),
     resolveDir: process.cwd(),
     sourcefile: "website-converter.js",
   },

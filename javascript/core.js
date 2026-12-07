@@ -1,4 +1,4 @@
-import Plurimath from "./plurimath.js";
+import Plurimath, { toMathml } from "./plurimath.js";
 
 function Initialize() {
   document.addEventListener("DOMContentLoaded", convert);
@@ -85,7 +85,7 @@ function converter(from_fmt, mathmlEngine = currentEngine) {
   if(from.value.trim() == "") return;
 
   const pm = new Plurimath(from.value, from_fmt);
-  const mathml = pm.toMathml();
+  const mathml = previewMathml(pm);
   const mathml_intent = intent_box?.parentElement?.style?.display == "block" && intent_box.checked 
 
   const output = pm["to"+tofmt](mathml_intent);
@@ -96,6 +96,16 @@ function converter(from_fmt, mathmlEngine = currentEngine) {
   math_tree.value = tree;
   renderPreview(mathmlEngine());
   return [from, pm]
+}
+
+// The converter writes every formula as a display equation. The inline
+// preview is the same formula in text style, laid out on the line, which is
+// what `displaystyle="false"` and a non-block `display` ask of a renderer.
+function previewMathml(pm) {
+  if (!document.getElementById("inline-toggle")?.checked) return pm.toMathml();
+
+  return toMathml(pm.data, { displayStyle: false })
+    .replace('display="block"', 'display="inline"');
 }
 
 function currentEngine() {
