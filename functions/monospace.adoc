@@ -26,12 +26,10 @@ mathtt(x)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mstyle mathvariant="monospace">
-      <mi>x</mi>
-    </mstyle>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow mathvariant="monospace">
+    <mi>x</mi>
+  </mrow>
 </math>
 ----
 
