@@ -26,13 +26,11 @@ ubrace(x)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <munder>
-      <mi>x</mi>
-      <mo>&#x23df;</mo>
-    </munder>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <munder>
+    <mi>x</mi>
+    <mo>&#x23df;</mo>
+  </munder>
 </math>
 ----
 

@@ -26,14 +26,12 @@ x mod y
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mrow>
-      <mi>x</mi>
-      <mi>mod</mi>
-      <mi>y</mi>
-    </mrow>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow>
+    <mi>x</mi>
+    <mi>mod</mi>
+    <mi>y</mi>
+  </mrow>
 </math>
 ----
 

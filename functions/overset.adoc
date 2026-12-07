@@ -26,13 +26,11 @@ overset(x)(y)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mover>
-      <mi>y</mi>
-      <mi>x</mi>
-    </mover>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mover>
+    <mi>y</mi>
+    <mi>x</mi>
+  </mover>
 </math>
 ----
 

@@ -26,17 +26,15 @@ oint_(x)^(y) z
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mrow>
-      <msubsup>
-        <mo>&#x222e;</mo>
-        <mi>x</mi>
-        <mi>y</mi>
-      </msubsup>
-      <mi>z</mi>
-    </mrow>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow>
+    <msubsup>
+      <mo>&#x222e;</mo>
+      <mi>x</mi>
+      <mi>y</mi>
+    </msubsup>
+    <mi>z</mi>
+  </mrow>
 </math>
 ----
 
@@ -50,8 +48,8 @@ oint_(x)^(y) z
       <m:naryPr>
         <m:chr m:val="∮"/>
         <m:limLoc m:val="subSup"/>
-        <m:subHide m:val="0"/>
-        <m:supHide m:val="0"/>
+        <m:subHide m:val="off"/>
+        <m:supHide m:val="off"/>
       </m:naryPr>
       <m:sub>
         <m:r>
