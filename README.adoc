@@ -49,6 +49,10 @@ The playground uses the native TypeScript converter from the pinned
 `javascript/plurimath-ts` submodule. It does not require an npm release or Opal.
 Rebuild with `npm run build:converter` after changing the pinned source.
 
+The Block/Inline switch on the demo page changes the preview only. The
+converter writes every formula as a display equation; the inline preview is
+that MathML with `displaystyle="false"` and a non-block `display`.
+
 
 == Workflow
 
