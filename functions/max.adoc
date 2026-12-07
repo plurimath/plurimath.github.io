@@ -26,20 +26,18 @@ max(x)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow>
+    <mo rspace="0.2778em"/>
     <mrow>
-      <mo rspace="thickmathspace"/>
+      <mi>max</mi>
       <mrow>
-        <mi>max</mi>
-        <mrow>
-          <mo>(</mo>
-          <mi>x</mi>
-          <mo>)</mo>
-        </mrow>
+        <mo>(</mo>
+        <mi>x</mi>
+        <mo>)</mo>
       </mrow>
     </mrow>
-  </mstyle>
+  </mrow>
 </math>
 ----
 

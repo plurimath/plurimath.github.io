@@ -26,13 +26,11 @@ bar(x)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mover>
-      <mi>x</mi>
-      <mo>&#xaf;</mo>
-    </mover>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mover>
+    <mi>x</mi>
+    <mo>&#xaf;</mo>
+  </mover>
 </math>
 ----
 

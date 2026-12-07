@@ -26,13 +26,11 @@ x^{y}
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <msup>
-      <mi>x</mi>
-      <mi>y</mi>
-    </msup>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <msup>
+    <mi>x</mi>
+    <mi>y</mi>
+  </msup>
 </math>
 ----
 

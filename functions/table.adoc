@@ -26,25 +26,23 @@ function-type: unary
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mrow>
-      <mo>[</mo>
-      <mtable>
-        <mtr>
-          <mtd>
-            <mi>x</mi>
-          </mtd>
-        </mtr>
-        <mtr>
-          <mtd>
-            <mi>y</mi>
-          </mtd>
-        </mtr>
-      </mtable>
-      <mo>]</mo>
-    </mrow>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow>
+    <mo>[</mo>
+    <mtable>
+      <mtr>
+        <mtd>
+          <mi>x</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mi>y</mi>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo>]</mo>
+  </mrow>
 </math>
 ----
 
@@ -57,8 +55,8 @@ function-type: unary
     <m:d>
       <m:dPr>
         <m:begChr m:val="["/>
-        <m:endChr m:val="]"/>
         <m:sepChr m:val=""/>
+        <m:endChr m:val="]"/>
         <m:grow/>
       </m:dPr>
       <m:e>
