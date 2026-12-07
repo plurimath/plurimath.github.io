@@ -26,14 +26,12 @@ log_(x)^(y)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <msubsup>
-      <mi>log</mi>
-      <mi>x</mi>
-      <mi>y</mi>
-    </msubsup>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <msubsup>
+    <mi>log</mi>
+    <mi>x</mi>
+    <mi>y</mi>
+  </msubsup>
 </math>
 ----
 

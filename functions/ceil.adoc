@@ -26,14 +26,12 @@ ceil(x)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mrow>
-      <mo>&#x2308;</mo>
-      <mi>x</mi>
-      <mo>&#x2309;</mo>
-    </mrow>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow>
+    <mo>&#x2308;</mo>
+    <mi>x</mi>
+    <mo>&#x2309;</mo>
+  </mrow>
 </math>
 ----
 
