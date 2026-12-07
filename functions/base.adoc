@@ -26,13 +26,11 @@ x_{y}
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <msub>
-      <mi>x</mi>
-      <mi>y</mi>
-    </msub>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <msub>
+    <mi>x</mi>
+    <mi>y</mi>
+  </msub>
 </math>
 ----
 

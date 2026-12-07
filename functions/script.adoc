@@ -26,12 +26,10 @@ mathcal(x)
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mstyle mathvariant="script">
-      <mi>x</mi>
-    </mstyle>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow mathvariant="script">
+    <mi>x</mi>
+  </mrow>
 </math>
 ----
 
