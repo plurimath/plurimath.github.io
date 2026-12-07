@@ -26,14 +26,12 @@ x_{y}^{z}
 
 [source,xml]
 ----
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <msubsup>
-      <mi>x</mi>
-      <mi>y</mi>
-      <mi>z</mi>
-    </msubsup>
-  </mstyle>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <msubsup>
+    <mi>x</mi>
+    <mi>y</mi>
+    <mi>z</mi>
+  </msubsup>
 </math>
 ----
 
