@@ -44,6 +44,7 @@ const CORE_ROUTES = [
   {
     path: '/symbols/',
     markers: ['Plurimath supported symbols', 'AsciiMath', 'LaTeX', 'UnicodeMath', 'MathML', 'OMML'],
+    forbiddenMarkers: ['{entry.html'],
   },
   {
     path: '/blog/',
@@ -281,6 +282,14 @@ async function runRouteChecks(baseUrl) {
         recordFail(
           `route ${route.path}`,
           `missing content markers: ${missingMarkers.map((m) => JSON.stringify(m)).join(', ')}`
+        );
+        continue;
+      }
+      const foundForbidden = (route.forbiddenMarkers || []).filter((m) => html.includes(m));
+      if (foundForbidden.length > 0) {
+        recordFail(
+          `route ${route.path}`,
+          `forbidden markers found: ${foundForbidden.map((m) => JSON.stringify(m)).join(', ')}`
         );
         continue;
       }
