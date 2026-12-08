@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<BaseLayout
+  title="Blog"
+  description="Updates on Plurimath development."
+  canonicalPath="/blog/"
+  bodyClass="layout--blog-index"
+>
+  <section slot="hero" class="hero">
+    <div class="text">
+      <h1 class="title">Blog</h1>
+      <p class="subtitle">Updates on Plurimath development.</p>
+    </div>
+  </section>
+
+  <section class="container-wide">
+    <div class="post-grid">
+      {posts.map((post) => (
+        <article class="post-card">
+          <div>
+            <h3>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h3>
+            {post.data.excerpt && <p class="excerpt">{post.data.excerpt}</p>}
+          </div>
+          <div class="meta">
+            <time datetime={post.data.date.toISOString()}>
+              {post.data.date.toISOString().slice(0, 10)}
+            </time>
+            {post.data.authors.length > 0 && (
+              <span> &middot; {post.data.authors.map((a) => a.name).join(', ')}</span>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

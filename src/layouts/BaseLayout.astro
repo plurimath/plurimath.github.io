@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import TheHeader from '../components/TheHeader.vue';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: string;
+  jsonLd?: Record<string, unknown>;
+  bodyClass?: string;
+  publishedTime?: string;
+}
+
+const {
+  title = 'Plurimath',
+  description = 'Plurimath, converter between math representational languages.',
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  jsonLd,
+  bodyClass = '',
+  publishedTime,
+} = Astro.props;
+
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://www.plurimath.org';
+const canonicalUrl = `${siteOrigin}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const fullTitle = title === 'Plurimath'
+  ? 'Plurimath | Convert between multiple math representation languages'
+  : `${title} | Plurimath`;
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ogType === 'article' ? 'BlogPosting' : 'WebSite',
+  author: {
+    '@type': 'Person',
+    name: 'Ribose Inc.',
+    url: 'https://www.ribose.com',
+  },
+  description,
+  headline: title,
+  name: title,
+  url: canonicalUrl,
+  ...(publishedTime ? { datePublished: publishedTime, dateModified: publishedTime } : {}),
+  ...(ogType === 'website'
+    ? { sameAs: ['https://twitter.com/RiboseUS', 'https://github.com/plurimath/plurimath'] }
+    : { mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl } }),
+};
+
+const structuredData = jsonLd || defaultJsonLd;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Ribose Inc." />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css?family=Quicksand:400,500,700|Inconsolata&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Plurimath" />
+    <meta property="og:type" content={ogType} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <slot name="head" />
+  </head>
+
+  <body class={`site--project ${bodyClass}`}>
+    <div class="underlay header">
+      <TheHeader client:load currentPath={Astro.url.pathname} />
+      <slot name="hero" />
+    </div>
+
+    <main class="page-main">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

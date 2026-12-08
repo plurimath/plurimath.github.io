@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FullDemo from '../components/FullDemo.vue';
+---
+
+<BaseLayout
+  title="Demo"
+  description="Interactive Plurimath math formula converter demo."
+  canonicalPath="/demo/"
+>
+  <section class="container-wide">
+    <FullDemo client:visible />
+  </section>
+</BaseLayout>

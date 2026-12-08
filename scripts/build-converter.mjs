@@ -12,7 +12,7 @@ await build({
     resolveDir: process.cwd(),
     sourcefile: "website-converter.js",
   },
-  outfile: "javascript/plurimath.js",
+  outfile: "public/javascript/plurimath.js",
   bundle: true,
   platform: "browser",
   format: "esm",

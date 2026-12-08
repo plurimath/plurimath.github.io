@@ -1,10 +1,12 @@
+dist/
+.astro/
+node_modules/
+.DS_Store
+public/javascript/plurimath.js
+javascript/plurimath.js
 _site
 .sass-cache
 .jekyll-cache
 .jekyll-metadata
 vendor
-.DS_Store
 Gemfile.lock
-
-node_modules/
-javascript/plurimath.js

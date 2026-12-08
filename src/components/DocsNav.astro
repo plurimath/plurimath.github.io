@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  currentSlug?: string;
+}
+
+const { currentSlug = '' } = Astro.props;
+const allFunctions = await getCollection('functions');
+
+const groups = [
+  { key: 'unary', label: 'Unary' },
+  { key: 'binary', label: 'Binary' },
+  { key: 'ternary', label: 'Ternary' },
+  { key: 'n-ary', label: 'N-ary' },
+];
+
+const byType = new Map<string, typeof allFunctions>();
+for (const fn of allFunctions) {
+  const t = fn.data.functionType.toLowerCase();
+  const list = byType.get(t) || [];
+  list.push(fn);
+  byType.set(t, list);
+}
+for (const list of byType.values()) {
+  list.sort((a, b) => a.data.functionName.localeCompare(b.data.functionName));
+}
+---
+
+<aside class="docs-nav" aria-label="Plurimath functions navigation">
+  {groups.map((group) => {
+    const items = byType.get(group.key) || [];
+    if (items.length === 0) return null;
+    return (
+      <div>
+        <div class="docs-nav-group-title">{group.label}</div>
+        <ul>
+          {items.map((fn) => (
+            <li>
+              <a
+                href={`/functions/${fn.data.functionName}/`}
+                class={currentSlug === fn.data.functionName ? 'active' : ''}
+              >
+                {fn.data.functionName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+</aside>
