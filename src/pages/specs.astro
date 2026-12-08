@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Specifications"
+  description="Because specifications are cool!"
+  canonicalPath="/specs/"
+  bodyClass="layout--spec-index"
+>
+  <section slot="hero" class="hero">
+    <div class="text">
+      <h1 class="title">Specifications</h1>
+      <p class="subtitle">Because specifications are cool!</p>
+    </div>
+  </section>
+
+  <section class="container-wide prose">
+    <p>Plurimath specifications and math format references:</p>
+    <ul>
+      <li><a href="/functions/">Plurimath supported functions</a></li>
+      <li><a href="/symbols/">Plurimath supported symbols</a></li>
+      <li><a href="/usage/">Using Plurimath (Ruby or Javascript)</a></li>
+    </ul>
+  </section>
+</BaseLayout>

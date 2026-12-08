@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateStr = post.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description || post.data.excerpt || post.data.title}
+  canonicalPath={post.data.canonicalPath}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+>
+  <article class="container-narrow prose">
+    <header style="margin-bottom: 2rem;">
+      <h1>{post.data.title}</h1>
+      <p style="color: var(--pm-text-muted); font-size: 0.95rem;">
+        <time datetime={post.data.date.toISOString()}>{dateStr}</time>
+        {post.data.authors.length > 0 && (
+          <span> &middot; {post.data.authors.map((a) => a.name).join(', ')}</span>
+        )}
+      </p>
+    </header>
+
+    <Content />
+  </article>
+</BaseLayout>
