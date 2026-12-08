@@ -139,20 +139,25 @@ function recordFail(label, detail = '') {
   console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`);
 }
 
+const HTML_ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  apos: "'",
+  mdash: '—',
+  ndash: '–',
+  minus: '−',
+  nbsp: ' ',
+};
+
 function htmlToText(html) {
   return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script[^>]*>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style[^>]*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&mdash;/g, '—')
-    .replace(/&ndash;/g, '–')
-    .replace(/&minus;/g, '−')
-    .replace(/&nbsp;/g, ' ')
+    .replace(/&(amp|lt|gt|quot|#39|apos|mdash|ndash|minus|nbsp);/g, (_, name) => HTML_ENTITIES[name])
     .replace(/\s+/g, ' ')
     .trim();
 }
