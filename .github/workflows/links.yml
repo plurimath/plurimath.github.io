@@ -7,6 +7,9 @@ on:
       - staging
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   link_checker:
     runs-on: ubuntu-latest
