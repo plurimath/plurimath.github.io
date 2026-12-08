@@ -1,0 +1,78 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const symbolsPath = path.join(process.cwd(), '_data', 'symbols_list.yml');
+const symbolsList = yaml.load(fs.readFileSync(symbolsPath, 'utf8')) as Array<Record<string, string[]>>;
+const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
+---
+
+<BaseLayout
+  title="Plurimath supported symbols"
+  description="Symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML in Plurimath."
+  canonicalPath="/symbols/"
+  ogType="article"
+>
+  <article class="container-wide prose">
+    <h1>Plurimath supported symbols</h1>
+    <div style="overflow-x: auto;">
+      <table class="symbols-table">
+        <thead>
+          <tr>
+            <th>Presentation</th>
+            <th>AsciiMath</th>
+            <th>LaTeX</th>
+            <th>UnicodeMath</th>
+            <th>MathML</th>
+            <th>OMML</th>
+          </tr>
+        </thead>
+        <tbody>
+          {symbolsList.map((entry) => (
+            <tr>
+              <td style="text-align: center;">
+                <math xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mo>{entry.html?.[0] || ''}</mo>
+                </math>
+              </td>
+              {types.map((type) => (
+                <td>
+                  <ul style="margin: 0; padding-left: 1rem;">
+                    {(entry[type] || []).map((sym) => (
+                      <li><code>{sym}</code></li>
+                    ))}
+                  </ul>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <script is:inline>
+    (function () {
+      window.MathJax = {
+        startup: {
+          ready: function () {
+            window.MathJax.startup.defaultReady();
+          },
+        },
+      };
+      var el = document.createElement('script');
+      el.id = 'MathJax-script';
+      el.type = 'text/javascript';
+      el.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+      el.async = true;
+      el.onload = function () {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+          window.MathJax.typesetPromise();
+        }
+      };
+      document.head.appendChild(el);
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+title: '`int` (ternary)'
+functionName: int
+functionType: ternary
+canonicalPath: /functions/int/
+---
+
+<a id="int"></a>
+
+## Int
+
+### AsciiMath
+
+```asciimath
+int_(x)^(y) z
+```
+
+### LaTeX
+
+```latex
+\int_{x}^{y} z
+```
+
+### MathML
+
+```xml
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" displaystyle="true">
+  <mrow>
+    <msubsup>
+      <mo>&#x222b;</mo>
+      <mi>x</mi>
+      <mi>y</mi>
+    </msubsup>
+    <mi>z</mi>
+  </mrow>
+</math>
+```
+
+### OMML
+
+```xml
+<m:oMathPara>
+  <m:oMath>
+    <m:nary>
+      <m:naryPr>
+        <m:chr m:val="∫"/>
+        <m:limLoc m:val="subSup"/>
+        <m:subHide m:val="off"/>
+        <m:supHide m:val="off"/>
+      </m:naryPr>
+      <m:sub>
+        <m:r>
+          <m:t>x</m:t>
+        </m:r>
+      </m:sub>
+      <m:sup>
+        <m:r>
+          <m:t>y</m:t>
+        </m:r>
+      </m:sup>
+      <m:e>
+        <m:r>
+          <m:t>z</m:t>
+        </m:r>
+      </m:e>
+    </m:nary>
+  </m:oMath>
+</m:oMathPara>
+```
+
+### UnicodeMath
+
+```unicodemath
+∫_(x)^(y)▒〖z〗
+```
