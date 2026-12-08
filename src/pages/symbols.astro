@@ -34,7 +34,7 @@ const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
             <tr>
               <td style="text-align: center;">
                 <math xmlns="http://www.w3.org/1998/Math/MathML">
-                  <mo>{entry.html?.[0] || ''}</mo>
+                  <mo set:html={entry.html?.[0] || ''} />
                 </math>
               </td>
               {types.map((type) => (
