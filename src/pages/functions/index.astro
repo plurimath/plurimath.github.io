@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsNav from '../../components/DocsNav.astro';
+import { getCollection } from 'astro:content';
+
+const allFunctions = await getCollection('functions');
+const groups = [
+  { key: 'unary', label: 'Unary' },
+  { key: 'binary', label: 'Binary' },
+  { key: 'ternary', label: 'Ternary' },
+  { key: 'n-ary', label: 'N-ary' },
+];
+
+const byType = new Map<string, typeof allFunctions>();
+for (const fn of allFunctions) {
+  const t = fn.data.functionType.toLowerCase();
+  const list = byType.get(t) || [];
+  list.push(fn);
+  byType.set(t, list);
+}
+for (const list of byType.values()) {
+  list.sort((a, b) => a.data.functionName.localeCompare(b.data.functionName));
+}
+---
+
+<BaseLayout
+  title="Plurimath supported functions"
+  description="Reference of all mathematical functions supported by Plurimath."
+  canonicalPath="/functions/"
+  ogType="article"
+>
+  <div class="docs-layout">
+    <DocsNav />
+    <article class="prose">
+      <h1>Plurimath supported functions</h1>
+      {groups.map((group) => {
+        const items = byType.get(group.key) || [];
+        if (items.length === 0) return null;
+        return (
+          <section>
+            <h2>{group.label}</h2>
+            <ul>
+              {items.map((fn) => (
+                <li>
+                  <a href={`/functions/${fn.data.functionName}/`}>{fn.data.functionName}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </article>
+  </div>
+</BaseLayout>

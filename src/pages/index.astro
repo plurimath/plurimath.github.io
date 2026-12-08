@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeDemo from '../components/HomeDemo.vue';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="Plurimath"
+  description="Plurimath, converter between math representational languages."
+  canonicalPath="/"
+  bodyClass="layout--home"
+>
+  <section slot="hero" class="hero">
+    <div class="text">
+      <h1 class="title">Convert&nbsp;between&nbsp;multiple math&nbsp;representation&nbsp;languages</h1>
+      <div class="cta">
+        <a class="button" href="/usage/">Get started</a>
+        <a class="button" href="/demo/">Full Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="custom-intro">
+    <div class="summary">
+      <p>
+        Convert between
+        <a href="https://www.w3.org/Math/"><strong>MathML</strong></a>,
+        <a href="https://devblogs.microsoft.com/math-in-office/officemath/"><strong>OMML</strong></a>,
+        <a href="https://en.wikibooks.org/wiki/LaTeX/Mathematics"><strong>LaTeX</strong> math</a>,
+        <a href="https://asciimath.org"><strong>AsciiMath</strong></a> and
+        <a href="https://unicodemath.org"><strong>UnicodeMath</strong></a> using
+        <strong>Plurimath</strong>
+      </p>
+      <p>
+        Plurimath is now available on JavaScript and can be embedded on any website: see demo below!
+      </p>
+      <div style="margin: 1.5rem 0; overflow-x: auto;">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+          <mstyle displaystyle="true">
+            <mi>f</mi>
+            <mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
+            <mo>=</mo>
+            <mrow>
+              <munderover>
+                <mo>&#x2211;</mo>
+                <mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow>
+                <mo>&#x221e;</mo>
+              </munderover>
+              <mfrac>
+                <mrow>
+                  <msup><mi>f</mi><mrow><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup>
+                  <mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow>
+                </mrow>
+                <mrow><mi>n</mi><mi>&#x21;</mi></mrow>
+              </mfrac>
+            </mrow>
+            <msup>
+              <mrow><mo>(</mo><mi>x</mi><mo>&#x2212;</mo><mi>a</mi><mo>)</mo></mrow>
+              <mi>n</mi>
+            </msup>
+          </mstyle>
+        </math>
+      </div>
+
+      <HomeDemo client:visible />
+    </div>
+  </section>
+
+  <section class="featured-posts">
+    <h2 class="title">From the <a href="/blog/">Blog</a></h2>
+    <div class="post-grid">
+      {posts.map((post) => (
+        <article class="post-card">
+          <div>
+            <h3>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h3>
+            {post.data.excerpt && <p class="excerpt">{post.data.excerpt}</p>}
+          </div>
+          <div class="meta">
+            <time datetime={post.data.date.toISOString()}>
+              {post.data.date.toISOString().slice(0, 10)}
+            </time>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
