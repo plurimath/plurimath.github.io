@@ -26,6 +26,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+      - name: Install the pinned converter's dependencies
+        run: |
+          npm install -g pnpm@latest
+          pnpm install --frozen-lockfile --dir javascript/plurimath-ts
 
       - name: Build site
         run: npm run build
