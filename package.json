@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run build:converter && astro build",
+    "build": "npm run build:converter && astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
     "build:converter": "node scripts/build-converter.mjs",
     "test:acceptance": "node tests/acceptance/run.mjs"
@@ -22,6 +22,8 @@
   },
   "devDependencies": {
     "esbuild": "0.28.0",
-    "js-yaml": "^4.1.0"
+    "js-yaml": "^4.1.0",
+    "marked": "^18.4.1",
+    "newsmlg2": "^0.2.1"
   }
 }
