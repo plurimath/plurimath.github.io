@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { load as yamlLoad } from 'js-yaml';
+import { marked } from 'marked';
+import { emitNewsml, loadMarkdownPosts, validateOutput } from 'newsmlg2';
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -387,6 +391,128 @@ async function runThemeChecks(baseUrl) {
   }
 }
 
+async function runNewsmlChecks(baseUrl) {
+  const cfg = yamlLoad(fs.readFileSync(path.join(ROOT_DIR, 'spoke.yaml'), 'utf8'));
+  const newsDataDir = path.join(ROOT_DIR, cfg.outDir);
+  const feedPath = path.join(newsDataDir, 'newsml.xml');
+
+  try {
+    const res = await fetch(`${baseUrl}/news-data/newsml.xml`);
+    if (res.status === 200) {
+      recordPass('newsml: GET /news-data/newsml.xml', '200');
+    } else {
+      recordFail('newsml: GET /news-data/newsml.xml', `expected HTTP 200, got ${res.status}`);
+    }
+  } catch (err) {
+    recordFail('newsml: GET /news-data/newsml.xml', err.message);
+  }
+
+  const validationErrors = validateOutput(newsDataDir);
+  if (validationErrors.length === 0) {
+    recordPass('newsml: validateOutput', '0 errors');
+  } else {
+    recordFail('newsml: validateOutput', validationErrors.join('; '));
+  }
+
+  const posts = loadMarkdownPosts({ contentDir: path.join(ROOT_DIR, cfg.contentDir) });
+  const expectedIds = posts.map((p) => `${p.date}-${p.slug}`).sort();
+
+  const articlesDir = path.join(newsDataDir, 'articles');
+  const actualIds = fs.existsSync(articlesDir)
+    ? fs
+        .readdirSync(articlesDir, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name)
+        .sort()
+    : [];
+
+  const missingPackages = expectedIds.filter((id) => !actualIds.includes(id));
+  const extraPackages = actualIds.filter((id) => !expectedIds.includes(id));
+  const incompletePackages = actualIds.filter(
+    (id) =>
+      !fs.existsSync(path.join(articlesDir, id, 'newsml.xml')) ||
+      !fs.existsSync(path.join(articlesDir, id, 'body.md'))
+  );
+
+  if (
+    expectedIds.length > 0 &&
+    missingPackages.length === 0 &&
+    extraPackages.length === 0 &&
+    incompletePackages.length === 0
+  ) {
+    recordPass('newsml: article packages', `${actualIds.length} package(s) match dated posts`);
+  } else {
+    recordFail(
+      'newsml: article packages',
+      `expected=${expectedIds.length} actual=${actualIds.length} missing=[${missingPackages.join(',')}] extra=[${extraPackages.join(',')}] incomplete=[${incompletePackages.join(',')}]`
+    );
+  }
+
+  const feedXml = fs.existsSync(feedPath) ? fs.readFileSync(feedPath, 'utf8') : '';
+  const newsItemCount = (feedXml.match(/<newsItem\b/g) || []).length;
+  if (newsItemCount === posts.length) {
+    recordPass('newsml: <newsItem> count', `${newsItemCount} item(s)`);
+  } else {
+    recordFail('newsml: <newsItem> count', `expected ${posts.length}, got ${newsItemCount}`);
+  }
+
+  const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"\s*\/>/g)].map(
+    (m) => m[1]
+  );
+  const expectedCanonicals = posts.map((p) => `https://www.plurimath.org/blog/${p.date}-${p.slug}`);
+  const canonicalMismatch =
+    canonicals.length !== expectedCanonicals.length ||
+    expectedCanonicals.some((c, i) => canonicals[i] !== c);
+  const missingPages = posts
+    .map((p) => `${p.date}-${p.slug}`)
+    .filter((id) => !fs.existsSync(path.join(DIST_DIR, 'blog', id, 'index.html')));
+
+  if (!canonicalMismatch && missingPages.length === 0) {
+    recordPass('newsml: canonicals & built pages', `${canonicals.length} canonical(s) verified`);
+  } else {
+    recordFail(
+      'newsml: canonicals & built pages',
+      `canonicalMismatch=${canonicalMismatch}, missingPages=[${missingPages.join(',')}]`
+    );
+  }
+
+  const tmpOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'newsml-reemit-'));
+  try {
+    emitNewsml({
+      spoke: { id: cfg.id, name: cfg.name, base: cfg.base },
+      posts,
+      outDir: tmpOutDir,
+      renderBody: (md) => marked.parse(md, { async: false }),
+    });
+
+    const relFiles = (dir) =>
+      walkFiles(dir)
+        .map((f) => path.relative(dir, f))
+        .sort();
+
+    const expectedFiles = relFiles(newsDataDir);
+    const reemitFiles = relFiles(tmpOutDir);
+    const diffFiles =
+      expectedFiles.length !== reemitFiles.length ||
+      expectedFiles.some(
+        (rel, i) =>
+          rel !== reemitFiles[i] ||
+          Buffer.compare(
+            fs.readFileSync(path.join(newsDataDir, rel)),
+            fs.readFileSync(path.join(tmpOutDir, rel))
+          ) !== 0
+      );
+
+    if (!diffFiles) {
+      recordPass('newsml: deterministic re-emit', `${expectedFiles.length} file(s) byte-identical`);
+    } else {
+      recordFail('newsml: deterministic re-emit', 're-emitted output differed from dist/news-data');
+    }
+  } finally {
+    fs.rmSync(tmpOutDir, { recursive: true, force: true });
+  }
+}
+
 function runGitTrackedBuildCheck() {
   try {
     const tracked = execFileSync('git', ['ls-files'], {
@@ -423,6 +549,7 @@ async function main() {
     try {
       await runRouteChecks(baseUrl);
       await runThemeChecks(baseUrl);
+      await runNewsmlChecks(baseUrl);
     } finally {
       await new Promise((resolve) => server.close(resolve));
     }

@@ -1,0 +1,5 @@
+id: plurimath
+name: Plurimath
+base: https://www.plurimath.org
+contentDir: src/content/blog
+outDir: dist/news-data

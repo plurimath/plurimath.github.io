@@ -37,6 +37,9 @@ jobs:
       - name: Build site and TypeScript converter
         run: npm run build
 
+      - name: Verify NewsML-G2 feed
+        run: test -f dist/news-data/newsml.xml
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
