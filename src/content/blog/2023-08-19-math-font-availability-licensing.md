@@ -29,22 +29,24 @@ use, there are certain considerations on choosing what font to use.
 
 Here are some typical considerations for selecting a dedicated math font:
 
-__Glyph coverage__:: does the math font fully cover all the math symbols used?
-+
-> **Note:** Please see the [Coverage of LaTeX math symbols in dedicated math fonts](/blog/2023-08-14-font-coverage-latex-symbols/) article for math font coverage information.
-
-__Style compatibility__:: does the math font render letters and symbols in a way
-that matches the surrounding text font?
-+
-> **Note:** An example style consideration: if "Cambria" is the surrounding text font, "Cambria Math" would be a natural choice for the dedicated math font.
-
-__Availability__:: is the math font available for the audience of a selected medium?
-+
-> **Note:** An example availability consideration: if the math is to be shown on HTML, is there a WOFF version or an embeddable version of the font that the reader can utilize to render the math?
-
-__Licensing__:: is the math font useable by the publication engine used?
-+
-> **Note:** An example license consideration: if the document is rendered on a continuous integration (CI) machine, does the font license allow distribution of the font to the CI machine?
+<dl>
+<dt><em>Glyph coverage</em></dt>
+<dd>does the math font fully cover all the math symbols used?
+<blockquote><p><strong>Note:</strong> Please see the <a href="/blog/2023-08-14-font-coverage-latex-symbols/">Coverage of LaTeX math symbols in dedicated math fonts</a> article for math font coverage information.</p></blockquote>
+</dd>
+<dt><em>Style compatibility</em></dt>
+<dd>does the math font render letters and symbols in a way that matches the surrounding text font?
+<blockquote><p><strong>Note:</strong> An example style consideration: if "Cambria" is the surrounding text font, "Cambria Math" would be a natural choice for the dedicated math font.</p></blockquote>
+</dd>
+<dt><em>Availability</em></dt>
+<dd>is the math font available for the audience of a selected medium?
+<blockquote><p><strong>Note:</strong> An example availability consideration: if the math is to be shown on HTML, is there a WOFF version or an embeddable version of the font that the reader can utilize to render the math?</p></blockquote>
+</dd>
+<dt><em>Licensing</em></dt>
+<dd>is the math font useable by the publication engine used?
+<blockquote><p><strong>Note:</strong> An example license consideration: if the document is rendered on a continuous integration (CI) machine, does the font license allow distribution of the font to the CI machine?</p></blockquote>
+</dd>
+</dl>
 
 In this post we will discuss availability and licensing concerns, which are
 intertwined issues.
@@ -113,8 +115,6 @@ In summary, the OFL provides the following rights:
 - Distribute: Yes.
 - Modify: Yes.
 
-// ❌
-
 <a id="ms-bundle-license"></a>
 
 ### Microsoft Windows bundled fonts
@@ -122,7 +122,7 @@ In summary, the OFL provides the following rights:
 There are two ways to use fonts bundled with Microsoft Windows:
 
 1. Using the font on a Windows machine
-1. Using the font outside of a Windows machine, such as in a service
+2. Using the font outside of a Windows machine, such as in a service
 
 For the first category, the rights are as summarized as follows.
 The
@@ -134,14 +134,16 @@ The following rights are given for Windows-bundled fonts:
 - Commercial use: Yes, when the font is used on a Windows machine, otherwise a separate font license is necessary.
 - Render: Yes, when the font is used on a Windows machine, otherwise a "desktop
 font license" is necessary from [Fonts.com](https://www.fonts.com).
-+
-> **Note:** Not all Windows-bundled fonts are offered an "desktop font license".
+
+  > **Note:** Not all Windows-bundled fonts are offered an "desktop font license".
+
 - Webfont: No, a separate font license is necessary from
 [Fonts.com](https://www.fonts.com).
 - Embed in artifact: Yes, when the font is used on a Windows machine, otherwise
 a "electronic doc license" is necessary from [Fonts.com](https://www.fonts.com).
-+
-> **Note:** Not all Windows-bundled fonts are offered an "electronic doc license".
+
+  > **Note:** Not all Windows-bundled fonts are offered an "electronic doc license".
+
 - Embed in app: No, a separate font license is necessary.
 - Distribute: No.
 - Modify: No.
@@ -194,7 +196,7 @@ Lawrence and Murray Sargent.
 
 Microsoft does not in particular offer a "license" specific to Cambria Math,
 so we can consider it to be licensed under the Microsoft Windows-bundled font
-licenses described <<ms-bundle-license,here>>.
+licenses described [here](#ms-bundle-license).
 
 Specifically, the Cambria Math licenses available are described on the
 [Cambria Math Licenses](https://www.fonts.com/font/microsoft-corporation/cambria-math/licenses)
@@ -213,7 +215,8 @@ which points back to the Microsoft site.
 
 We can produce the following table for Cambria Math.
 
-.Rights at a glance for Cambria Math
+**Rights at a glance for Cambria Math**
+
 | Commercial use | Render | webfont | Embed in artifact | Embed in app | Distribute | Modify |
 | --- | --- | --- | --- | --- | --- | --- |
 | ✅ on Windows | ✅ on Windows | License required | ✅ on Windows | ❌ | ❌ | ❌ |
@@ -241,7 +244,8 @@ are openly available.
 
 The versions of Cambria Math are available through the following avenues:
 
-.Availability of Cambria Math versions
+**Availability of Cambria Math versions**
+
 | Cambria Math version | Year released | Offered in |
 | --- | --- | --- |
 | 0.90 | 2004 | ? |
@@ -250,7 +254,7 @@ The versions of Cambria Math are available through the following avenues:
 | 1.02 | 2006 | [Microsoft PowerPoint Viewer 2007](https://web.archive.org/web/20171225132744if_/http://download.microsoft.com/download/E/6/7/E675FFFC-2A6D-4AB0-B3EB-27C9F8C8F696/PowerPointViewer.exe) |
 | 2.00 | 2006 | ? |
 | 5.00 | 2006 | [Windows Vista](https://learn.microsoft.com/en-us/typography/font-list/cambria-math) |
-| 5.24 | 2008 |  |
+| 5.24 | 2008 | [Microsoft ClearType Font Collection](https://learn.microsoft.com/en-us/typography/cleartype/clear-type-font-collection) from Windows Vista and Office 2007 ([Fontist formula for Cambria Math](https://github.com/fontist/formulas/blob/9f1ebc5fcf2813d66e79c6fbcb43ed18876d20a1/Formulas/pclinuxos_webcore_fonts.yml#L43)) |
 | 5.93 | ? |  |
 | 5.96 | ? |  |
 | 5.97 | 2007 | [Windows 7](https://learn.microsoft.com/en-us/typography/fonts/windows_7_font_list) |
@@ -260,12 +264,12 @@ The versions of Cambria Math are available through the following avenues:
 | 6.81 | ? |  |
 | 6.82 | ? |  |
 | 6.83 | ? |  |
-| 6.84 | 2012 |  |
+| 6.84 | 2012 | [Windows 8](https://learn.microsoft.com/en-us/typography/fonts/windows_8_font_list), [Windows 8.1](https://learn.microsoft.com/en-us/typography/fonts/windows_81_font_list) |
 | 6.90 | ? |  |
 | 6.91 | 2016-11-25 |  |
 | 6.96 | ? |  |
 | 6.98 | ? |  |
-| 6.99 | ? |  |
+| 6.99 | ? | [Windows 10](https://learn.microsoft.com/en-us/typography/fonts/windows_10_font_list), [Windows 11](https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list), [Office 365](https://support.microsoft.com/en-us/office/cloud-fonts-in-office-f7b009fe-037f-45ed-a556-b5fe6ede6adb) |
 
 It is rather clear that the availability of Cambria Math becomes a huge
 challenge for users outside of the Windows platform.
@@ -288,7 +292,8 @@ December 2016.
 The STIX Two Math fonts are licensed under OFL, which means it is
 permissive and open.
 
-.Rights at a glance for STIX Two Math
+**Rights at a glance for STIX Two Math**
+
 | Commercial use | Render | webfont | Embed in artifact | Embed in app | Distribute | Modify |
 | --- | --- | --- | --- | --- | --- | --- |
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -316,7 +321,8 @@ glyphs.
 
 Noto Sans Math is licensed under OFL, which means it is permissive and open.
 
-.Rights at a glance for Noto Sans Math
+**Rights at a glance for Noto Sans Math**
+
 | Commercial use | Render | webfont | Embed in artifact | Embed in app | Distribute | Modify |
 | --- | --- | --- | --- | --- | --- | --- |
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -346,7 +352,8 @@ and was first released as 6.0.0 in 2016.
 
 Libertinus Math is licensed under OFL v1.1, which means it is permissive and open.
 
-.Rights at a glance for Libertinus Math
+**Rights at a glance for Libertinus Math**
+
 | Commercial use | Render | webfont | Embed in artifact | Embed in app | Distribute | Modify |
 | --- | --- | --- | --- | --- | --- | --- |
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -375,7 +382,8 @@ representation, is marred by unclear licensing terms and a lock on the Windows
 platform. For open source publishing or for use in non-Windows-based continuous
 integration systems, Cambria Math is likely not the best choice.
 
-.Rights and availability at a glance for typical math fonts
+**Rights and availability at a glance for typical math fonts**
+
 | Font | Availability | Commercial use | Render | webfont | Embed in artifact | Embed in app | Distribute | Modify |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | STIX Two Math | Open | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

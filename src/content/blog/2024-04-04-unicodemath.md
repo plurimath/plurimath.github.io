@@ -56,7 +56,8 @@ understanding their visual characteristics.
 In contrast, UnicodeMath allows users to directly input the actual mathematical
 symbols as they appear visually.
 
-.Direct entry as Unicode instead of commands
+**Direct entry as Unicode instead of commands**
+
 | UnicodeMath entry | LaTeX command |
 | --- | --- |
 | Direct input of `∑` (U+2211 N-ARY SUMMATION) | `\sum` |
@@ -97,9 +98,9 @@ operators using descriptive names enclosed in backslashes.
 There are actually two major reasons why the name syntax notation is necessary:
 
 1. Allows commonly-used symbols beyond those directly available in Unicode;
-1. Let's face it: Unicode entry, especially for symbols on the Unicode math
-  plane, is not always easiest on the keyboard. A named symbol provides an
-  intuitive way to input complex or less common symbols.
+2. Let's face it: Unicode entry, especially for symbols on the Unicode math
+   plane, is not always easiest on the keyboard. A named symbol provides an
+   intuitive way to input complex or less common symbols.
 
 Here are some examples of name syntax string notation in UnicodeMath:
 
@@ -112,8 +113,8 @@ Here are some examples of name syntax string notation in UnicodeMath:
 
 In practice, this notation seamlessly integrates with direct Unicode input.
 
-.UnicodeMath in name syntax string notation
-====
+**UnicodeMath in name syntax string notation**
+
 This UnicodeMath expression:
 
 ```
@@ -121,7 +122,6 @@ This UnicodeMath expression:
 ```
 
 Is interpreted and displayed as: ⌈x⌉ + ⌊y⌋ = z
-====
 
 The name syntax string notation also extends to more complex mathematical structures.
 
@@ -190,14 +190,14 @@ proper spacing.
 UnicodeMath offers compelling advantages over traditional mathematical notation
 systems:
 
-Enhanced readability:: UnicodeMath is encoded in a format that closely resembles
-displayed mathematics, making it intuitive to read and understand.
-
-Reduced learning curve:: For users new to mathematical typesetting, UnicodeMath
-presents a gentler learning curve compared to systems like LaTeX.
-
-Preserved semantics:: An equation encoded in UnicodeMath retains all semantics
-when it is copied and pasted across applications and platforms.
+<dl>
+<dt>Enhanced readability</dt>
+<dd>UnicodeMath is encoded in a format that closely resembles displayed mathematics, making it intuitive to read and understand.</dd>
+<dt>Reduced learning curve</dt>
+<dd>For users new to mathematical typesetting, UnicodeMath presents a gentler learning curve compared to systems like LaTeX.</dd>
+<dt>Preserved semantics</dt>
+<dd>An equation encoded in UnicodeMath retains all semantics when it is copied and pasted across applications and platforms.</dd>
+</dl>
 
 Here are some examples that illustrate these advantages.
 
@@ -206,7 +206,8 @@ representation of simple fractions. While LaTeX provides more control over
 formatting, it requires learning specific commands, which can be a barrier for
 beginners.
 
-.Fractions represented in different math expression languages
+**Fractions represented in different math expression languages**
+
 | Notation system | Expression | Explanation |
 | --- | --- | --- |
 | UnicodeMath | `a/b` | Simple and intuitive, resembling handwritten fractions. |
@@ -218,7 +219,8 @@ UnicodeMath shines in the following example by using the actual summation symbol
 mathematical notation. LaTeX offers precise control but at the cost of
 readability in its raw form, while AsciiMath provides a middle ground.
 
-.Summation represented in different math expression languages
+**Summation represented in different math expression languages**
+
 | Notation system | Expression | Explanation |
 | --- | --- | --- |
 | UnicodeMath | `∑_(i=1)^n i^2` | Uses actual Unicode symbols, visually resembling handwritten math. |
@@ -231,7 +233,8 @@ mathematics. LaTeX provides the most control for professional typesetting but is
 less intuitive to read in its raw form. AsciiMath offers a good balance but
 lacks the visual appeal of actual mathematical symbols.
 
-.Complex expressions represented in different math expression languages
+**Complex expressions represented in different math expression languages**
+
 | Notation system | Expression | Explanation |
 | --- | --- | --- |
 | UnicodeMath | `∫_0^∞ e^(-x^2) dx = √(π)/2` | Compact and readable, using actual symbols for infinity and square root. |
@@ -252,9 +255,10 @@ Plurimath formula object.
 
 ```ruby
 string = '∑_(i=1)^n i^3'
-formula = Plurimath::Math.parse(string, :unicode) <1>
+formula = Plurimath::Math.parse(string, :unicode) # (1)
 ```
-<1> The `:unicode` parameter specifies that the input is in UnicodeMath format.
+
+1. The `:unicode` parameter specifies that the input is in UnicodeMath format.
 
 ### Generation and round-tripping
 
@@ -279,7 +283,7 @@ This parse tree visualization helps understand how Plurimath interprets the
 UnicodeMath expression, breaking it down into its constituent parts.
 
 ```ruby
-formula.to_display(:unicode) <1>
+formula.to_display(:unicode) # (1)
 # |_ Math zone
 #   |_ '∑_(i = 1)^(n) i^(3)'
 #      |_ '∑' summation
@@ -287,7 +291,8 @@ formula.to_display(:unicode) <1>
 #         |_ 'n' upper limit
 #         |_ 'i^(3)' expression
 ```
-<1> The `to_display(:unicode)` method allows a `Plurimath::Math::Formula` object
+
+1. The `to_display(:unicode)` method allows a `Plurimath::Math::Formula` object
 to be shown as a parse tree for UnicodeMath.
 
 ### Converting UnicodeMath to MathML
