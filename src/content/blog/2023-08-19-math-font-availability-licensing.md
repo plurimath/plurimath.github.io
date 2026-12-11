@@ -31,7 +31,7 @@ Here are some typical considerations for selecting a dedicated math font:
 
 __Glyph coverage__:: does the math font fully cover all the math symbols used?
 +
-> **Note:** Please see the [Coverage of LaTeX math symbols in dedicated math fonts](/blog/2023-08-15-font-coverage-latex-symbols) article for math font coverage information.
+> **Note:** Please see the [Coverage of LaTeX math symbols in dedicated math fonts](/blog/2023-08-14-font-coverage-latex-symbols/) article for math font coverage information.
 
 __Style compatibility__:: does the math font render letters and symbols in a way
 that matches the surrounding text font?
@@ -368,7 +368,7 @@ STIX Two Math, Noto Sans Math and Libertinus Math are all offered under the OFL
 which make then suitable for open-source publishing, re-distribution and for
 non-interactive continuous integration systems. The only considerations amongst
 them are stylistic and symbol coverage
-(see [coverage post](/blog/2023-08-15-font-coverage-latex-symbols)).
+(see [coverage post](/blog/2023-08-14-font-coverage-latex-symbols/)).
 
 Cambria Math, while it is excellently designed and a popular choice for math
 representation, is marred by unclear licensing terms and a lock on the Windows

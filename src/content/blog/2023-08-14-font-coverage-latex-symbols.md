@@ -109,7 +109,7 @@ or require some form of extraction of them.
 For open source publishing or for use in non-Windows-based continuous
 integration systems, Cambria Math may not be the best choice.
 
-> **Note:** Availability and licensing concerns of Cambria Math can be found at the [Licensing and availability of math fonts](/blog/2023-08-21-math-font-availability-licensing) article.
+> **Note:** Availability and licensing concerns of Cambria Math can be found at the [Licensing and availability of math fonts](/blog/2023-08-19-math-font-availability-licensing/) article.
 
 Official link: https://learn.microsoft.com/en-us/typography/font-list/cambria-math
 
