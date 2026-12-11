@@ -239,7 +239,8 @@ Math is the clear winner.
 
 ## Annex A: Supported LaTeX math symbols for dedicated math fonts
 
-.Supported LaTeX math symbols for dedicated math fonts
+**Supported LaTeX math symbols for dedicated math fonts**
+
 | LaTeX symbol | Unicode char | STIX Two Math | Cambria Math 524 | Cambria Math | Noto Sans Math | Libertinus Math |
 | --- | --- | --- | --- | --- | --- | --- |
 | `barleftarrowrightarrowba` | `&#x21b9;` | ✅ | ✅ | ✅ | ✅ | ✅ |

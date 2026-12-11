@@ -1,0 +1,95 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Author {
+  name: string;
+  email?: string;
+  use_picture?: string;
+  social_links?: string[];
+}
+
+interface Props {
+  authors: Author[];
+  date: Date;
+}
+
+const { authors, date } = Astro.props;
+const dateStr = date.toISOString().slice(0, 10);
+
+// Mirrors jekyll-theme-open-project's post-author-pic.html behavior:
+// `use_picture: assets` loads /assets/blog/authors/<email>.jpg, otherwise
+// the author picture falls back to Gravatar.
+function avatarUrl(author: Author): string | null {
+  if (!author.email) return null;
+
+  if (author.use_picture === 'assets') {
+    const fileName = `${author.email}.jpg`;
+    const filePath = path.join(
+      process.cwd(),
+      'public',
+      'assets',
+      'blog',
+      'authors',
+      fileName
+    );
+    return fs.existsSync(filePath) ? `/assets/blog/authors/${fileName}` : null;
+  }
+
+  return `https://gravatar.com/avatar/${encodeURIComponent(author.email)}?s=64`;
+}
+---
+
+<span class="post-meta">
+  <time datetime={date.toISOString()}>{dateStr}</time>
+  {authors.length > 0 && (
+    <span class="authors">
+      {" · "}
+      {authors.map((author) => (
+        <span class="author">
+          {avatarUrl(author) && (
+            <img
+              class="author-avatar"
+              src={avatarUrl(author)}
+              alt="Author’s picture"
+              width="28"
+              height="28"
+              loading="lazy"
+            />
+          )}
+          <span class="author-name">{author.name}</span>
+        </span>
+      ))}
+    </span>
+  )}
+</span>
+
+<style>
+  .post-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .authors {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+  }
+</style>
