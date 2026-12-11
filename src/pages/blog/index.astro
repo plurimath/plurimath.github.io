@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostMeta from '../../components/PostMeta.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort(
@@ -31,12 +32,7 @@ const posts = (await getCollection('blog')).sort(
             {post.data.excerpt && <p class="excerpt">{post.data.excerpt}</p>}
           </div>
           <div class="meta">
-            <time datetime={post.data.date.toISOString()}>
-              {post.data.date.toISOString().slice(0, 10)}
-            </time>
-            {post.data.authors.length > 0 && (
-              <span> &middot; {post.data.authors.map((a) => a.name).join(', ')}</span>
-            )}
+            <PostMeta authors={post.data.authors} date={post.data.date} />
           </div>
         </article>
       ))}

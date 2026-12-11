@@ -131,6 +131,34 @@ const ASSET_PATHS = [
   '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
 ];
 
+const LEGACY_REDIRECTS = [
+  { path: '/demo.html', target: '/demo/' },
+  { path: '/specs.html', target: '/specs/' },
+  { path: '/usage.html', target: '/usage/' },
+  { path: '/symbols.html', target: '/symbols/' },
+  { path: '/functions.html', target: '/functions/' },
+  { path: '/sitemap.xml', target: '/sitemap-index.xml' },
+];
+
+const RAW_ADOC_PATTERNS = [
+  { label: '[example] block', regex: /\[example\]/i },
+  { label: '[source] block', regex: /\[source(?:,|\])/i },
+  { label: 'block delimiter', regex: /={4,}/ },
+  { label: 'xref', regex: /<<[^<>\s][^<>]*>>/ },
+  { label: 'link macro', regex: /\blink:\S/i },
+  { label: 'anchor', regex: /\[\[[^\]]+\]\]/ },
+  { label: 'comment block', regex: /\/\/\/\// },
+];
+
+// Block-level AsciiDoc artifacts are matched against the raw HTML so that
+// inline content such as <code>+</code> is not mistaken for a continuation line.
+const RAW_ADOC_BLOCK_PATTERNS = [
+  { label: 'definition list', regex: /<p>\s*[A-Za-z`(<][^<:\n]{0,80}::\s/ },
+  { label: 'comment line', regex: /<p>\s*\/\/[^<]*<\/p>/ },
+  { label: 'block title', regex: /<p>\s*\.[A-Za-z][^<]*<\/p>/ },
+  { label: 'continuation line', regex: /<p>\s*\+\s*<\/p>/ },
+];
+
 let passed = 0;
 let failed = 0;
 
@@ -172,6 +200,17 @@ function extractTitle(html) {
   return match ? htmlToText(match[1]) : '';
 }
 
+function htmlToLines(html) {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script[^>]*>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style[^>]*>/gi, ' ')
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&(amp|lt|gt|quot|#39|apos|mdash|ndash|minus|nbsp);/g, (_, name) => HTML_ENTITIES[name])
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 function walkFiles(dir, extFilter = null) {
   if (!fs.existsSync(dir)) return [];
   const results = [];
@@ -193,9 +232,12 @@ function resolveDistFile(urlPath) {
   const candidates = [];
   if (rel === '') {
     candidates.push(path.join(DIST_DIR, 'index.html'));
+  } else if (rel.endsWith('/')) {
+    candidates.push(path.join(DIST_DIR, rel, 'index.html'));
+    candidates.push(path.join(DIST_DIR, rel));
   } else {
     candidates.push(path.join(DIST_DIR, rel));
-    candidates.push(path.join(DIST_DIR, `${rel.replace(/\/$/, '')}.html`));
+    candidates.push(path.join(DIST_DIR, `${rel}.html`));
     candidates.push(path.join(DIST_DIR, rel, 'index.html'));
   }
 
@@ -333,6 +375,68 @@ async function runRouteChecks(baseUrl) {
     }
   } catch (err) {
     recordFail('route 404 fallback', err.message);
+  }
+}
+
+async function runAsciidocLeakChecks() {
+  const blogDir = path.join(DIST_DIR, 'blog');
+  const pages = fs.existsSync(blogDir) ? walkFiles(blogDir, '.html') : [];
+
+  if (pages.length === 0) {
+    recordFail('asciidoc: blog pages', 'no built blog pages found under dist/blog');
+    return;
+  }
+
+  for (const page of pages) {
+    const rel = path.relative(DIST_DIR, page);
+    const html = fs.readFileSync(page, 'utf8');
+    const lines = htmlToLines(html);
+    const leaks = [];
+
+    for (const { label, regex } of RAW_ADOC_PATTERNS) {
+      const line = lines.find((value) => regex.test(value));
+      if (line) {
+        leaks.push(`${label} (${JSON.stringify(line.slice(0, 80))})`);
+      }
+    }
+
+    for (const { label, regex } of RAW_ADOC_BLOCK_PATTERNS) {
+      const match = html.match(regex);
+      if (match) {
+        leaks.push(`${label} (${JSON.stringify(match[0].slice(0, 80))})`);
+      }
+    }
+
+    if (leaks.length === 0) {
+      recordPass(`asciidoc: ${rel}`, 'no raw AsciiDoc markers');
+    } else {
+      recordFail(`asciidoc: ${rel}`, `raw AsciiDoc markers found: ${leaks.join('; ')}`);
+    }
+  }
+}
+
+async function runRedirectChecks(baseUrl) {
+  for (const redirect of LEGACY_REDIRECTS) {
+    try {
+      const res = await fetch(`${baseUrl}${redirect.path}`);
+      const body = await res.text();
+      if (res.status !== 200) {
+        recordFail(`redirect ${redirect.path}`, `expected HTTP 200, got ${res.status}`);
+        continue;
+      }
+      const hasRefresh = /http-equiv=["']refresh["']/i.test(body);
+      const targetsCleanRoute = body.includes(redirect.target);
+      if (hasRefresh && targetsCleanRoute) {
+        recordPass(`redirect ${redirect.path}`, `meta-refresh to ${redirect.target}`);
+      } else {
+        recordFail(
+          `redirect ${redirect.path}`,
+          `missing meta-refresh to ${redirect.target} (refresh=${hasRefresh}, target=${targetsCleanRoute})`
+        );
+      }
+    } catch (err) {
+      recordFail(`redirect ${redirect.path}`, err.message);
+    }
   }
 }
 
@@ -548,6 +652,8 @@ async function main() {
     const { server, baseUrl } = await startStaticServer();
     try {
       await runRouteChecks(baseUrl);
+      await runRedirectChecks(baseUrl);
+      await runAsciidocLeakChecks();
       await runThemeChecks(baseUrl);
       await runNewsmlChecks(baseUrl);
     } finally {

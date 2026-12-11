@@ -151,9 +151,8 @@ purpose of each symbol.
 
 For example:
 
-.Using intent in MathML 4 to represent the absolute value of "x"
-[example]
-====
+**Using intent in MathML 4 to represent the absolute value of "x"**
+
 ```xml
 <mrow intent="absolute-value($x)">
   <mo>|</mo>
@@ -161,7 +160,6 @@ For example:
   <mo>|</mo>
 </mrow>
 ```
-====
 
 In this example, the `intent` attribute is used to specify that the expression
 represents the absolute value of "x". Without it, it would be difficult for the
@@ -214,7 +212,8 @@ The MathML intent operator for the math operation of "absolute value" is
 To encode this in UnicodeMath, the `ⓘ` operator is used to denote the
 intent of an expression with the following syntax.
 
-.UnicodeMath syntax for encoding intent
+**UnicodeMath syntax for encoding intent**
+
 ```plain
 ⓘ("{mathml-intent-operator-and-function}" {math-expression})
 ```
@@ -227,13 +226,11 @@ The intent expression is composed of two elements:
 The following example demonstrates how the absolute value of "x" is encoded in
 UnicodeMath using the `ⓘ` operator.
 
-.Using intent in **UnicodeMath** to represent the absolute value of `x`
-[example]
-====
+**Using intent in UnicodeMath to represent the absolute value of `x`**
+
 ```plain
 ⓘ("absolute-value(x)" |𝑥|)
 ```
-====
 
 > **Note:** Currently, Plurimath supports encoding of intent in **UnicodeMath** via the ⓘ syntax, but not the output of intent-enabled expressions in UnicodeMath with the ⓘ syntax.
 
@@ -246,12 +243,11 @@ There are two ways to explicitly express intent in Plurimath.
 1. **via MathML**: Plurimath supports the `intent` attribute when MathML is used
 as the input for a Formula object.
 
-1. **via UnicodeMath**: Plurimath supports the `intent` operator `ⓘ` when
+2. **via UnicodeMath**: Plurimath supports the `intent` operator `ⓘ` when
 UnicodeMath is used as the input for a Formula object.
 
-.Encoding explicit intent in Plurimath using MathML
-[example]
-====
+**Encoding explicit intent in Plurimath using MathML**
+
 ```ruby
 xml <~HERE
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -277,33 +273,9 @@ formula.to_mathml(intent: true)
 #   </mstyle>
 # </math>
 ```
-====
 
-////
-.Encoding explicit intent in Plurimath and outputting UnicodeMath
-[example]
-====
-```ruby
-xml <~HERE
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-  <mstyle displaystyle="true">
-    <mrow intent="absolute-value(x)">
-      <mo>|</mo>
-      <mi>x</mi>
-      <mo>|</mo>
-    </mrow>
-  </mstyle>
-</math>
-HERE
-formula.to_asciimath(intent: true)
-# => "ⓘ("absolute-value(x)" |𝑥|)"
-```
-====
-////
+**Encoding explicit intent in Plurimath using UnicodeMath**
 
-.Encoding explicit intent in Plurimath using UnicodeMath
-[example]
-====
 ```ruby
 formula = Plurimath::Math.parse('"ⓘ("absolute-value(x)" |𝑥|)"', :mathml)
 formula.to_mathml(intent: true)
@@ -318,7 +290,6 @@ formula.to_mathml(intent: true)
 #   </mstyle>
 # </math>
 ```
-====
 
 ### Implicit encoding (automatic intent)
 
@@ -340,9 +311,8 @@ specify the `intent: true` option when converting to **MathML**.
 
 For example:
 
-.Using implicit intent in Plurimath to represent the absolute value of "x"
-[example]
-====
+**Using implicit intent in Plurimath to represent the absolute value of "x"**
+
 ```ruby
 math = Plurimath::Math.parse("abs(x)", :asciimath)
 puts math.to_mathml(intent: true)
@@ -356,16 +326,14 @@ puts math.to_mathml(intent: true)
 >   </mstyle>
 > </math>
 ```
-====
 
 If value of `abs` exceeds one word, an `arg` attribute will be used to reference
 the value of `abs`.
 
 For example:
 
-.Using intent in Plurimath to represent the absolute value of an equation
-[example]
-====
+**Using intent in Plurimath to represent the absolute value of an equation**
+
 ```ruby
 math = Plurimath::Math.parse("abs(xy)", :asciimath)
 puts math.to_mathml(intent: true)
@@ -382,7 +350,6 @@ puts math.to_mathml(intent: true)
 >   </mstyle>
 > </math>
 ```
-====
 
 > **Note:** The `intent` option for `to_...` methods is not supported by any language other than **MathML**.
 

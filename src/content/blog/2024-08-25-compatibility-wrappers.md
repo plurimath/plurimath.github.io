@@ -36,7 +36,7 @@ However, not all these languages support the same set of symbols. For example:
 
 - the LaTeX symbol `backepsilon` is not supported in AsciiMath
 - the symbol `dashrightarrow` is supported in UnicodeMath but not supported in
-LaTeX or AsciiMath.
+  LaTeX or AsciiMath.
 
 This means that a mathematical symbol like `backepsilon` from LaTeX math means
 that it cannot be represented or round-tripped to AsciiMath or any other math
@@ -73,14 +73,14 @@ that language.
 The introduction of compatibility wrappers offers following benefits:
 
 - **Consistency across formats:** Ensures that symbols retain their meaning and
-appearance across different mathematical notation systems.
+  appearance across different mathematical notation systems.
 
 - **Retained semantics:** Preserves the intended meaning of mathematical
-expressions when they are converted between different formats.
+  expressions when they are converted between different formats.
 
 - **Enhanced readability:** Improves the readability and clarity of mathematical
-expressions, especially in educational and research contexts where precise
-symbol representation is critical.
+  expressions, especially in educational and research contexts where precise
+  symbol representation is critical.
 
 ## Syntax of compatibility wrappers
 
@@ -111,9 +111,8 @@ which symbols should be wrapped in a compatibility wrapper.
 
 The examples below illustrate how compatibility wrappers work.
 
-.Converting `backepsilon` to AsciiMath from LaTeX using compatibility wrappers
-[example]
-====
+**Converting `backepsilon` to AsciiMath from LaTeX using compatibility wrappers**
+
 The `backepsilon` is a symbol not supported in **AsciiMath** but recognized in
 **LaTeX**.
 
@@ -131,11 +130,9 @@ compatibility wrapper, but the LaTeX output is unchanged.
 > formula.to_latex
 # => "\\backepsilon"
 ```
-====
 
-.Converting `dashrightarrow` to AsciiMath and LaTeX using compatibility wrappers
-[example]
-====
+**Converting `dashrightarrow` to AsciiMath and LaTeX using compatibility wrappers**
+
 The `dashrightarrow` is a symbol not supported in both **AsciiMath** and
 **LaTeX**, but supported in **UnicodeMath**.
 
@@ -156,13 +153,11 @@ formula.to_asciimath
 formula.to_latex
 > "\\latex{P[dashrightarrow]}"
 ```
-====
 
 Compatibility wrappers are also supported as input.
 
-.Converting `updownharpoonleftleft` to LaTeX and AsciiMath using compatibility wrappers
-[example]
-====
+**Converting `updownharpoonleftleft` to LaTeX and AsciiMath using compatibility wrappers**
+
 The `updownharpoonleftleft` symbol is supported in **LaTeX** but not
 **UnicodeMath** and **AsciiMath**.
 
@@ -176,15 +171,13 @@ formula.to_latex
 formula.to_asciimath
 > "\"P{leftupdownharpoon}\""
 ```
-====
 
 With compatibility wrappers, a formula containing a symbol that is not supported
 in an intermediary language can still be converted and round-tripped back to the
 original language.
 
-.Round-tripping a formula containing unsupported symbols between AsciiMath and LaTeX
-[example]
-====
+**Round-tripping a formula containing unsupported symbols between AsciiMath and LaTeX**
+
 The `backepsilon` symbol is not supported in **AsciiMath** but recognized in
 **LaTeX**.
 
@@ -198,7 +191,6 @@ formula_am.to_latex
 formula == formula_am
 > true
 ```
-====
 
 ## Conclusion
 
