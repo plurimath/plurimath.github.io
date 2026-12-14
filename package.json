@@ -10,6 +10,7 @@
     "build": "npm run build:converter && astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
     "build:converter": "node scripts/build-converter.mjs",
+    "check:conformance": "node scripts/site-conformance-check.mjs",
     "test:acceptance": "node tests/acceptance/run.mjs"
   },
   "dependencies": {
