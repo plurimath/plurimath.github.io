@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy for the Plurimath website."
+  canonicalPath="/privacy/"
+>
+  <section slot="hero" class="hero">
+    <div class="text">
+      <h1 class="title">Privacy Policy</h1>
+      <p class="subtitle">How Plurimath handles information on this website</p>
+    </div>
+  </section>
+
+  <section class="container-wide prose">
+    <p>
+      This website is an open source documentation and demonstration site for
+      <strong>Plurimath</strong>, an open source project of
+      <a href="https://www.ribose.com/">Ribose</a>.
+    </p>
+
+    <h2>Information We Collect</h2>
+    <p>
+      This static website does not require user accounts, does not set tracking
+      cookies, and does not collect personal information from visitors.
+    </p>
+    <p>
+      The interactive math converter runs locally in your browser. Formulas you
+      enter into the demo are processed client-side and are not transmitted to
+      or stored on our servers.
+    </p>
+
+    <h2>Third-Party Services</h2>
+    <p>
+      This site is hosted on GitHub Pages and loads web fonts from Google Fonts.
+      Those providers may log standard HTTP request metadata (such as IP address
+      and user-agent) in accordance with their respective privacy policies.
+    </p>
+
+    <h2>Ribose Privacy Policy</h2>
+    <p>
+      For broader information about how Ribose Group Inc. handles privacy across
+      its services, see the
+      <a href="https://www.ribose.com/privacy">Ribose Privacy Policy</a>.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this privacy policy can be directed via the
+      <a href="https://github.com/plurimath/plurimath">Plurimath GitHub repository</a>.
+    </p>
+  </section>
+</BaseLayout>
