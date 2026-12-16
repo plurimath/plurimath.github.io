@@ -142,6 +142,7 @@ function scheduleConvert() {
 onMounted(async () => {
   try {
     const mod = await import(/* @vite-ignore */ '/javascript/plurimath.js');
+    await mod.initialize();
     PlurimathClass = mod.default;
     runConvert();
   } catch (err) {
