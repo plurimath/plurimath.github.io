@@ -127,6 +127,7 @@ const ROUTES = [...CORE_ROUTES, ...FUNCTION_ROUTES];
 
 const ASSET_PATHS = [
   '/javascript/plurimath.js',
+  '/javascript/parsanol_bg.wasm',
   '/sitemap-index.xml',
   '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
 ];
