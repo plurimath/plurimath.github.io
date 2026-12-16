@@ -3,6 +3,7 @@ dist/
 node_modules/
 .DS_Store
 public/javascript/plurimath.js
+public/javascript/parsanol_bg.wasm
 javascript/plurimath.js
 _site
 .sass-cache
