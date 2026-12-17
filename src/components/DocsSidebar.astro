@@ -1,0 +1,25 @@
+---
+import DocsNavLinks from './DocsNavLinks.astro';
+
+interface Props {
+  activePath?: string;
+}
+
+const activePath = Astro.props.activePath ?? Astro.url.pathname;
+---
+
+<aside
+  class="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-4"
+  aria-label="Documentation sidebar"
+>
+  <DocsNavLinks activePath={activePath} />
+</aside>
+
+<details class="mb-8 rounded-xl border border-gray-200 dark:border-gray-800 lg:hidden">
+  <summary class="cursor-pointer px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200">
+    Documentation menu
+  </summary>
+  <div class="border-t border-gray-200 px-4 py-4 dark:border-gray-800">
+    <DocsNavLinks activePath={activePath} />
+  </div>
+</details>

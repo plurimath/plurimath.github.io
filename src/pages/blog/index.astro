@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort(
@@ -21,8 +22,15 @@ const formatDate = (date: Date) =>
   canonicalPath="/blog/"
 >
   <div class="mx-auto max-w-3xl px-6 py-12">
-    <h1 class="mb-2 text-3xl font-bold">Blog</h1>
-    <p class="mb-8 text-gray-500 dark:text-gray-400">Updates on Plurimath development.</p>
+    <Breadcrumbs items={[{ label: 'Blog' }]} />
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight mb-2">Blog</h1>
+      <p class="text-gray-500 dark:text-gray-400">
+        Updates on Plurimath development. {posts.length} posts on notation support,
+        number formatting, fonts, and conversion features.
+      </p>
+    </header>
+
     <div class="flex flex-col gap-6">
       {posts.map((post) => (
         <a
@@ -32,15 +40,31 @@ const formatDate = (date: Date) =>
           <h2 class="mb-1 text-xl font-semibold">{post.data.title}</h2>
           <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
             {formatDate(post.data.date)}
-            {post.data.authors.length > 0 && ` · ${post.data.authors.map((a) => a.name).join(', ')}`}
+            {post.data.authors.length > 0 && ` · ${post.data.authors.map((author) => author.name).join(', ')}`}
           </p>
           {(post.data.description || post.data.excerpt) && (
             <p class="text-gray-600 dark:text-gray-300">
               {post.data.description || post.data.excerpt}
             </p>
           )}
+          {post.data.categories.filter((category) => category !== 'plurimath').length > 0 && (
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {post.data.categories
+                .filter((category) => category !== 'plurimath')
+                .map((category) => (
+                  <li class="rounded-full border border-gray-200 px-2 py-0.5 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+                    {category}
+                  </li>
+                ))}
+            </ul>
+          )}
         </a>
       ))}
     </div>
+
+    <p class="mt-10 text-sm text-gray-500 dark:text-gray-400">
+      Machine-readable feed:{' '}
+      <a href="/news-data/newsml.xml" class="text-blue-700 hover:underline dark:text-blue-400">NewsML-G2</a>
+    </p>
   </div>
 </BaseLayout>

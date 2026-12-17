@@ -1,0 +1,109 @@
+export interface DocsNavItem {
+  title: string;
+  href: string;
+  description: string;
+}
+
+export interface DocsNavGroup {
+  label: string;
+  items: DocsNavItem[];
+}
+
+export const docsNav: DocsNavGroup[] = [
+  {
+    label: 'Getting started',
+    items: [
+      {
+        title: 'Introduction',
+        href: '/guide/introduction/',
+        description:
+          'What Plurimath is, the common formula model, and the notations it connects.',
+      },
+      {
+        title: 'Installation',
+        href: '/guide/installation/',
+        description:
+          'Install the Ruby gem, the TypeScript package, or load the browser module.',
+      },
+      {
+        title: 'Quick start',
+        href: '/guide/quickstart/',
+        description:
+          'Parse a formula and convert it to any supported notation in a few lines.',
+      },
+    ],
+  },
+  {
+    label: 'Guides',
+    items: [
+      {
+        title: 'Notations and formats',
+        href: '/guide/notations/',
+        description:
+          'MathML, OMML, LaTeX math, AsciiMath, UnicodeMath, HTML, and UnitsML at a glance.',
+      },
+      {
+        title: 'Conversion matrix',
+        href: '/guide/conversions/',
+        description:
+          'Which inputs convert to which outputs, with the options that shape the result.',
+      },
+      {
+        title: 'Command line',
+        href: '/guide/cli/',
+        description:
+          'Convert formulas from a shell with the Ruby gem and TypeScript CLIs.',
+      },
+      {
+        title: 'API usage',
+        href: '/usage/',
+        description:
+          'The Ruby and JavaScript API: parsing, conversion methods, and examples.',
+      },
+    ],
+  },
+  {
+    label: 'Reference',
+    items: [
+      {
+        title: 'Functions',
+        href: '/functions/',
+        description:
+          'Every supported function, with examples in AsciiMath, LaTeX, MathML, OMML, and UnicodeMath.',
+      },
+      {
+        title: 'Symbols',
+        href: '/symbols/',
+        description:
+          'The symbol table across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML.',
+      },
+      {
+        title: 'Specifications',
+        href: '/specs/',
+        description: 'Standards references for each notation and Plurimath specifications.',
+      },
+    ],
+  },
+  {
+    label: 'Project',
+    items: [
+      {
+        title: 'Contributing',
+        href: '/guide/contributing/',
+        description:
+          'Repository layout, local development, and the checks a change must pass.',
+      },
+      {
+        title: 'About',
+        href: '/about/',
+        description:
+          'What Plurimath is, the ecosystem of libraries around it, and how it is licensed.',
+      },
+    ],
+  },
+];
+
+export function isActiveHref(activePath: string, href: string): boolean {
+  if (href === '/guide/') return activePath === '/guide/';
+  return activePath === href || activePath.startsWith(href);
+}

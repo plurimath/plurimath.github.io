@@ -3,10 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 const symbolsPath = path.join(process.cwd(), '_data', 'symbols_list.yml');
 const symbolsList = yaml.load(fs.readFileSync(symbolsPath, 'utf8')) as Array<Record<string, string[]>>;
 const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
+const total = symbolsList.length;
+
+const searchText = (entry: Record<string, string[]>) =>
+  [...types, 'html']
+    .flatMap((key) => entry[key] || [])
+    .join(' ')
+    .toLowerCase();
 ---
 
 <BaseLayout
@@ -15,13 +23,53 @@ const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
   canonicalPath="/symbols/"
   ogType="article"
 >
-  <div class="mx-auto max-w-7xl px-6 py-12">
-    <h1 class="mb-2 text-3xl font-bold">Plurimath supported symbols</h1>
-    <p class="mb-8 text-gray-500 dark:text-gray-400">
-      Symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML in Plurimath.
-    </p>
-    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+  <div class="mx-auto max-w-7xl px-6 py-8 lg:py-12">
+    <Breadcrumbs
+      items={[
+        { label: 'Documentation', href: '/guide/' },
+        { label: 'Symbols' },
+      ]}
+    />
+    <header class="mb-8 max-w-3xl">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        Reference
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Plurimath supported symbols</h1>
+      <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
+        {total} symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML.
+        The first column shows the rendered symbol; the others give its source in each
+        notation.
+      </p>
+    </header>
+
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-1 items-center gap-3">
+        <label for="symbol-filter" class="sr-only">Filter symbols</label>
+        <input
+          id="symbol-filter"
+          type="search"
+          placeholder="Filter symbols, e.g. forall or alpha"
+          autocomplete="off"
+          data-symbol-filter
+          class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-900"
+        />
+        <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400" data-symbol-count aria-live="polite">
+          {total} symbols
+        </p>
+      </div>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        See also{' '}
+        <a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">functions</a>,{' '}
+        <a href="/specs/" class="text-blue-700 hover:underline dark:text-blue-400">specifications</a>, and{' '}
+        <a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">notations</a>.
+      </p>
+    </div>
+
+    <div class="max-h-[75vh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
       <table class="symbols-table">
+        <caption class="sr-only">
+          Symbols supported by Plurimath in AsciiMath, LaTeX, UnicodeMath, MathML, and OMML
+        </caption>
         <thead>
           <tr>
             <th scope="col">Presentation</th>
@@ -34,7 +82,7 @@ const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
         </thead>
         <tbody>
           {symbolsList.map((entry) => (
-            <tr>
+            <tr data-symbol-row data-search={searchText(entry)}>
               <td>
                 <math xmlns="http://www.w3.org/1998/Math/MathML">
                   <mo set:html={entry.html?.[0] || ''} />
@@ -54,7 +102,37 @@ const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
         </tbody>
       </table>
     </div>
+    <p data-symbol-empty class="hidden py-8 text-center text-gray-500 dark:text-gray-400">
+      No symbols match that filter.
+    </p>
   </div>
+
+  <script>
+    const input = document.querySelector('[data-symbol-filter]');
+    if (input) {
+      const rows = Array.from(document.querySelectorAll('[data-symbol-row]'));
+      const count = document.querySelector('[data-symbol-count]');
+      const empty = document.querySelector('[data-symbol-empty]');
+      const total = rows.length;
+
+      const apply = () => {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach((row) => {
+          const text = row.getAttribute('data-search') || '';
+          const show = query === '' || text.includes(query);
+          row.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (count) {
+          count.textContent = query === '' ? `${total} symbols` : `${visible} of ${total} symbols`;
+        }
+        if (empty) empty.hidden = visible !== 0;
+      };
+
+      input.addEventListener('input', apply);
+    }
+  </script>
 
   <script is:inline>
     (function () {

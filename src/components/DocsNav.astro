@@ -1,62 +1,58 @@
 ---
-import { getCollection } from 'astro:content';
+import DocsNavPanel from './DocsNavPanel.astro';
 
 interface Props {
   currentSlug?: string;
 }
 
 const { currentSlug = '' } = Astro.props;
-const allFunctions = await getCollection('functions');
-
-const groups = [
-  { key: 'unary', label: 'Unary' },
-  { key: 'binary', label: 'Binary' },
-  { key: 'ternary', label: 'Ternary' },
-  { key: 'n-ary', label: 'N-ary' },
-];
-
-const byType = new Map<string, typeof allFunctions>();
-for (const fn of allFunctions) {
-  const t = fn.data.functionType.toLowerCase();
-  const list = byType.get(t) || [];
-  list.push(fn);
-  byType.set(t, list);
-}
-for (const list of byType.values()) {
-  list.sort((a, b) => a.data.functionName.localeCompare(b.data.functionName));
-}
 ---
 
 <aside
-  class="docs-nav mb-8 max-h-[65vh] overflow-y-auto border-b border-gray-200 pb-4 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6 dark:border-gray-800"
-  aria-label="Plurimath functions navigation"
+  class="docs-nav hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:border-r lg:border-gray-200 lg:pr-5 dark:border-gray-800"
+  aria-label="Documentation and function navigation"
 >
-  {groups.map((group) => {
-    const items = byType.get(group.key) || [];
-    if (items.length === 0) return null;
-    return (
-      <div class="mb-6 last:mb-0">
-        <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-          {group.label}
-        </div>
-        <ul class="space-y-0.5">
-          {items.map((fn) => (
-            <li>
-              <a
-                href={`/functions/${fn.data.functionName}/`}
-                class:list={[
-                  'block rounded px-2 py-0.5 text-sm transition-colors',
-                  currentSlug === fn.data.functionName
-                    ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-400'
-                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
-                ]}
-              >
-                {fn.data.functionName}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    );
-  })}
+  <DocsNavPanel idPrefix="desktop" currentSlug={currentSlug} />
 </aside>
+
+<details class="mb-8 rounded-xl border border-gray-200 dark:border-gray-800 lg:hidden">
+  <summary class="cursor-pointer px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-200">
+    Documentation and functions menu
+  </summary>
+  <div class="border-t border-gray-200 px-4 py-4 dark:border-gray-800">
+    <DocsNavPanel idPrefix="mobile" currentSlug={currentSlug} />
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll('[data-function-filter]').forEach((input) => {
+    if (input.dataset.bound === 'true') return;
+    input.dataset.bound = 'true';
+    const panel = input.closest('aside, details');
+    if (!panel) return;
+    const items = Array.from(panel.querySelectorAll('[data-function-item]'));
+    const groups = Array.from(panel.querySelectorAll('[data-function-group]'));
+    const count = panel.querySelector('[data-function-count]');
+    const empty = panel.querySelector('[data-function-empty]');
+    const total = items.length;
+
+    const apply = () => {
+      const query = input.value.trim().toLowerCase();
+      let visible = 0;
+      items.forEach((item) => {
+        const name = item.getAttribute('data-function-name') || '';
+        const show = query === '' || name.toLowerCase().includes(query);
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      groups.forEach((group) => {
+        const any = Array.from(group.querySelectorAll('[data-function-item]')).some((item) => !item.hidden);
+        group.hidden = !any;
+      });
+      if (count) count.textContent = query === '' ? String(total) : `${visible} / ${total}`;
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    input.addEventListener('input', apply);
+  });
+</script>

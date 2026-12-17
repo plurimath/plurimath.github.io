@@ -1,0 +1,40 @@
+---
+import { docsNav, isActiveHref } from '../lib/docs-nav';
+
+interface Props {
+  activePath: string;
+}
+
+const { activePath } = Astro.props;
+---
+
+<nav aria-label="Documentation">
+  {docsNav.map((group) => (
+    <div class="mb-6 last:mb-0">
+      <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+        {group.label}
+      </div>
+      <ul class="space-y-0.5">
+        {group.items.map((item) => {
+          const active = isActiveHref(activePath, item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'block rounded px-2 py-1 text-sm transition-colors',
+                  active
+                    ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
+                ]}
+              >
+                {item.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</nav>
