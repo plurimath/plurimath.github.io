@@ -1,31 +1,85 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocsNav from '../../components/DocsNav.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PagerNav from '../../components/PagerNav.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const functions = await getCollection('functions');
-  return functions.map((fn) => ({
+  const TYPE_ORDER = ['unary', 'binary', 'ternary', 'n-ary'];
+  const functions = (await getCollection('functions')).sort((a, b) => {
+    const ai = TYPE_ORDER.indexOf(a.data.functionType.toLowerCase());
+    const bi = TYPE_ORDER.indexOf(b.data.functionType.toLowerCase());
+    if (ai !== bi) return ai - bi;
+    return a.data.functionName.localeCompare(b.data.functionName);
+  });
+  return functions.map((fn, index) => ({
     params: { slug: fn.data.functionName },
-    props: { fn },
+    props: {
+      fn,
+      prev: index > 0 ? functions[index - 1] : undefined,
+      next: index < functions.length - 1 ? functions[index + 1] : undefined,
+    },
   }));
 }
 
-const { fn } = Astro.props;
+const { fn, prev, next } = Astro.props;
 const { Content } = await render(fn);
+const plainTitle = fn.data.title.replace(/`/g, '');
+const titleHtml = fn.data.title.replace(/`([^`]+)`/g, '<code>$1</code>');
+const typeSlug = fn.data.functionType.toLowerCase();
+const linkFor = (item: typeof fn) => ({
+  title: item.data.title.replace(/`/g, ''),
+  href: `/functions/${item.data.functionName}/`,
+});
 ---
 
 <BaseLayout
-  title={fn.data.title}
+  title={plainTitle}
   description={`Plurimath ${fn.data.functionName} (${fn.data.functionType}) function conversion examples across AsciiMath, LaTeX, MathML, OMML, and UnicodeMath.`}
   canonicalPath={fn.data.canonicalPath}
   ogType="article"
 >
-  <div class="mx-auto max-w-7xl px-6 py-12 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+  <div class="mx-auto max-w-7xl px-6 py-8 lg:py-12 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
     <DocsNav currentSlug={fn.data.functionName} />
-    <article class="prose prose-lg max-w-none min-w-0 dark:prose-invert">
-      <h1>{fn.data.title}</h1>
-      <Content />
-    </article>
+    <div class="min-w-0">
+      <Breadcrumbs
+        items={[
+          { label: 'Documentation', href: '/guide/' },
+          { label: 'Functions', href: '/functions/' },
+          { label: fn.data.functionName },
+        ]}
+      />
+      <header class="mb-8 max-w-3xl">
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+          <span>Function reference</span>
+          <span aria-hidden="true" class="text-gray-300 dark:text-gray-600">/</span>
+          <a href={`/functions/#${typeSlug}`} class="hover:underline">
+            {fn.data.functionType} function
+          </a>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+          <span set:html={titleHtml} />
+        </h1>
+        <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
+          Conversion examples for <code class="font-mono text-base">{fn.data.functionName}</code> across
+          AsciiMath, LaTeX, MathML, OMML, and UnicodeMath.
+        </p>
+      </header>
+
+      <article class="prose prose-lg max-w-3xl min-w-0 dark:prose-invert">
+        <Content />
+      </article>
+
+      <div class="max-w-3xl">
+        <PagerNav label="Function pages" prev={prev ? linkFor(prev) : undefined} next={next ? linkFor(next) : undefined} />
+        <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+          See also:{' '}
+          <a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">all functions</a>,{' '}
+          <a href="/symbols/" class="text-blue-700 hover:underline dark:text-blue-400">symbol table</a>, and{' '}
+          <a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">conversion matrix</a>.
+        </p>
+      </div>
+    </div>
   </div>
 </BaseLayout>

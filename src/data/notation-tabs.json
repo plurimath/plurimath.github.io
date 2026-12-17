@@ -1,0 +1,30 @@
+{
+  "preview": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" displaystyle=\"true\">\n  <mrow>\n    <munderover>\n      <mo>&#x2211;</mo>\n      <mrow>\n        <mi>i</mi>\n        <mo>=</mo>\n        <mn>1</mn>\n      </mrow>\n      <mi>n</mi>\n    </munderover>\n    <msup>\n      <mi>i</mi>\n      <mn>3</mn>\n    </msup>\n  </mrow>\n  <mo>=</mo>\n  <msup>\n    <mrow>\n      <mo>(</mo>\n      <mfrac>\n        <mrow>\n          <mi>n</mi>\n          <mrow>\n            <mo>(</mo>\n            <mi>n</mi>\n            <mo>+</mo>\n            <mn>1</mn>\n            <mo>)</mo>\n          </mrow>\n        </mrow>\n        <mn>2</mn>\n      </mfrac>\n      <mo>)</mo>\n    </mrow>\n    <mn>2</mn>\n  </msup>\n</math>",
+  "tabs": [
+    {
+      "id": "asciimath",
+      "label": "AsciiMath",
+      "code": "sum_(i = 1)^(n) i^(3) = (frac(n (n + 1))(2))^(2)"
+    },
+    {
+      "id": "latex",
+      "label": "LaTeX",
+      "code": "\\sum_{i = 1}^{n} i^{3} = ( \\frac{n ( n + 1 )}{2} )^{2}"
+    },
+    {
+      "id": "unicodemath",
+      "label": "UnicodeMath",
+      "code": "∑_(i = 1)^(n)▒〖i^(3)〗 = ((n (n + 1))/(2))^(2)"
+    },
+    {
+      "id": "mathml",
+      "label": "MathML",
+      "code": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" displaystyle=\"true\">\n  <mrow>\n    <munderover>\n      <mo>&#x2211;</mo>\n      <mrow>\n        <mi>i</mi>\n        <mo>=</mo>\n        <mn>1</mn>\n      </mrow>\n      <mi>n</mi>\n    </munderover>\n    <msup>\n      <mi>i</mi>\n      <mn>3</mn>\n    </msup>\n  </mrow>\n  <mo>=</mo>\n  <msup>\n    <mrow>\n      <mo>(</mo>\n      <mfrac>\n        <mrow>\n          <mi>n</mi>\n          <mrow>\n            <mo>(</mo>\n            <mi>n</mi>\n            <mo>+</mo>\n            <mn>1</mn>\n            <mo>)</mo>\n          </mrow>\n        </mrow>\n        <mn>2</mn>\n      </mfrac>\n      <mo>)</mo>\n    </mrow>\n    <mn>2</mn>\n  </msup>\n</math>"
+    },
+    {
+      "id": "omml",
+      "label": "OMML",
+      "code": "<m:oMathPara xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:mo=\"http://schemas.microsoft.com/office/mac/office/2008/main\" xmlns:mv=\"urn:schemas-microsoft-com:mac:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:w15=\"http://schemas.microsoft.com/office/word/2012/wordml\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\">\n  <m:oMath>\n    <m:nary>\n      <m:naryPr>\n        <m:chr m:val=\"∑\"/>\n        <m:limLoc m:val=\"undOvr\"/>\n        <m:subHide m:val=\"off\"/>\n        <m:supHide m:val=\"off\"/>\n      </m:naryPr>\n      <m:sub>\n        <m:r>\n          <m:t>i</m:t>\n        </m:r>\n        <m:r>\n          <m:t>=</m:t>\n        </m:r>\n        <m:r>\n          <m:t>1</m:t>\n        </m:r>\n      </m:sub>\n      <m:sup>\n        <m:r>\n          <m:t>n</m:t>\n        </m:r>\n      </m:sup>\n      <m:e>\n        <m:sSup>\n          <m:sSupPr>\n            <m:ctrlPr>\n              <w:rPr>\n                <w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/>\n                <w:i/>\n              </w:rPr>\n            </m:ctrlPr>\n          </m:sSupPr>\n          <m:e>\n            <m:r>\n              <m:t>i</m:t>\n            </m:r>\n          </m:e>\n          <m:sup>\n            <m:r>\n              <m:t>3</m:t>\n            </m:r>\n          </m:sup>\n        </m:sSup>\n      </m:e>\n    </m:nary>\n    <m:r>\n      <m:t>=</m:t>\n    </m:r>\n    <m:sSup>\n      <m:sSupPr>\n        <m:ctrlPr>\n          <w:rPr>\n            <w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/>\n            <w:i/>\n          </w:rPr>\n        </m:ctrlPr>\n      </m:sSupPr>\n      <m:e>\n        <m:d>\n          <m:dPr>\n            <m:begChr m:val=\"(\"/>\n            <m:sepChr m:val=\"\"/>\n            <m:endChr m:val=\")\"/>\n          </m:dPr>\n          <m:e>\n            <m:f>\n              <m:fPr>\n                <m:ctrlPr>\n                  <w:rPr>\n                    <w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/>\n                    <w:i/>\n                  </w:rPr>\n                </m:ctrlPr>\n              </m:fPr>\n              <m:num>\n                <m:r>\n                  <m:t>n</m:t>\n                </m:r>\n                <m:d>\n                  <m:dPr>\n                    <m:begChr m:val=\"(\"/>\n                    <m:sepChr m:val=\"\"/>\n                    <m:endChr m:val=\")\"/>\n                  </m:dPr>\n                  <m:e>\n                    <m:r>\n                      <m:t>n</m:t>\n                    </m:r>\n                    <m:r>\n                      <m:t>+</m:t>\n                    </m:r>\n                    <m:r>\n                      <m:t>1</m:t>\n                    </m:r>\n                  </m:e>\n                </m:d>\n              </m:num>\n              <m:den>\n                <m:r>\n                  <m:t>2</m:t>\n                </m:r>\n              </m:den>\n            </m:f>\n          </m:e>\n        </m:d>\n      </m:e>\n      <m:sup>\n        <m:r>\n          <m:t>2</m:t>\n        </m:r>\n      </m:sup>\n    </m:sSup>\n  </m:oMath>\n</m:oMathPara>"
+    }
+  ]
+}

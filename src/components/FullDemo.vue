@@ -23,7 +23,6 @@
       class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950"
       @submit.prevent
     >
-      <h1 class="text-2xl font-semibold">Live Demo</h1>
       <div class="io-section grid gap-4 md:grid-cols-[1fr_auto_1fr] md:items-start">
         <div class="io-col flex flex-col gap-2">
           <div class="io-header flex flex-wrap items-center gap-2 text-sm font-medium">
@@ -34,11 +33,11 @@
               class="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
               @change="handleFromFormatChange"
             >
-              <option value="asciimath">Asciimath</option>
-              <option value="omml">Omml</option>
-              <option value="html">Html</option>
-              <option value="mathml">Mathml</option>
-              <option value="latex">Latex</option>
+              <option value="asciimath">AsciiMath</option>
+              <option value="omml">OMML</option>
+              <option value="html">HTML</option>
+              <option value="mathml">MathML</option>
+              <option value="latex">LaTeX</option>
               <option value="unicode">UnicodeMath</option>
             </select>
           </div>
@@ -46,6 +45,7 @@
             id="from"
             v-model="fromText"
             rows="6"
+            aria-label="Input formula"
             placeholder="Enter a formula..."
             class="min-h-[140px] w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
             @input="scheduleConvert"
@@ -97,11 +97,11 @@
               class="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
               @change="scheduleConvert"
             >
-              <option value="Asciimath">Asciimath</option>
-              <option value="Omml">Omml</option>
-              <option value="Html">Html</option>
-              <option value="Mathml">Mathml</option>
-              <option value="Latex">Latex</option>
+              <option value="Asciimath">AsciiMath</option>
+              <option value="Omml">OMML</option>
+              <option value="Html">HTML</option>
+              <option value="Mathml">MathML</option>
+              <option value="Latex">LaTeX</option>
               <option value="Unicodemath">UnicodeMath</option>
             </select>
             <label v-if="toFmt === 'Mathml'" class="intent-check inline-flex items-center gap-1.5 text-sm font-normal">
@@ -114,6 +114,7 @@
             :value="toText"
             readonly
             rows="6"
+            aria-label="Output formula"
             class="min-h-[140px] w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
           ></textarea>
         </div>
@@ -122,6 +123,7 @@
       <div
         id="preview"
         ref="previewEl"
+        aria-label="Rendered preview"
         :data-renderer="useMathJax ? 'mathjax' : 'mathml'"
         class="min-h-[70px] overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-xl dark:border-gray-800 dark:bg-gray-900"
       ></div>

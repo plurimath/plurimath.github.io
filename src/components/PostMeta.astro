@@ -12,9 +12,10 @@ interface Author {
 interface Props {
   authors: Author[];
   date: Date;
+  readingTime?: string;
 }
 
-const { authors, date } = Astro.props;
+const { authors, date, readingTime } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   month: 'long',
@@ -101,5 +102,8 @@ const authorItems = authors.map((author) => ({ ...author, avatar: avatarUrl(auth
       </svg>
       {formattedDate}
     </time>
+    {readingTime && (
+      <span class="text-gray-500 dark:text-gray-400">{readingTime}</span>
+    )}
   </div>
 </div>

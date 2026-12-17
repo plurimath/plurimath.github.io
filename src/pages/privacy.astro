@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 ---
 
 <BaseLayout
@@ -8,10 +9,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   canonicalPath="/privacy/"
 >
   <div class="mx-auto max-w-3xl px-6 py-12">
+    <Breadcrumbs items={[{ label: 'Privacy Policy' }]} />
     <article class="prose prose-lg max-w-none dark:prose-invert">
       <h1>Privacy Policy</h1>
       <p>
-        This website is an open source documentation and demonstration site for <strong>Plurimath</strong>,
+        This website is an open source documentation and demonstration site for <strong>Plurimath</strong>,{' '}
         an open source project of <a href="https://www.ribose.com/">Ribose</a>.
       </p>
 

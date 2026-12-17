@@ -1,32 +1,87 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostMeta from '../../components/PostMeta.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PagerNav from '../../components/PagerNav.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
+  const posts = (await getCollection('blog')).sort(
+    (a, b) => a.data.date.getTime() - b.data.date.getTime()
+  );
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post },
+    props: {
+      post,
+      prev: index > 0 ? posts[index - 1] : undefined,
+      next: index < posts.length - 1 ? posts[index + 1] : undefined,
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
+const description = post.data.description || post.data.excerpt || post.data.title;
+const publishedTime = post.data.date.toISOString();
+const authorNames = post.data.authors.map((author) => author.name);
+const words = (post.body || '').split(/\s+/).filter(Boolean).length;
+const readingTime = `${Math.max(1, Math.round(words / 200))} min read`;
+
+const canonicalUrl = `https://www.plurimath.org${post.data.canonicalPath}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': post.data.schemaType || 'BlogPosting',
+  headline: post.data.title,
+  description,
+  datePublished: publishedTime,
+  dateModified: publishedTime,
+  url: canonicalUrl,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+  author:
+    authorNames.length > 0
+      ? authorNames.map((name) => ({ '@type': 'Person', name }))
+      : { '@type': 'Organization', name: 'Ribose' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Ribose Group Inc.',
+    url: 'https://www.ribose.com',
+  },
+  image: 'https://www.plurimath.org/og-image.png',
+};
 ---
 
 <BaseLayout
   title={post.data.title}
-  description={post.data.description || post.data.excerpt || post.data.title}
+  description={description}
   canonicalPath={post.data.canonicalPath}
   ogType="article"
-  publishedTime={post.data.date.toISOString()}
+  publishedTime={publishedTime}
+  jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-3xl px-6 py-12">
-    <PostMeta authors={post.data.authors} date={post.data.date} />
+    <Breadcrumbs
+      items={[
+        { label: 'Blog', href: '/blog/' },
+        { label: post.data.title },
+      ]}
+    />
+    <PostMeta authors={post.data.authors} date={post.data.date} readingTime={readingTime} />
     <article class="prose prose-lg max-w-none dark:prose-invert">
       <h1>{post.data.title}</h1>
       <Content />
     </article>
+
+    <div class="max-w-none">
+      <PagerNav
+        label="Blog posts"
+        prev={prev ? { title: prev.data.title, href: `/blog/${prev.id}/` } : undefined}
+        next={next ? { title: next.data.title, href: `/blog/${next.id}/` } : undefined}
+      />
+      <p class="mt-8 text-sm">
+        <a href="/blog/" class="text-blue-700 hover:underline dark:text-blue-400">
+          &larr; All posts
+        </a>
+      </p>
+    </div>
   </div>
 </BaseLayout>

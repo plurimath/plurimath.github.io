@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  idPrefix: string;
+  currentSlug?: string;
+}
+
+const { idPrefix, currentSlug = '' } = Astro.props;
+const activePath = Astro.url.pathname;
+const allFunctions = await getCollection('functions');
+
+const docsLinks = [
+  { title: 'Documentation', href: '/guide/' },
+  { title: 'API usage', href: '/usage/' },
+  { title: 'Functions', href: '/functions/' },
+  { title: 'Symbols', href: '/symbols/' },
+  { title: 'Specifications', href: '/specs/' },
+];
+
+const groups = [
+  { key: 'unary', label: 'Unary' },
+  { key: 'binary', label: 'Binary' },
+  { key: 'ternary', label: 'Ternary' },
+  { key: 'n-ary', label: 'N-ary' },
+];
+
+const byType = new Map<string, typeof allFunctions>();
+for (const fn of allFunctions) {
+  const t = fn.data.functionType.toLowerCase();
+  const list = byType.get(t) || [];
+  list.push(fn);
+  byType.set(t, list);
+}
+for (const list of byType.values()) {
+  list.sort((a, b) => a.data.functionName.localeCompare(b.data.functionName));
+}
+
+const isDocsActive = (href: string) => {
+  if (href === '/guide/') return activePath === '/guide/' || activePath.startsWith('/guide/');
+  return activePath === href || activePath.startsWith(href);
+};
+---
+
+<nav aria-label="Documentation">
+  <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+    Documentation
+  </div>
+  <ul class="space-y-0.5">
+    {docsLinks.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          aria-current={isDocsActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'block rounded px-2 py-1 text-sm transition-colors',
+            isDocsActive(link.href)
+              ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
+              : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
+          ]}
+        >
+          {link.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<div>
+  <div class="mb-2 flex items-baseline justify-between text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+    <span>Functions</span>
+    <span data-function-count class="font-normal normal-case tracking-normal">{allFunctions.length}</span>
+  </div>
+  <label for={`${idPrefix}-function-filter`} class="sr-only">Filter functions</label>
+  <input
+    id={`${idPrefix}-function-filter`}
+    type="search"
+    placeholder="Filter functions…"
+    autocomplete="off"
+    data-function-filter
+    class="mb-3 w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-900"
+  />
+  {groups.map((group) => {
+    const items = byType.get(group.key) || [];
+    if (items.length === 0) return null;
+    return (
+      <div class="mb-5 last:mb-0" data-function-group>
+        <div class="mb-1.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          {group.label}
+        </div>
+        <ul class="space-y-0.5">
+          {items.map((fn) => (
+            <li data-function-item data-function-name={fn.data.functionName}>
+              <a
+                href={`/functions/${fn.data.functionName}/`}
+                aria-current={currentSlug === fn.data.functionName ? 'page' : undefined}
+                class:list={[
+                  'block rounded px-2 py-0.5 text-sm transition-colors',
+                  currentSlug === fn.data.functionName
+                    ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
+                ]}
+              >
+                {fn.data.functionName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+  <p data-function-empty class="hidden text-sm text-gray-500 dark:text-gray-400">
+    No functions match.
+  </p>
+</div>

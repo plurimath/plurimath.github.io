@@ -1,14 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FullDemo from '../components/FullDemo.vue';
 ---
 
 <BaseLayout
-  title="Demo"
-  description="Interactive Plurimath math formula converter demo."
+  title="Live Demo"
+  description="Convert a formula between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath in your browser."
   canonicalPath="/demo/"
 >
-  <div class="mx-auto max-w-5xl px-6 py-12">
+  <div class="mx-auto max-w-5xl px-6 py-8 lg:py-12">
+    <Breadcrumbs items={[{ label: 'Documentation', href: '/guide/' }, { label: 'Live Demo' }]} />
+    <header class="mb-8 max-w-3xl">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        Converter
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Live Demo</h1>
+      <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
+        Convert a formula between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath.
+        The converter runs locally in your browser — nothing is sent to a server.
+      </p>
+    </header>
+
     <FullDemo client:visible />
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <h2 class="font-semibold">Swap</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Reverse the conversion when you already have a result in hand. The input
+          notation becomes the output and vice versa.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <h2 class="font-semibold">Display intent</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Add MathML intent attributes to MathML output. Read about{' '}
+          <a href="/blog/2024-09-18-intent-support/" class="text-blue-700 hover:underline dark:text-blue-400">semantic math in Plurimath</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <h2 class="font-semibold">References</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Browse <a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">notations</a>,{' '}
+          <a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">functions</a>, and{' '}
+          <a href="/symbols/" class="text-blue-700 hover:underline dark:text-blue-400">symbols</a>.
+        </p>
+      </div>
+    </div>
   </div>
 </BaseLayout>
