@@ -1,15 +1,28 @@
 <template>
-  <form class="pm-demo-form" @submit.prevent>
-    <h2>Live Demo</h2>
+  <form
+    class="flex w-full flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950"
+    @submit.prevent
+  >
+    <h2 class="text-2xl font-semibold">Live Demo</h2>
     <div id="flash-messages">
-      <p v-if="errorMsg" id="error" role="alert" class="pm-error">
+      <p
+        v-if="errorMsg"
+        id="error"
+        role="alert"
+        class="rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-700 dark:bg-red-950 dark:text-red-300"
+      >
         {{ errorMsg }}
       </p>
     </div>
 
-    <div class="pm-row">
-      <label for="fromfmt">Input</label>
-      <select id="fromfmt" v-model="fromFmt" @change="scheduleConvert">
+    <div class="flex items-center gap-3 text-sm font-medium">
+      <label for="fromfmt" class="w-20 shrink-0 text-gray-600 dark:text-gray-300">Input</label>
+      <select
+        id="fromfmt"
+        v-model="fromFmt"
+        class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
+        @change="scheduleConvert"
+      >
         <option value="asciimath">AsciiMath</option>
         <option value="omml">OMML</option>
         <option value="html">HTML</option>
@@ -23,22 +36,38 @@
       v-model="fromText"
       rows="4"
       aria-label="Input formula"
+      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
       @input="scheduleConvert"
     ></textarea>
 
-    <div id="renderer" class="pm-row">
-      <label for="mathmlEngine">Rendering</label>
-      <select id="mathmlEngine" v-model="engine" @change="renderPreview">
+    <div id="renderer" class="flex items-center gap-3 text-sm font-medium">
+      <label for="mathmlEngine" class="w-20 shrink-0 text-gray-600 dark:text-gray-300">Rendering</label>
+      <select
+        id="mathmlEngine"
+        v-model="engine"
+        class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
+        @change="renderPreview"
+      >
         <option value="mathjax">MathJax</option>
         <option value="mathml">Browser native</option>
       </select>
     </div>
 
-    <div id="preview" ref="previewEl" :data-renderer="engine"></div>
+    <div
+      id="preview"
+      ref="previewEl"
+      :data-renderer="engine"
+      class="min-h-[60px] overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-xl dark:border-gray-800 dark:bg-gray-900"
+    ></div>
 
-    <div class="pm-row">
-      <label for="tofmt">Output</label>
-      <select id="tofmt" v-model="toFmt" @change="scheduleConvert">
+    <div class="flex items-center gap-3 text-sm font-medium">
+      <label for="tofmt" class="w-20 shrink-0 text-gray-600 dark:text-gray-300">Output</label>
+      <select
+        id="tofmt"
+        v-model="toFmt"
+        class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
+        @change="scheduleConvert"
+      >
         <option value="Asciimath">AsciiMath</option>
         <option value="Omml">OMML</option>
         <option value="Html">HTML</option>
@@ -47,10 +76,24 @@
       </select>
     </div>
 
-    <textarea id="to" :value="toText" readonly rows="4" aria-label="Output formula"></textarea>
+    <textarea
+      id="to"
+      :value="toText"
+      readonly
+      rows="4"
+      aria-label="Output formula"
+      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
+    ></textarea>
 
-    <label for="math_tree">Rendering Tree</label>
-    <textarea id="math_tree" :value="treeText" wrap="off" readonly rows="6"></textarea>
+    <label for="math_tree" class="text-sm font-medium text-gray-600 dark:text-gray-300">Rendering Tree</label>
+    <textarea
+      id="math_tree"
+      :value="treeText"
+      wrap="off"
+      readonly
+      rows="6"
+      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-xs dark:border-gray-700 dark:bg-gray-900"
+    ></textarea>
   </form>
 </template>
 
@@ -151,62 +194,3 @@ onMounted(async () => {
   }
 });
 </script>
-
-<style scoped>
-.pm-demo-form {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  row-gap: 0.9rem;
-  padding: 1.25rem;
-  background-color: var(--pm-surface);
-  color: var(--pm-text);
-  border-radius: 0.5rem;
-  box-shadow: var(--pm-card-shadow);
-}
-.pm-demo-form h2 {
-  margin: 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-.pm-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.pm-row select {
-  flex: 1;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--pm-border);
-  border-radius: 0.375rem;
-  background-color: var(--pm-surface);
-  color: var(--pm-text);
-}
-textarea {
-  width: 100%;
-  min-height: 110px;
-  padding: 0.75rem;
-  font-size: 1.1rem;
-  border: 1px solid var(--pm-border);
-  border-radius: 0.375rem;
-  background-color: var(--pm-surface-code);
-  color: var(--pm-text);
-}
-#math_tree {
-  font-size: 0.85rem;
-  font-family: var(--font-mono);
-}
-#preview {
-  font-size: 1.35rem;
-  padding: 1rem;
-  border: 1px solid var(--pm-border);
-  border-radius: 0.375rem;
-  min-height: 60px;
-  overflow-x: auto;
-}
-.pm-error {
-  color: #dc2626;
-  margin: 0;
-  font-weight: 600;
-}
-</style>
