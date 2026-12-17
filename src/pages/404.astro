@@ -7,12 +7,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="The requested page could not be found."
   canonicalPath="/404.html"
 >
-  <section class="container-narrow" style="text-align: center; padding-top: 4rem; padding-bottom: 5rem;">
-    <h1 style="font-size: 4rem; line-height: 1; margin-bottom: 1rem;">404</h1>
-    <p><strong>Page not found :(</strong></p>
-    <p>The requested page could not be found.</p>
-    <p style="margin-top: 1.5rem;">
-      <a href="/">Return to Plurimath home</a>
+  <div class="mx-auto max-w-3xl px-6 py-24 text-center">
+    <p class="text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">404</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">Page not found</h1>
+    <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">
+      The requested page could not be found.
     </p>
-  </section>
+    <p class="mt-8">
+      <a href="/" class="text-blue-700 hover:underline dark:text-blue-400">Return to Plurimath home</a>
+    </p>
+  </div>
 </BaseLayout>

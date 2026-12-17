@@ -22,14 +22,11 @@ const { Content } = await render(post);
   ogType="article"
   publishedTime={post.data.date.toISOString()}
 >
-  <article class="container-narrow prose">
-    <header style="margin-bottom: 2rem;">
+  <div class="mx-auto max-w-3xl px-6 py-12">
+    <PostMeta authors={post.data.authors} date={post.data.date} />
+    <article class="prose prose-lg max-w-none dark:prose-invert">
       <h1>{post.data.title}</h1>
-      <p style="color: var(--pm-text-muted); font-size: 0.95rem;">
-        <PostMeta authors={post.data.authors} date={post.data.date} />
-      </p>
-    </header>
-
-    <Content />
-  </article>
+      <Content />
+    </article>
+  </div>
 </BaseLayout>

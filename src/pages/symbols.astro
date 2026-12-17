@@ -15,31 +15,34 @@ const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
   canonicalPath="/symbols/"
   ogType="article"
 >
-  <article class="container-wide prose">
-    <h1>Plurimath supported symbols</h1>
-    <div style="overflow-x: auto;">
+  <div class="mx-auto max-w-7xl px-6 py-12">
+    <h1 class="mb-2 text-3xl font-bold">Plurimath supported symbols</h1>
+    <p class="mb-8 text-gray-500 dark:text-gray-400">
+      Symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML in Plurimath.
+    </p>
+    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
       <table class="symbols-table">
         <thead>
           <tr>
-            <th>Presentation</th>
-            <th>AsciiMath</th>
-            <th>LaTeX</th>
-            <th>UnicodeMath</th>
-            <th>MathML</th>
-            <th>OMML</th>
+            <th scope="col">Presentation</th>
+            <th scope="col">AsciiMath</th>
+            <th scope="col">LaTeX</th>
+            <th scope="col">UnicodeMath</th>
+            <th scope="col">MathML</th>
+            <th scope="col">OMML</th>
           </tr>
         </thead>
         <tbody>
           {symbolsList.map((entry) => (
             <tr>
-              <td style="text-align: center;">
+              <td>
                 <math xmlns="http://www.w3.org/1998/Math/MathML">
                   <mo set:html={entry.html?.[0] || ''} />
                 </math>
               </td>
               {types.map((type) => (
                 <td>
-                  <ul style="margin: 0; padding-left: 1rem;">
+                  <ul>
                     {(entry[type] || []).map((sym) => (
                       <li><code>{sym}</code></li>
                     ))}
@@ -51,7 +54,7 @@ const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
         </tbody>
       </table>
     </div>
-  </article>
+  </div>
 
   <script is:inline>
     (function () {

@@ -1,41 +1,46 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostMeta from '../../components/PostMeta.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 ---
 
 <BaseLayout
   title="Blog"
   description="Updates on Plurimath development."
   canonicalPath="/blog/"
-  bodyClass="layout--blog-index"
 >
-  <section slot="hero" class="hero">
-    <div class="text">
-      <h1 class="title">Blog</h1>
-      <p class="subtitle">Updates on Plurimath development.</p>
-    </div>
-  </section>
-
-  <section class="container-wide">
-    <div class="post-grid">
+  <div class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="mb-2 text-3xl font-bold">Blog</h1>
+    <p class="mb-8 text-gray-500 dark:text-gray-400">Updates on Plurimath development.</p>
+    <div class="flex flex-col gap-6">
       {posts.map((post) => (
-        <article class="post-card">
-          <div>
-            <h3>
-              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-            </h3>
-            {post.data.excerpt && <p class="excerpt">{post.data.excerpt}</p>}
-          </div>
-          <div class="meta">
-            <PostMeta authors={post.data.authors} date={post.data.date} />
-          </div>
-        </article>
+        <a
+          href={`/blog/${post.id}/`}
+          class="block rounded-xl border border-gray-200 p-6 transition hover:border-blue-600 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <h2 class="mb-1 text-xl font-semibold">{post.data.title}</h2>
+          <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+            {formatDate(post.data.date)}
+            {post.data.authors.length > 0 && ` · ${post.data.authors.map((a) => a.name).join(', ')}`}
+          </p>
+          {(post.data.description || post.data.excerpt) && (
+            <p class="text-gray-600 dark:text-gray-300">
+              {post.data.description || post.data.excerpt}
+            </p>
+          )}
+        </a>
       ))}
     </div>
-  </section>
+  </div>
 </BaseLayout>

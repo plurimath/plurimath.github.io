@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="About Plurimath — converting between mathematical representation languages."
+  canonicalPath="/about/"
+  ogType="article"
+>
+  <div class="mx-auto max-w-3xl px-6 py-12">
+    <article class="prose prose-lg max-w-none dark:prose-invert">
+      <h1>About Plurimath</h1>
+      <p>
+        <strong>Plurimath</strong> provides a common data model for mathematical
+        representation languages and converts between them. A formula written in
+        one notation is parsed once and can be emitted in any other, so the same
+        mathematics can be published as MathML, embedded in a Word document as
+        OMML, or authored in LaTeX, AsciiMath, or UnicodeMath.
+      </p>
+
+      <h2>Supported notations</h2>
+      <ul>
+        <li><a href="https://www.w3.org/Math/">MathML</a> — MathML 3 and MathML 4</li>
+        <li><a href="https://devblogs.microsoft.com/math-in-office/officemath/">OMML</a> — Microsoft Office Math Markup Language</li>
+        <li><a href="https://en.wikibooks.org/wiki/LaTeX/Mathematics">LaTeX math</a></li>
+        <li><a href="https://asciimath.org">AsciiMath</a></li>
+        <li><a href="https://unicodemath.org">UnicodeMath</a> — Unicode Technical Note 28</li>
+      </ul>
+      <p>Plurimath also handles UnitsML for units in formulas.</p>
+
+      <h2>The ecosystem</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Description</th>
+            <th>Category</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/plurimath/plurimath">plurimath</a></td>
+            <td>Ruby gem for parsing and converting math formulas</td>
+            <td>Core</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/plurimath-ts">plurimath-ts</a></td>
+            <td>Native TypeScript implementation that powers the browser demo</td>
+            <td>Core</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/plurimath-rs">plurimath-rs</a></td>
+            <td>Native Rust implementation</td>
+            <td>Core</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/plurimath-python">plurimath-python</a></td>
+            <td>Python bindings to the Rust engines</td>
+            <td>Core</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/mml">mml</a></td>
+            <td>MathML 3 and 4 parser and builder for Ruby</td>
+            <td>Parser</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/omml">omml</a></td>
+            <td>OMML parser and builder for Ruby</td>
+            <td>Parser</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/amath">amath</a></td>
+            <td>AsciiMath parser for Ruby</td>
+            <td>Parser</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/latexmath">latexmath</a></td>
+            <td>LaTeX math parser for Ruby</td>
+            <td>Parser</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/umath">umath</a></td>
+            <td>UnicodeMath parser for Ruby</td>
+            <td>Parser</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/plurimath/plurimath-testsuite">plurimath-testsuite</a></td>
+            <td>Shared conformance fixtures across implementations</td>
+            <td>Testing</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Open source</h2>
+      <p>
+        Plurimath is an open source project of <a href="https://www.ribose.com/">Ribose</a>.
+        The source code is on <a href="https://github.com/plurimath">github.com/plurimath</a>, and the
+        website documentation is licensed under{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.
+      </p>
+
+      <h2>Get started</h2>
+      <ol>
+        <li><a href="/usage/">Read the usage guide</a></li>
+        <li><a href="/functions/">Browse the function reference</a></li>
+        <li><a href="/demo/">Try the live demo</a></li>
+      </ol>
+    </article>
+  </div>
+</BaseLayout>
