@@ -21,9 +21,9 @@ const { Content } = await render(fn);
   canonicalPath={fn.data.canonicalPath}
   ogType="article"
 >
-  <div class="docs-layout">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
     <DocsNav currentSlug={fn.data.functionName} />
-    <article class="prose">
+    <article class="prose prose-lg max-w-none min-w-0 dark:prose-invert">
       <h1>{fn.data.title}</h1>
       <Content />
     </article>
