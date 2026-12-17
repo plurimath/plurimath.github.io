@@ -1,8 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeDemo from '../components/HomeDemo.vue';
+import NotationTabs from '../components/NotationTabs.astro';
+import CodeTabs from '../components/CodeTabs.astro';
 import { getCollection } from 'astro:content';
+import notationData from '../data/notation-tabs.json';
 
+const functions = await getCollection('functions');
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
@@ -15,26 +19,57 @@ const formatDate = (date: Date) =>
     timeZone: 'UTC',
   });
 
+const features = [
+  {
+    title: 'A common formula model',
+    href: '/guide/introduction/',
+    description:
+      'Parse any supported notation into one Formula object, then write it out in any other. Conversion is always two steps, not a set of format-to-format translations.',
+  },
+  {
+    title: 'Notations in and out',
+    href: '/guide/notations/',
+    description:
+      'MathML, OMML, LaTeX math, AsciiMath, UnicodeMath, and HTML — plus UnitsML for units in formulas and OpenMath for semantic markup.',
+  },
+  {
+    title: 'Ruby, TypeScript, and the browser',
+    href: '/guide/installation/',
+    description:
+      'The Ruby gem is the reference implementation, the native TypeScript port ships on npm, and the live demo on this site runs the converter locally.',
+  },
+];
+
 const docs = [
   {
-    title: 'Using Plurimath',
+    title: 'Documentation',
+    href: '/guide/',
+    description: 'Guides for installation, notations, conversions, the CLI, and contributing.',
+  },
+  {
+    title: 'Installation',
+    href: '/guide/installation/',
+    description: 'Install the Ruby gem, the TypeScript package, or the browser module.',
+  },
+  {
+    title: 'API usage',
     href: '/usage/',
-    description: 'Install the Ruby gem or the browser module and convert your first formula.',
+    description: 'The Ruby and JavaScript API: parsing, conversion methods, and options.',
   },
   {
     title: 'Functions',
     href: '/functions/',
-    description: 'Every function Plurimath understands, with examples in all five notations.',
+    description: `${functions.length} supported functions, each with examples in all five notations.`,
   },
   {
     title: 'Symbols',
     href: '/symbols/',
-    description: 'The symbol table across AsciiMath, LaTeX, UnicodeMath, MathML and OMML.',
+    description: 'The symbol table across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML.',
   },
   {
     title: 'Specifications',
     href: '/specs/',
-    description: 'Math format references and Plurimath specifications.',
+    description: 'Standards references for each notation and Plurimath specifications.',
   },
 ];
 
@@ -43,7 +78,7 @@ const projects = [
     title: 'Plurimath',
     href: 'https://github.com/plurimath/plurimath',
     description:
-      'Ruby gem for parsing math formulas and converting between MathML, OMML, LaTeX math, AsciiMath and UnicodeMath.',
+      'Ruby gem and reference implementation for MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath.',
   },
   {
     title: 'Plurimath TypeScript',
@@ -53,7 +88,7 @@ const projects = [
   {
     title: 'Mml',
     href: 'https://github.com/plurimath/mml',
-    description: 'MathML 3 and MathML 4 parser and builder for Ruby, built on LutaML Model.',
+    description: 'MathML 3 and MathML 4 parser and builder for Ruby, built on LutaML.',
   },
   {
     title: 'Omml',
@@ -71,27 +106,49 @@ const projects = [
     description: 'LaTeX math parser for Ruby, used by Plurimath for LaTeX input.',
   },
 ];
+
+const quickStartTabs = [
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+formula = Plurimath::Math.parse("sin(1)", :asciimath)
+puts formula.to_latex`,
+  },
+  {
+    label: 'TypeScript',
+    code: `import Plurimath from "@plurimath/plurimath";
+
+const formula = new Plurimath("x^2", "asciimath");
+console.log(formula.toLatex());`,
+  },
+  {
+    label: 'CLI',
+    code: `printf 'frac(1)(2)' | plurimath convert --from asciimath --to mathml`,
+  },
+];
 ---
 
 <BaseLayout
   title="Plurimath"
-  description="Plurimath, converter between math representational languages."
+  description="Plurimath converts formulas between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath in Ruby and JavaScript."
   canonicalPath="/"
 >
-  <section class="mx-auto max-w-4xl px-6 py-20 text-center">
-    <div class="mb-8 flex items-center justify-center gap-3">
-      <svg
-        aria-hidden="true"
-        role="img"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 512 512"
-        class="h-14 w-14 text-blue-700 dark:text-blue-400"
-      >
-        <path
-          fill="currentColor"
-          d="M239.1 6.3l-208 78c-18.7 7-31.1 25-31.1 45v225.1c0 18.2 10.3 34.8 26.5 42.9l208 104c13.5 6.8 29.4 6.8 42.9 0l208-104c16.3-8.1 26.5-24.8 26.5-42.9V129.3c0-20-12.4-37.9-31.1-44.9l-208-78C262 2.2 250 2.2 239.1 6.3zM256 34.2l224 84v.3l-224 97.1-224-97.1v-.3l224-84zM32 153.4l208 90.1v224.7l-208-104V153.4zm240 314.8V243.5l208-90.1v210.9L272 468.2z"
-        />
-      </svg>
+  <section class="mx-auto max-w-4xl px-6 pb-12 pt-16 text-center sm:pt-20">
+    <div class="mb-6 flex items-center justify-center gap-3">
+      <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-white dark:bg-blue-500">
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 512 512"
+          class="h-7 w-7"
+        >
+          <path
+            fill="currentColor"
+            d="M239.1 6.3l-208 78c-18.7 7-31.1 25-31.1 45v225.1c0 18.2 10.3 34.8 26.5 42.9l208 104c13.5 6.8 29.4 6.8 42.9 0l208-104c16.3-8.1 26.5-24.8 26.5-42.9V129.3c0-20-12.4-37.9-31.1-44.9l-208-78C262 2.2 250 2.2 239.1 6.3zM256 34.2l224 84v.3l-224 97.1-224-97.1v-.3l224-84zM32 153.4l208 90.1v224.7l-208-104V153.4zm240 314.8V243.5l208-90.1v210.9L272 468.2z"
+          />
+        </svg>
+      </span>
       <span class="text-3xl font-bold tracking-tight">Plurimath</span>
     </div>
     <h1 class="mb-4 text-4xl font-bold tracking-tight">
@@ -106,53 +163,115 @@ const projects = [
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a
-        href="/usage/"
+        href="/guide/quickstart/"
         class="rounded-lg bg-blue-700 px-6 py-3 font-medium text-white transition hover:bg-blue-800"
       >
         Get Started
       </a>
       <a
         href="/demo/"
-        class="rounded-lg border border-gray-300 px-6 py-3 font-medium transition hover:border-blue-500 dark:border-gray-700"
+        class="rounded-lg border border-gray-300 px-6 py-3 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400"
       >
         Live Demo
       </a>
     </div>
     <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-      Available as the <code>plurimath</code> Ruby gem and the <code>plurimath.js</code> browser module.
+      Available as the <code class="font-mono text-xs">plurimath</code> Ruby gem and the{' '}
+      <code class="font-mono text-xs">@plurimath/plurimath</code> TypeScript package.
       See the <a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">usage guide</a>.
     </p>
-    <div class="mx-auto mt-10 max-w-xl overflow-x-auto text-2xl" aria-hidden="true">
-      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
-        <mstyle displaystyle="true">
-          <mi>f</mi>
-          <mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow>
-          <mo>=</mo>
-          <mrow>
-            <munderover>
-              <mo>&#x2211;</mo>
-              <mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow>
-              <mo>&#x221e;</mo>
-            </munderover>
-            <mfrac>
-              <mrow>
-                <msup><mi>f</mi><mrow><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup>
-                <mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow>
-              </mrow>
-              <mrow><mi>n</mi><mi>&#x21;</mi></mrow>
-            </mfrac>
-          </mrow>
-          <msup>
-            <mrow><mo>(</mo><mi>x</mi><mo>&#x2212;</mo><mi>a</mi><mo>)</mo></mrow>
-            <mi>n</mi>
-          </msup>
-        </mstyle>
-      </math>
+
+    <p class="mt-12 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+      One formula, every notation
+    </p>
+    <div class="mx-auto mt-4 max-w-3xl">
+      <NotationTabs
+        id="hero-notation"
+        label="The same formula in different notations"
+        tabs={notationData.tabs}
+        preview={notationData.preview}
+      />
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        The same formula in each notation, generated by Plurimath's TypeScript converter.{' '}
+        <a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">About the notations</a>
+      </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-6 py-12">
+  <section class="mx-auto max-w-4xl px-6 py-12" aria-labelledby="live-demo-heading">
+    <div class="mb-8 text-center">
+      <h2 id="live-demo-heading" class="mb-2 text-2xl font-semibold">Live Demo</h2>
+      <p class="text-gray-500 dark:text-gray-400">
+        Pick the input and output notations, edit the formula, and see the result. The
+        converter runs locally in your browser.
+      </p>
+    </div>
     <HomeDemo client:visible />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-12">
+    <h2 class="mb-3 text-center text-2xl font-semibold">Why Plurimath</h2>
+    <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
+      One formula model for every notation you publish in.
+    </p>
+    <div class="grid gap-6 md:grid-cols-3">
+      {features.map((feature) => (
+        <a
+          href={feature.href}
+          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <h3 class="mb-2 text-lg font-semibold">{feature.title}</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">{feature.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-12">
+    <h2 class="mb-3 text-center text-2xl font-semibold">Quick start</h2>
+    <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
+      Install Plurimath and convert a formula in three lines.
+    </p>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+      <div>
+        <ol class="space-y-5">
+          <li class="flex gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-400">1</span>
+            <div>
+              <h3 class="font-semibold">Install</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400">
+                Add the <code>plurimath</code> gem, or install <code>@plurimath/plurimath</code>.{' '}
+                <a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation options</a>
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-400">2</span>
+            <div>
+              <h3 class="font-semibold">Parse</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400">
+                Name the input notation and get one formula object back.
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-400">3</span>
+            <div>
+              <h3 class="font-semibold">Convert</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400">
+                Call the writer for the notation you need, or pipe a file through the CLI.
+              </p>
+            </div>
+          </li>
+        </ol>
+        <p class="mt-6">
+          <a href="/guide/quickstart/" class="font-medium text-blue-700 hover:underline dark:text-blue-400">
+            Read the quick start guide &rarr;
+          </a>
+        </p>
+      </div>
+      <CodeTabs id="home-quickstart" label="Quick start examples" tabs={quickStartTabs} />
+    </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-12">
@@ -160,11 +279,11 @@ const projects = [
     <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
       Guides and references for converting formulas with Plurimath.
     </p>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {docs.map((doc) => (
         <a
           href={doc.href}
-          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800"
+          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
         >
           <h3 class="mb-2 text-lg font-semibold">{doc.title}</h3>
           <p class="text-sm text-gray-500 dark:text-gray-400">{doc.description}</p>
@@ -173,7 +292,7 @@ const projects = [
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 py-12">
+  <section id="ecosystem" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-12">
     <h2 class="mb-3 text-center text-2xl font-semibold">The Plurimath ecosystem</h2>
     <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
       The libraries that parse, model, and convert mathematical formulas.
@@ -182,13 +301,18 @@ const projects = [
       {projects.map((project) => (
         <a
           href={project.href}
-          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800"
+          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
         >
           <h3 class="mb-2 text-lg font-semibold">{project.title}</h3>
           <p class="text-sm text-gray-500 dark:text-gray-400">{project.description}</p>
         </a>
       ))}
     </div>
+    <p class="mt-8 text-center text-sm">
+      <a href="/about/#ecosystem" class="text-blue-700 hover:underline dark:text-blue-400">
+        See the full ecosystem &rarr;
+      </a>
+    </p>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-12">
@@ -204,6 +328,7 @@ const projects = [
           <h3 class="mb-1 text-lg font-semibold">{post.data.title}</h3>
           <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
             {formatDate(post.data.date)}
+            {post.data.authors.length > 0 && ` · ${post.data.authors.map((author) => author.name).join(', ')}`}
           </p>
           {post.data.excerpt && (
             <p class="text-sm text-gray-600 dark:text-gray-300">{post.data.excerpt}</p>
@@ -211,5 +336,10 @@ const projects = [
         </a>
       ))}
     </div>
+    <p class="mt-8 text-center text-sm">
+      <a href="/blog/" class="text-blue-700 hover:underline dark:text-blue-400">
+        All posts &rarr;
+      </a>
+    </p>
   </section>
 </BaseLayout>

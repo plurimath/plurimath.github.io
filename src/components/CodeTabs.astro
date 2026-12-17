@@ -1,0 +1,46 @@
+---
+interface Tab {
+  label: string;
+  code: string;
+}
+
+interface Props {
+  id: string;
+  tabs: Tab[];
+  label?: string;
+}
+
+const { id, tabs, label = 'Code examples' } = Astro.props;
+---
+
+<div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-tabs>
+  <div
+    role="tablist"
+    aria-label={label}
+    class="flex flex-wrap gap-1 border-b border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-800 dark:bg-gray-900"
+  >
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${id}-tab-${index}`}
+        aria-controls={`${id}-panel-${index}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+        class="tab-button"
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+  {tabs.map((tab, index) => (
+    <div
+      role="tabpanel"
+      id={`${id}-panel-${index}`}
+      aria-labelledby={`${id}-tab-${index}`}
+      hidden={index !== 0}
+    >
+      <pre class="overflow-x-auto bg-gray-900 px-4 py-4 text-sm leading-relaxed text-gray-100"><code>{tab.code}</code></pre>
+    </div>
+  ))}
+</div>

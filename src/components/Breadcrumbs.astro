@@ -1,0 +1,43 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const trail: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
+---
+
+<nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-500 dark:text-gray-400">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+    {trail.map((crumb, index) => {
+      const isLast = index === trail.length - 1;
+      return (
+        <li class="flex items-center gap-x-1.5">
+          {index > 0 && (
+            <span aria-hidden="true" class="text-gray-300 dark:text-gray-600">/</span>
+          )}
+          {crumb.href && !isLast ? (
+            <a
+              href={crumb.href}
+              class="transition-colors hover:text-gray-900 dark:hover:text-white"
+            >
+              {crumb.label}
+            </a>
+          ) : (
+            <span
+              aria-current={isLast ? 'page' : undefined}
+              class="text-gray-900 dark:text-gray-100"
+            >
+              {crumb.label}
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

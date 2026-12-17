@@ -1,38 +1,72 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { docsNav } from '../../lib/docs-nav';
+import { getCollection } from 'astro:content';
+
+const functionCount = (await getCollection('functions')).length;
+const postCount = (await getCollection('blog')).length;
+
+const quickLinks = [
+  { title: 'Live demo', href: '/demo/', description: 'Convert a formula in the browser.' },
+  {
+    title: 'API usage',
+    href: '/usage/',
+    description: 'The Ruby and JavaScript API in detail.',
+  },
+];
 ---
 
-<BaseLayout
+<DocsLayout
   title="Documentation"
-  description="Guides and references for using Plurimath to convert between mathematical representation languages."
+  description="Guides and references for converting formulas with Plurimath — from installation to the function and symbol reference."
   canonicalPath="/guide/"
-  ogType="article"
+  eyebrow="Docs"
+  crumbs={[{ label: 'Documentation' }]}
 >
-  <div class="mx-auto max-w-3xl px-6 py-12">
-    <article class="prose prose-lg max-w-none dark:prose-invert">
-      <h1>Documentation</h1>
-      <p>
-        Plurimath converts formulas between MathML, OMML, LaTeX math, AsciiMath,
-        and UnicodeMath. These guides cover installation, usage, and the function
-        and symbol reference.
+  <div class="not-prose space-y-10">
+    <p class="text-base text-gray-600 dark:text-gray-300">
+      New to Plurimath? Start with the{' '}
+      <a class="font-medium text-blue-700 hover:underline dark:text-blue-400" href="/guide/introduction/">Introduction</a>{' '}
+      and the <a class="font-medium text-blue-700 hover:underline dark:text-blue-400" href="/guide/quickstart/">Quick start</a>,{' '}
+      then use the reference when you need a specific function or symbol.
+    </p>
+
+    {docsNav.map((group) => (
+      <section>
+        <h2 class="text-xl font-semibold tracking-tight">{group.label}</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {group.items.map((item) => (
+            <a
+              href={item.href}
+              class="group rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+            >
+              <h3 class="font-semibold group-hover:text-blue-700 dark:group-hover:text-blue-400">
+                {item.title}
+              </h3>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{item.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+      <h2 class="text-xl font-semibold tracking-tight">At a glance</h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-300">
+        {functionCount} documented functions, a symbol table across five notations, and
+        {postCount} blog posts.
       </p>
-
-      <h2>Getting started</h2>
-      <ul>
-        <li><a href="/usage/">Using Plurimath (Ruby or Javascript)</a> — install the <code>plurimath</code> Ruby gem or the <code>plurimath.js</code> browser module, parse a formula, and convert it to any supported notation.</li>
-      </ul>
-
-      <h2>Reference</h2>
-      <ul>
-        <li><a href="/functions/">Plurimath supported functions</a> — every function Plurimath understands, with AsciiMath, LaTeX, MathML, OMML, and UnicodeMath examples.</li>
-        <li><a href="/symbols/">Plurimath supported symbols</a> — the symbol table across all supported notations.</li>
-        <li><a href="/specs/">Specifications</a> — math format references and Plurimath specifications.</li>
-      </ul>
-
-      <h2>Tools</h2>
-      <ul>
-        <li><a href="/demo/">Live Demo</a> — convert a formula in the browser.</li>
-      </ul>
-    </article>
+      <div class="mt-4 flex flex-wrap gap-3">
+        {quickLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400"
+            title={link.description}
+          >
+            {link.title}
+          </a>
+        ))}
+      </div>
+    </section>
   </div>
-</BaseLayout>
+</DocsLayout>

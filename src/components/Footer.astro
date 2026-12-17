@@ -1,24 +1,37 @@
 ---
+const year = new Date().getFullYear();
+const linkClass = 'transition-colors hover:text-gray-900 dark:hover:text-white';
 ---
 
-<footer class="mt-24 border-t border-gray-200 py-8 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
-  <div class="mx-auto max-w-7xl space-y-2 px-6">
-    <p>An open source project of <a href="https://www.ribose.com/" class="underline hover:text-gray-900 dark:hover:text-white">Ribose</a></p>
-    <p>Copyright &copy; 2026 Ribose Group Inc. &mdash; All rights reserved.</p>
-    <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Legal links">
-      <a href="/terms/" class="hover:text-gray-900 dark:hover:text-white">Terms of Service</a>
-      <a href="/privacy/" class="hover:text-gray-900 dark:hover:text-white">Privacy Policy</a>
+<footer class="mt-24 border-t border-gray-200 py-10 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
+  <div class="mx-auto max-w-7xl space-y-3 px-6">
+    <nav aria-label="Site" class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+      <a href="/guide/" class={linkClass}>Documentation</a>
+      <a href="/functions/" class={linkClass}>Functions</a>
+      <a href="/symbols/" class={linkClass}>Symbols</a>
+      <a href="/demo/" class={linkClass}>Demo</a>
+      <a href="/blog/" class={linkClass}>Blog</a>
+    </nav>
+    <p>
+      An open source project of{' '}
+      <a href="https://www.ribose.com/" class="underline hover:text-gray-900 dark:hover:text-white">Ribose</a>
+    </p>
+    <p>Copyright &copy; {year} Ribose Group Inc. &mdash; All rights reserved.</p>
+    <nav aria-label="Legal links" class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+      <a href="/terms/" class={linkClass}>Terms of Service</a>
+      <a href="/privacy/" class={linkClass}>Privacy Policy</a>
       <a
         href="https://creativecommons.org/licenses/by/4.0/"
         rel="license"
-        class="hover:text-gray-900 dark:hover:text-white"
+        class={linkClass}
       >
         CC BY 4.0
       </a>
     </nav>
-    <nav class="flex justify-center gap-4" aria-label="Social links">
-      <a href="https://twitter.com/RiboseUS" class="hover:text-gray-900 dark:hover:text-white">Twitter</a>
-      <a href="https://github.com/plurimath/plurimath" class="hover:text-gray-900 dark:hover:text-white">GitHub</a>
+    <nav aria-label="Social links" class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+      <a href="https://twitter.com/RiboseUS" class={linkClass}>Twitter</a>
+      <a href="https://github.com/plurimath/plurimath" class={linkClass}>GitHub</a>
+      <a href="/news-data/newsml.xml" class={linkClass}>NewsML-G2 feed</a>
     </nav>
   </div>
 </footer>
