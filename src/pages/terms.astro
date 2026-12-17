@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 ---
 
 <BaseLayout
@@ -8,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   canonicalPath="/terms/"
 >
   <div class="mx-auto max-w-3xl px-6 py-12">
+    <Breadcrumbs items={[{ label: 'Terms of Service' }]} />
     <article class="prose prose-lg max-w-none dark:prose-invert">
       <h1>Terms of Service</h1>
       <p>

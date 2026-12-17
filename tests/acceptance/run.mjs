@@ -42,6 +42,42 @@ const CORE_ROUTES = [
     markers: ['Using Plurimath', 'Plurimath::Math.parse', 'plurimath.js'],
   },
   {
+    path: '/guide/',
+    markers: ['Documentation', 'Installation', 'Quick start', 'Conversion matrix'],
+  },
+  {
+    path: '/guide/introduction/',
+    markers: ['Introduction', 'One formula model'],
+  },
+  {
+    path: '/guide/installation/',
+    markers: ['Installation', 'gem install plurimath'],
+  },
+  {
+    path: '/guide/quickstart/',
+    markers: ['Quick start', 'Plurimath::Math.parse'],
+  },
+  {
+    path: '/guide/notations/',
+    markers: ['Notations and formats', 'UnicodeMath'],
+  },
+  {
+    path: '/guide/conversions/',
+    markers: ['Conversion matrix', 'AsciiMath'],
+  },
+  {
+    path: '/guide/cli/',
+    markers: ['Command line', 'plurimath convert'],
+  },
+  {
+    path: '/guide/contributing/',
+    markers: ['Contributing', 'npm run check:conformance'],
+  },
+  {
+    path: '/about/',
+    markers: ['About Plurimath', 'plurimath-ts'],
+  },
+  {
     path: '/functions/',
     markers: ['Plurimath supported functions', 'Unary', 'Binary', 'Ternary'],
   },

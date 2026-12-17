@@ -1,9 +1,8 @@
 <template>
   <form
-    class="flex w-full flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950"
+    class="flex w-full flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 text-left dark:border-gray-800 dark:bg-gray-950"
     @submit.prevent
   >
-    <h2 class="text-2xl font-semibold">Live Demo</h2>
     <div id="flash-messages">
       <p
         v-if="errorMsg"
@@ -15,33 +14,64 @@
       </p>
     </div>
 
-    <div class="flex items-center gap-3 text-sm font-medium">
-      <label for="fromfmt" class="w-20 shrink-0 text-gray-600 dark:text-gray-300">Input</label>
-      <select
-        id="fromfmt"
-        v-model="fromFmt"
-        class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
-        @change="scheduleConvert"
-      >
-        <option value="asciimath">AsciiMath</option>
-        <option value="omml">OMML</option>
-        <option value="html">HTML</option>
-        <option value="mathml">MathML</option>
-        <option value="latex">LaTeX</option>
-      </select>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3 text-sm font-medium">
+          <label for="fromfmt" class="shrink-0 text-gray-600 dark:text-gray-300">Input</label>
+          <select
+            id="fromfmt"
+            v-model="fromFmt"
+            class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
+            @change="scheduleConvert"
+          >
+            <option value="asciimath">AsciiMath</option>
+            <option value="latex">LaTeX</option>
+            <option value="unicode">UnicodeMath</option>
+            <option value="mathml">MathML</option>
+            <option value="omml">OMML</option>
+            <option value="html">HTML</option>
+          </select>
+        </div>
+        <textarea
+          id="from"
+          v-model="fromText"
+          rows="4"
+          aria-label="Input formula"
+          class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
+          @input="scheduleConvert"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3 text-sm font-medium">
+          <label for="tofmt" class="shrink-0 text-gray-600 dark:text-gray-300">Output</label>
+          <select
+            id="tofmt"
+            v-model="toFmt"
+            class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
+            @change="scheduleConvert"
+          >
+            <option value="Asciimath">AsciiMath</option>
+            <option value="Latex">LaTeX</option>
+            <option value="Unicodemath">UnicodeMath</option>
+            <option value="Mathml">MathML</option>
+            <option value="Omml">OMML</option>
+            <option value="Html">HTML</option>
+          </select>
+        </div>
+        <textarea
+          id="to"
+          :value="toText"
+          readonly
+          rows="4"
+          aria-label="Output formula"
+          class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
+        ></textarea>
+      </div>
     </div>
 
-    <textarea
-      id="from"
-      v-model="fromText"
-      rows="4"
-      aria-label="Input formula"
-      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
-      @input="scheduleConvert"
-    ></textarea>
-
-    <div id="renderer" class="flex items-center gap-3 text-sm font-medium">
-      <label for="mathmlEngine" class="w-20 shrink-0 text-gray-600 dark:text-gray-300">Rendering</label>
+    <div class="flex items-center gap-3 text-sm font-medium">
+      <label for="mathmlEngine" class="shrink-0 text-gray-600 dark:text-gray-300">Rendering</label>
       <select
         id="mathmlEngine"
         v-model="engine"
@@ -56,44 +86,27 @@
     <div
       id="preview"
       ref="previewEl"
+      aria-label="Rendered preview"
       :data-renderer="engine"
       class="min-h-[60px] overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-xl dark:border-gray-800 dark:bg-gray-900"
     ></div>
 
-    <div class="flex items-center gap-3 text-sm font-medium">
-      <label for="tofmt" class="w-20 shrink-0 text-gray-600 dark:text-gray-300">Output</label>
-      <select
-        id="tofmt"
-        v-model="toFmt"
-        class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 dark:border-gray-700 dark:bg-gray-900"
-        @change="scheduleConvert"
-      >
-        <option value="Asciimath">AsciiMath</option>
-        <option value="Omml">OMML</option>
-        <option value="Html">HTML</option>
-        <option value="Mathml">MathML</option>
-        <option value="Latex">LaTeX</option>
-      </select>
-    </div>
-
-    <textarea
-      id="to"
-      :value="toText"
-      readonly
-      rows="4"
-      aria-label="Output formula"
-      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-sm dark:border-gray-700 dark:bg-gray-900"
-    ></textarea>
-
-    <label for="math_tree" class="text-sm font-medium text-gray-600 dark:text-gray-300">Rendering Tree</label>
-    <textarea
-      id="math_tree"
-      :value="treeText"
-      wrap="off"
-      readonly
-      rows="6"
-      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-xs dark:border-gray-700 dark:bg-gray-900"
-    ></textarea>
+    <details class="rounded-lg border border-gray-200 dark:border-gray-800">
+      <summary class="cursor-pointer px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300">
+        Rendering Tree
+      </summary>
+      <div class="border-t border-gray-200 p-3 dark:border-gray-800">
+        <textarea
+          id="math_tree"
+          :value="treeText"
+          wrap="off"
+          readonly
+          rows="6"
+          aria-label="Rendering tree"
+          class="w-full rounded-lg border border-gray-300 bg-gray-50 p-3 font-mono text-xs dark:border-gray-700 dark:bg-gray-900"
+        ></textarea>
+      </div>
+    </details>
   </form>
 </template>
 

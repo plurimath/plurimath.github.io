@@ -1,23 +1,93 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const standards = [
+  {
+    title: 'MathML 3',
+    href: 'https://www.w3.org/TR/MathML3/',
+    description: 'W3C Mathematical Markup Language (MathML) Version 3.0.',
+  },
+  {
+    title: 'MathML 4',
+    href: 'https://www.w3.org/TR/mathml4/',
+    description: 'W3C MathML 4, including the intent annotation for semantic math.',
+  },
+  {
+    title: 'OMML (ECMA-376)',
+    href: 'https://ecma-international.org/publications-and-standards/standards/ecma-376/',
+    description: 'Office Math Markup Language, the equation format in Office Open XML.',
+  },
+  {
+    title: 'UnicodeMath (UTN 28)',
+    href: 'https://www.unicode.org/notes/tn28/UTN28-PlainTextMath-v3.2.pdf',
+    description: 'Unicode Technical Note 28: UnicodeMath, a nearly plain-text encoding of mathematics.',
+  },
+  {
+    title: 'AsciiMath',
+    href: 'https://asciimath.org',
+    description: 'A simple way to render mathematics on the web.',
+  },
+  {
+    title: 'LaTeX math',
+    href: 'https://en.wikibooks.org/wiki/LaTeX/Mathematics',
+    description: 'Typesetting mathematics with LaTeX.',
+  },
+  {
+    title: 'UnitsML',
+    href: 'https://www.unitsml.org',
+    description: 'Markup for units of measure in mathematical and scientific content.',
+  },
+  {
+    title: 'OpenMath',
+    href: 'https://www.openmath.org',
+    description: 'OpenMath semantic markup, including Content MathML.',
+  },
+];
+
+const references = [
+  { title: 'Plurimath supported functions', href: '/functions/' },
+  { title: 'Plurimath supported symbols', href: '/symbols/' },
+  { title: 'Conversion matrix', href: '/guide/conversions/' },
+  { title: 'Notations and formats', href: '/guide/notations/' },
+  { title: 'Using Plurimath (Ruby or Javascript)', href: '/usage/' },
+];
 ---
 
-<BaseLayout
+<DocsLayout
   title="Specifications"
-  description="Because specifications are cool!"
+  description="Math format references and Plurimath specifications."
   canonicalPath="/specs/"
-  ogType="article"
+  eyebrow="Reference"
+  crumbs={[
+    { label: 'Documentation', href: '/guide/' },
+    { label: 'Specifications' },
+  ]}
 >
-  <div class="mx-auto max-w-3xl px-6 py-12">
-    <article class="prose prose-lg max-w-none dark:prose-invert">
-      <h1>Specifications</h1>
-      <p>Because specifications are cool!</p>
-      <p>Plurimath specifications and math format references:</p>
-      <ul>
-        <li><a href="/functions/">Plurimath supported functions</a></li>
-        <li><a href="/symbols/">Plurimath supported symbols</a></li>
-        <li><a href="/usage/">Using Plurimath (Ruby or Javascript)</a></li>
-      </ul>
-    </article>
-  </div>
-</BaseLayout>
+  <p>Because specifications are cool!</p>
+
+  <h2>Standards</h2>
+  <ul class="not-prose grid gap-4 sm:grid-cols-2">
+    {standards.map((standard) => (
+      <li>
+        <a
+          href={standard.href}
+          class="block h-full rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <span class="font-semibold text-blue-700 dark:text-blue-400">{standard.title}</span>
+          <span class="mt-1 block text-sm text-gray-500 dark:text-gray-400">
+            {standard.description}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Plurimath references</h2>
+  <ul>
+    {references.map((reference) => (
+      <li>
+        <a href={reference.href}>{reference.title}</a>
+      </li>
+    ))}
+  </ul>
+</DocsLayout>

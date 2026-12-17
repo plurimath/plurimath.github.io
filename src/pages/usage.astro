@@ -1,65 +1,94 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'ruby', text: 'Ruby' },
+  { depth: 3, slug: 'install', text: 'Install' },
+  { depth: 3, slug: 'parse-and-convert', text: 'Parse and convert' },
+  { depth: 3, slug: 'format-examples', text: 'Format examples' },
+  { depth: 3, slug: 'options', text: 'Options' },
+  { depth: 2, slug: 'javascript', text: 'JavaScript and TypeScript' },
+  { depth: 3, slug: 'typescript-package', text: 'TypeScript package' },
+  { depth: 3, slug: 'browser-module', text: 'Browser module' },
+  { depth: 3, slug: 'earlier-releases', text: 'Earlier releases' },
+  { depth: 2, slug: 'python-and-rust', text: 'Python and Rust' },
+  { depth: 2, slug: 'next-steps', text: 'Next steps' },
+];
 ---
 
-<BaseLayout
+<DocsLayout
   title="Using Plurimath (Ruby or Javascript)"
-  description="Using Plurimath in Ruby or Javascript"
+  description="Install the Ruby gem or the JavaScript module, parse a formula, and convert it to any supported notation."
   canonicalPath="/usage/"
-  ogType="article"
+  headings={headings}
+  crumbs={[
+    { label: 'Documentation', href: '/guide/' },
+    { label: 'API usage' },
+  ]}
 >
-  <div class="mx-auto max-w-3xl px-6 py-12">
-    <article class="prose prose-lg max-w-none dark:prose-invert">
-      <h1>Using Plurimath (Ruby or Javascript)</h1>
+  <h2 id="ruby">Ruby</h2>
 
-      <h2>Ruby</h2>
-      <h3>General</h3>
-      <p>Add this line to your application's <code>Gemfile</code>:</p>
-      <pre><code class="language-ruby">gem "plurimath"</code></pre>
-      <p>Then execute:</p>
-      <pre><code class="language-shell">$ bundle install</code></pre>
-      <p>Or install it:</p>
-      <pre><code class="language-shell">$ gem install plurimath</code></pre>
+  <h3 id="install">Install</h3>
+  <p>Plurimath requires Ruby 3.2 or later. Add this line to your application's <code>Gemfile</code>:</p>
+  <pre><code class="language-ruby">gem "plurimath"</code></pre>
+  <p>Then execute <code>bundle install</code>, or install the gem directly:</p>
+  <pre><code class="language-sh">gem install plurimath</code></pre>
 
-      <h3>Usage</h3>
-      <h4>General</h4>
-      <p>
-        The <code>Plurimath::Math.parse(string, type)</code> method parses a math formula of a <code>type</code> identifying the math language type and returns a <code>Plurimath::Math::Formula</code> representation of the string provided as output.
-      </p>
-      <p>
-        The <code>Plurimath::Math::Formula</code> object allows generating any supported math
-        language string from the formula object through conversion methods.
-      </p>
+  <h3 id="parse-and-convert">Parse and convert</h3>
+  <p>
+    <code>Plurimath::Math.parse(string, type)</code> parses a math formula of a <code>type</code>{' '}
+    identifying the math language and returns a <code>Plurimath::Math::Formula</code>.{' '}
+    The formula object generates any supported notation through its writer methods.
+  </p>
+  <pre><code class="language-ruby">formula = Plurimath::Math.parse("sin(1)", :asciimath)
 
-      <h4>AsciiMath</h4>
-      <p>
-        For guidance on grouping, visible parentheses, matrices, text, and decimal
-        commas, see the <a href="https://www.metanorma.org/author/ref/asciimath/">AsciiMath author guide</a>.
-      </p>
-      <p>From AsciiMath:</p>
-      <pre><code class="language-ruby">&gt; asciimath = "sin(1)"
+formula.to_latex      # =&gt; \sin1
+formula.to_mathml     # =&gt; &lt;math ...&gt;
+formula.to_omml
+formula.to_unicodemath
+formula.to_asciimath
+formula.to_html</code></pre>
+  <p>
+    Input types are <code>:asciimath</code>, <code>:latex</code>, <code>:mathml</code>,{' '}
+    <code>:omml</code>, <code>:unicode</code>, <code>:html</code>, <code>:unitsml</code>,{' '}
+    <code>:openmath</code>, <code>:content_mathml</code>, and <code>:pma</code>.{' '}
+    UnicodeMath is <code>:unicode</code> in Ruby.
+  </p>
+
+  <h3 id="format-examples">Format examples</h3>
+
+  <h4>AsciiMath</h4>
+  <p>
+    For guidance on grouping, visible parentheses, matrices, text, and decimal
+    commas, see the{' '}
+    <a href="https://www.metanorma.org/author/ref/asciimath/">AsciiMath author guide</a>.
+  </p>
+  <p>From AsciiMath:</p>
+  <pre><code class="language-ruby">&gt; asciimath = "sin(1)"
 &gt; formula = Plurimath::Math.parse(asciimath, :asciimath)</code></pre>
-      <p>To AsciiMath:</p>
-      <pre><code class="language-ruby">&gt; formula.to_asciimath
+  <p>To AsciiMath:</p>
+  <pre><code class="language-ruby">&gt; formula.to_asciimath
 =&gt; sin(1)</code></pre>
-      <blockquote>
-        <p>
-          <strong>Note:</strong> Plurimath's AsciiMath provides extended support for additional symbols not
-          included in AsciiMath but allowed in LaTeX. The full list of these symbols are listed <a href="https://github.com/plurimath/plurimath/blob/main/AsciiMath-Supported-Data.adoc#symbols-inherited-from-latex">here</a>.
-        </p>
-      </blockquote>
+  <div class="callout">
+    <p>
+      <strong>Note:</strong> Plurimath's AsciiMath provides extended support for symbols not
+      included in AsciiMath but allowed in LaTeX. The full list is on the{' '}
+      <a href="https://github.com/plurimath/plurimath/blob/main/AsciiMath-Supported-Data.adoc#symbols-inherited-from-latex">Plurimath AsciiMath support page</a>{' '}
+      and in the <a href="/symbols/">symbol table</a>.
+    </p>
+  </div>
 
-      <h4>LaTeX math</h4>
-      <p>From LaTeX math:</p>
-      <pre><code class="language-ruby">&gt; latex = "\\sin&#123;1&#125;"
+  <h4>LaTeX math</h4>
+  <p>From LaTeX math:</p>
+  <pre><code class="language-ruby">&gt; latex = "\\sin&#123;1&#125;"
 &gt; formula = Plurimath::Math.parse(latex, :latex)</code></pre>
-      <p>To LaTeX math:</p>
-      <pre><code class="language-ruby">&gt; formula.to_latex
+  <p>To LaTeX math:</p>
+  <pre><code class="language-ruby">&gt; formula.to_latex
 =&gt; \\sin1</code></pre>
 
-      <h4>MathML</h4>
-      <p>From MathML:</p>
-      <pre><code class="language-ruby">&gt; mathml = &lt;&lt;~MATHML
+  <h4>MathML</h4>
+  <p>From MathML:</p>
+  <pre><code class="language-ruby">&gt; mathml = &lt;&lt;~MATHML
               &lt;math xmlns='http://www.w3.org/1998/Math/MathML'&gt;
                 &lt;mstyle displaystyle='true'&gt;
                   &lt;mi&gt;sin&lt;/mi&gt;
@@ -68,8 +97,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               &lt;/math&gt;
             MATHML
 &gt; formula = Plurimath::Math.parse(mathml, :mathml)</code></pre>
-      <p>To MathML:</p>
-      <pre><code class="language-ruby">&gt; formula.to_mathml
+  <p>To MathML:</p>
+  <pre><code class="language-ruby">&gt; formula.to_mathml
 =&gt; &lt;math xmlns='http://www.w3.org/1998/Math/MathML'&gt;
      &lt;mstyle displaystyle='true'&gt;
        &lt;mi&gt;sin&lt;/mi&gt;
@@ -77,40 +106,94 @@ import BaseLayout from '../layouts/BaseLayout.astro';
      &lt;/mstyle&gt;
    &lt;/math&gt;</code></pre>
 
-      <h2>Javascript</h2>
-      <h3>General</h3>
-      <p>The website's native TypeScript converter is available as a browser module:</p>
-      <ul>
-        <li>Javascript: <a href="https://www.plurimath.org/javascript/plurimath.js"><code>plurimath.js</code></a></li>
-      </ul>
-      <p>
-        The website builds a pinned source revision from <a href="https://github.com/plurimath/plurimath-ts"><code>plurimath-ts</code></a>.
-      </p>
+  <h3 id="options">Options</h3>
+  <ul>
+    <li>
+      <code>locale:</code> on <code>Plurimath::Math.parse</code> reads a locale's decimal marker
+      for AsciiMath, LaTeX, HTML, and UnicodeMath input.
+    </li>
+    <li>
+      <code>to_mathml(intent: true)</code> adds MathML intent attributes.
+    </li>
+    <li>
+      <code>display_style:</code> and <code>split_on_linebreak:</code> apply to MathML and OMML
+      output.
+    </li>
+    <li>
+      Writers accept a number formatter for localized grouping and decimal formatting.
+    </li>
+  </ul>
+  <p>See <a href="/guide/conversions/">Conversion matrix</a> for these options with examples.</p>
 
-      <h3>Web applications</h3>
-      <pre><code class="language-html">&lt;script type="module"&gt;
-  import Plurimath from "https://www.plurimath.org/javascript/plurimath.js";
+  <h2 id="javascript">JavaScript and TypeScript</h2>
 
-  const formula = new Plurimath('ubrace(1+2+3+4)_("4 terms")', "asciimath");
+  <h3 id="typescript-package">TypeScript package</h3>
+  <p>
+    The native TypeScript implementation is published as{' '}
+    <a href="https://www.npmjs.com/package/@plurimath/plurimath"><code>@plurimath/plurimath</code></a>{' '}
+    and requires Node.js 22 or later.
+  </p>
+  <pre><code class="language-bash">npm install @plurimath/plurimath</code></pre>
+  <pre><code class="language-javascript">import Plurimath from "@plurimath/plurimath";
+
+const formula = new Plurimath("x^2", "asciimath");
+console.log(formula.toLatex());
+console.log(formula.toMathml());</code></pre>
+  <p>
+    The constructor accepts <code>asciimath</code>, <code>latex</code>, <code>mathml</code>,{' '}
+    <code>html</code>, <code>unicode</code>, <code>omml</code>, and <code>unitsml</code>{' '}
+    (note <code>unicode</code>, not <code>unicodemath</code>). Writers are{' '}
+    <code>toAsciimath</code>, <code>toLatex</code>, <code>toMathml</code>, <code>toHtml</code>,{' '}
+    <code>toOmml</code>, and <code>toUnicodemath</code>. Per-format subpaths such as{' '}
+    <code>@plurimath/plurimath/latex</code> expose parsers and writers without pulling in the
+    other formats, and the package installs a <code>plurimath</code> command.
+  </p>
+
+  <h3 id="browser-module">Browser module</h3>
+  <p>
+    This website's native TypeScript converter is available as a browser module:{' '}
+    <a href="https://www.plurimath.org/javascript/plurimath.js"><code>plurimath.js</code></a>.{' '}
+    It is built from a pinned revision of{' '}
+    <a href="https://github.com/plurimath/plurimath-ts"><code>plurimath-ts</code></a>.
+  </p>
+  <p>
+    Import the module, call <code>initialize()</code> once to load the WebAssembly
+    engine, then construct a converter:
+  </p>
+  <pre><code class="language-html">&lt;script type="module"&gt;
+  import Plurimath, &#123; initialize &#125; from "https://www.plurimath.org/javascript/plurimath.js";
+
+  await initialize();
+  const formula = new Plurimath("x^2", "asciimath");
   console.log(formula.toLatex());
 &lt;/script&gt;</code></pre>
+  <p>
+    Keep <code>parsanol_bg.wasm</code> next to <code>plurimath.js</code>: the engine
+    resolves it relative to the module URL.
+  </p>
 
-      <h3>Node.js (legacy Opal package)</h3>
-      <p>
-        The published <a href="https://www.npmjs.com/package/@plurimath/plurimath"><code>@plurimath/plurimath</code></a> package uses Opal. The instructions below apply to that package.
-      </p>
-      <h4>Install</h4>
-      <pre><code class="language-bash">$ npm install -S @plurimath/plurimath</code></pre>
-      <h4>ES Modules (recommended)</h4>
-      <pre><code class="language-javascript">import Plurimath from "@plurimath/plurimath"
+  <h3 id="earlier-releases">Earlier releases</h3>
+  <p>
+    Earlier npm releases were an Opal-compiled build of the Ruby gem (see{' '}
+    <a href="https://github.com/plurimath/plurimath-js">plurimath-js</a>). Starting
+    with version 1.0, <code>@plurimath/plurimath</code> is the native TypeScript
+    implementation.
+  </p>
 
-const formula = new Plurimath('ubrace(1+2+3+4)_("4 terms")', "asciimath");
-console.log(formula.toLatex());</code></pre>
-      <h4>CommonJS</h4>
-      <pre><code class="language-javascript">const Plurimath = require("@plurimath/plurimath/index.cjs").default;
+  <h2 id="python-and-rust">Python and Rust</h2>
+  <p>
+    <a href="https://github.com/plurimath/plurimath-python">plurimath-python</a> provides{' '}
+    Python bindings over the Rust engines, and{' '}
+    <a href="https://github.com/plurimath/plurimath-rs">plurimath-rs</a> holds the Rust
+    format facade and numeric evaluator crates. Both are under active development; see
+    their repositories for build instructions and current format support.
+  </p>
 
-const formula = new Plurimath('ubrace(1+2+3+4)_("4 terms")', "asciimath");
-console.log(formula.toLatex());</code></pre>
-    </article>
-  </div>
-</BaseLayout>
+  <h2 id="next-steps">Next steps</h2>
+  <ul>
+    <li><a href="/guide/notations/">Notations and formats</a></li>
+    <li><a href="/guide/conversions/">Conversion matrix</a></li>
+    <li><a href="/functions/">Function reference</a></li>
+    <li><a href="/demo/">Try the live demo</a></li>
+  </ul>
+</DocsLayout>

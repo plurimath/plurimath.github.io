@@ -1,0 +1,61 @@
+---
+interface Tab {
+  id: string;
+  label: string;
+  code: string;
+}
+
+interface Props {
+  id: string;
+  tabs: Tab[];
+  preview?: string;
+  label?: string;
+}
+
+const { id, tabs, preview, label = 'Math notation' } = Astro.props;
+---
+
+<div
+  class="overflow-hidden rounded-xl border border-gray-200 bg-white text-left dark:border-gray-800 dark:bg-gray-950"
+  data-tabs
+>
+  {preview && (
+    <div
+      class="flex min-h-[6.5rem] items-center justify-center overflow-x-auto border-b border-gray-200 bg-gray-50 px-6 py-5 text-2xl dark:border-gray-800 dark:bg-gray-900"
+      aria-hidden="true"
+      set:html={preview}
+    />
+  )}
+  <div
+    role="tablist"
+    aria-label={label}
+    class="flex flex-wrap items-center gap-1 border-b border-gray-200 px-3 py-2 dark:border-gray-800"
+  >
+    <span class="mr-1 hidden pl-1 text-xs font-semibold uppercase tracking-wider text-gray-500 sm:inline dark:text-gray-400">
+      Notation
+    </span>
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${id}-tab-${tab.id}`}
+        aria-controls={`${id}-panel-${tab.id}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+        class="tab-button font-mono text-xs sm:text-sm"
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+  {tabs.map((tab, index) => (
+    <div
+      role="tabpanel"
+      id={`${id}-panel-${tab.id}`}
+      aria-labelledby={`${id}-tab-${tab.id}`}
+      hidden={index !== 0}
+    >
+      <pre class="max-h-52 overflow-auto bg-gray-900 px-4 py-4 text-sm leading-relaxed text-gray-100"><code>{tab.code}</code></pre>
+    </div>
+  ))}
+</div>
