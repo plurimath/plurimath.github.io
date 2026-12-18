@@ -147,7 +147,7 @@ const Plurimath = await loadConverter();
 function isRenderable(mathml) {
   // Every element's text content (including numeric entities) must be non-empty;
   // functions like `rule` deliberately convert to an empty <mi></mi>.
-  return /<math[\s>]/.test(mathml) && mathml.replace(/<[^>]+>/g, '').trim().length > 0;
+  return /<math[\s>]/.test(mathml) && />[^<>]*\S[^<>]*</.test(mathml);
 }
 
 function convert(code, notation) {
