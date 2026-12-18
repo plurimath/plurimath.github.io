@@ -176,6 +176,7 @@ const ASSET_PATHS = [
   '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
   '/rss.xml',
   '/symbols-data.json',
+  '/search-index.json',
   '/brand/plurimath-logo-light.svg',
   '/brand/plurimath-logo-dark.svg',
   '/fonts/space-grotesk-latin.woff2',
@@ -744,6 +745,62 @@ async function runSymbolsPerformanceCheck(baseUrl) {
   }
 }
 
+async function runFunctionSymbolChecks(baseUrl) {
+  // Function pages show the function's representative math rendered with
+  // native MathML (not only its source code in each notation).
+  try {
+    const res = await fetch(`${baseUrl}/functions/`);
+    const html = await res.text();
+    const cards = (html.match(/<li\b[^>]*data-functions-item/g) || []).length;
+    const maths = (html.match(/<math\b/g) || []).length;
+    const expected = FUNCTION_ROUTES.length;
+    if (res.status === 200 && cards === expected && maths >= expected - 2) {
+      recordPass('functions: rendered representative symbols', `${maths} <math> previews across ${cards} function cards`);
+    } else {
+      recordFail(
+        'functions: rendered representative symbols',
+        `expected ~${expected} cards+math previews, got cards=${cards} maths=${maths}`
+      );
+    }
+  } catch (err) {
+    recordFail('functions: rendered representative symbols', err.message);
+  }
+
+  try {
+    const res = await fetch(`${baseUrl}/functions/int/`);
+    const html = await res.text();
+    const hasSpecimen =
+      html.includes('fn-specimen-panel-asciimath') &&
+      html.includes('fn-specimen-tab-latex') &&
+      html.includes('/demo/?from=asciimath') &&
+      /<math\b/.test(html);
+    const hasCopy = /data-copy=/.test(html);
+    if (res.status === 200 && hasSpecimen && hasCopy) {
+      recordPass('functions: int page renders specimen + demo deep link', 'notation tabs, MathML, copy button');
+    } else {
+      recordFail(
+        'functions: int page renders specimen + demo deep link',
+        `status=${res.status} specimen=${hasSpecimen} copy=${hasCopy}`
+      );
+    }
+  } catch (err) {
+    recordFail('functions: int page renders specimen + demo deep link', err.message);
+  }
+
+  try {
+    const res = await fetch(`${baseUrl}/search-index.json`);
+    const data = await res.json();
+    const fnEntries = Array.isArray(data) ? data.filter((entry) => entry.kind === 'Function').length : 0;
+    if (res.status === 200 && Array.isArray(data) && fnEntries === FUNCTION_ROUTES.length) {
+      recordPass('search: index payload', `${data.length} entries, ${fnEntries} functions`);
+    } else {
+      recordFail('search: index payload', `expected array with ${FUNCTION_ROUTES.length} functions, got fnEntries=${fnEntries}`);
+    }
+  } catch (err) {
+    recordFail('search: index payload', err.message);
+  }
+}
+
 async function main() {
   console.log('Running acceptance tests...\n');
 
@@ -754,6 +811,7 @@ async function main() {
     try {
       await runRouteChecks(baseUrl);
       await runSymbolsPerformanceCheck(baseUrl);
+      await runFunctionSymbolChecks(baseUrl);
       await runRedirectChecks(baseUrl);
       await runAsciidocLeakChecks();
       await runThemeChecks(baseUrl);

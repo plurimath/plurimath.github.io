@@ -288,7 +288,44 @@ function scheduleConvert() {
   debounceTimer = setTimeout(runConvert, 500);
 }
 
+// Deep links from function pages and docs: /demo/?from=latex&to=mathml&formula=...
+const QUERY_FROM = {
+  asciimath: 'asciimath',
+  ascii: 'asciimath',
+  omml: 'omml',
+  html: 'html',
+  mathml: 'mathml',
+  latex: 'latex',
+  unicode: 'unicode',
+  unicodemath: 'unicode',
+};
+const QUERY_TO = {
+  asciimath: 'Asciimath',
+  ascii: 'Asciimath',
+  omml: 'Omml',
+  html: 'Html',
+  mathml: 'Mathml',
+  latex: 'Latex',
+  unicode: 'Unicodemath',
+  unicodemath: 'Unicodemath',
+};
+
+function applyQueryParams() {
+  if (typeof window === 'undefined') return;
+  const params = new URLSearchParams(window.location.search);
+  const from = (params.get('from') ?? params.get('input') ?? '').toLowerCase();
+  if (QUERY_FROM[from]) {
+    fromFmt.value = QUERY_FROM[from];
+    prevFromFmt.value = fromFmt.value;
+  }
+  const to = (params.get('to') ?? params.get('output') ?? '').toLowerCase();
+  if (QUERY_TO[to]) toFmt.value = QUERY_TO[to];
+  const formula = params.get('formula') ?? params.get('q');
+  if (formula !== null) fromText.value = formula;
+}
+
 onMounted(async () => {
+  applyQueryParams();
   try {
     const mod = await import(/* @vite-ignore */ '/javascript/plurimath.js');
     await mod.initialize();
