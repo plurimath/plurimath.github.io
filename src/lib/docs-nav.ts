@@ -23,7 +23,7 @@ export const docsNav: DocsNavGroup[] = [
         title: 'Installation',
         href: '/guide/installation/',
         description:
-          'Install the Ruby gem, the TypeScript package, or load the browser module.',
+          'Install for Ruby, TypeScript and JavaScript, Python, Rust, the browser, or the command line.',
       },
       {
         title: 'Quick start',
@@ -49,6 +49,12 @@ export const docsNav: DocsNavGroup[] = [
           'Which inputs convert to which outputs, with the options that shape the result.',
       },
       {
+        title: 'Number formats',
+        href: '/guide/number-formats/',
+        description:
+          'Localized decimals, digit grouping, precision, scientific and base notation, and number authorities.',
+      },
+      {
         title: 'Command line',
         href: '/guide/cli/',
         description:
@@ -58,7 +64,7 @@ export const docsNav: DocsNavGroup[] = [
         title: 'API usage',
         href: '/usage/',
         description:
-          'The Ruby and JavaScript API: parsing, conversion methods, and examples.',
+          'The Ruby, JavaScript, Python, and Rust APIs: parsing, conversion methods, and options.',
       },
     ],
   },
@@ -98,6 +104,12 @@ export const docsNav: DocsNavGroup[] = [
         href: '/about/',
         description:
           'What Plurimath is, the ecosystem of libraries around it, and how it is licensed.',
+      },
+      {
+        title: 'Brand',
+        href: '/brand/',
+        description:
+          'The mark, wordmark, palette, and typography of the Plurimath identity.',
       },
     ],
   },

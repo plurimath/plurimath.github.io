@@ -49,20 +49,32 @@ formula.to_unicodemath
 
 Every reader produces the same `Plurimath::Math::Formula` shape. Every writer
 takes that shape as input, so conversion is a constant two-step operation
-instead of a set of format-to-format translations.
+instead of a set of format-to-format translations:
 
-## Implementations
+```
+input notation ──▶ reader ──▶ Formula (common model) ──▶ writer ──▶ output notation
+```
 
-- **Ruby** — the `plurimath` gem is the reference implementation.
-- **TypeScript** — `@plurimath/plurimath` is the native TypeScript port and
-  powers the [live demo](/demo/) on this site.
-- **Rust and Python** — native engines and bindings are under active
-  development in `plurimath-rs` and `plurimath-python`.
+Plurimath has nine readers (MathML, OMML, LaTeX math, AsciiMath, UnicodeMath,
+HTML, UnitsML, OpenMath, PMA) and seven writers. A new notation only needs a
+reader and a writer against the model; the conversion matrix comes for free.
 
-See [Installation](/guide/installation/) for how to get each one.
+## Runtimes
+
+| Runtime | Package | Notes |
+| --- | --- | --- |
+| Ruby | `plurimath` gem | Reference implementation; Ruby 3.2 or later |
+| TypeScript / JavaScript | `@plurimath/plurimath` on npm | Native TypeScript port; Node.js 22+ and browsers |
+| Python | `plurimath` on PyPI | PyO3 bindings to the Rust engines; Python 3.10+ |
+| Rust | `plurimath-facade`, `plurimath-numeric` on crates.io | Parser/writer facade and numeric evaluator |
+| Browser | `/javascript/plurimath.js` | WebAssembly build of the TypeScript port; powers the [live demo](/demo/) |
+| Command line | `plurimath convert` | Shipped by the Ruby gem and the npm package |
+
+See [Installation](/guide/installation/) for packages, requirements, and
+install commands for each runtime.
 
 ## Next steps
 
 - [Installation](/guide/installation/)
 - [Quick start](/guide/quickstart/)
-- [Using Plurimath (Ruby or JavaScript)](/usage/)
+- [Using Plurimath (Ruby, JavaScript, Python, Rust)](/usage/)
