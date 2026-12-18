@@ -66,6 +66,14 @@ const CORE_ROUTES = [
     markers: ['Conversion matrix', 'AsciiMath'],
   },
   {
+    path: '/guide/number-formats/',
+    markers: ['Number formats', 'Plurimath::Formatter::Standard', 'NumberFormatter'],
+  },
+  {
+    path: '/brand/',
+    markers: ['The Plurimath brand', 'One formula, every notation', 'Ultramarine'],
+  },
+  {
     path: '/guide/cli/',
     markers: ['Command line', 'plurimath convert'],
   },
@@ -166,6 +174,11 @@ const ASSET_PATHS = [
   '/javascript/parsanol_bg.wasm',
   '/sitemap-index.xml',
   '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
+  '/rss.xml',
+  '/symbols-data.json',
+  '/brand/plurimath-logo-light.svg',
+  '/brand/plurimath-logo-dark.svg',
+  '/fonts/space-grotesk-latin.woff2',
 ];
 
 const LEGACY_REDIRECTS = [
@@ -680,6 +693,57 @@ function runGitTrackedBuildCheck() {
   }
 }
 
+async function runSymbolsPerformanceCheck(baseUrl) {
+  try {
+    const res = await fetch(`${baseUrl}/symbols/`);
+    const html = await res.text();
+    const bytes = Buffer.byteLength(html, 'utf8');
+    const rowCount = (html.match(/<tr[^>]*data-symbol-row/g) || []).length;
+    const hasMathjax = /mathjax/i.test(html);
+
+    if (bytes < 200 * 1024) {
+      recordPass('symbols: HTML weight', `${bytes} bytes (previously 862750)`);
+    } else {
+      recordFail('symbols: HTML weight', `expected < 204800 bytes, got ${bytes}`);
+    }
+
+    if (rowCount > 0 && rowCount <= 80) {
+      recordPass('symbols: server-rendered rows', `${rowCount} rows in static HTML`);
+    } else {
+      recordFail('symbols: server-rendered rows', `expected 1-80 rows, got ${rowCount}`);
+    }
+
+    if (!hasMathjax) {
+      recordPass('symbols: no MathJax on the page', 'no MathJax script is loaded');
+    } else {
+      recordFail('symbols: no MathJax on the page', 'MathJax is still loaded on /symbols/');
+    }
+  } catch (err) {
+    recordFail('symbols: performance', err.message);
+  }
+
+  try {
+    const res = await fetch(`${baseUrl}/symbols-data.json`);
+    const data = await res.json();
+    const expected = yamlLoad(
+      fs.readFileSync(path.join(ROOT_DIR, '_data', 'symbols_list.yml'), 'utf8')
+    ).length;
+    if (res.status === 200 && Array.isArray(data) && data.length === expected) {
+      recordPass(
+        'symbols: data payload',
+        `${data.length} rows in /symbols-data.json (${Buffer.byteLength(JSON.stringify(data), 'utf8')} bytes)`
+      );
+    } else {
+      recordFail(
+        'symbols: data payload',
+        `expected ${expected} rows, got status ${res.status} and ${Array.isArray(data) ? data.length : 'non-array'}`
+      );
+    }
+  } catch (err) {
+    recordFail('symbols: data payload', err.message);
+  }
+}
+
 async function main() {
   console.log('Running acceptance tests...\n');
 
@@ -689,6 +753,7 @@ async function main() {
     const { server, baseUrl } = await startStaticServer();
     try {
       await runRouteChecks(baseUrl);
+      await runSymbolsPerformanceCheck(baseUrl);
       await runRedirectChecks(baseUrl);
       await runAsciidocLeakChecks();
       await runThemeChecks(baseUrl);

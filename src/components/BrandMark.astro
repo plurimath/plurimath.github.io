@@ -1,0 +1,29 @@
+---
+/**
+ * The Plurimath mark: a summation sign drawn as three notation strata —
+ * bright top and bottom rails over the common body. Inline so it follows the
+ * active theme (deep ultramarine on light, bright azure on dark).
+ */
+interface Props {
+  class?: string;
+  label?: string;
+}
+
+const { class: className = 'h-8 w-8', label = 'Plurimath' } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  class={className}
+  role="img"
+  aria-label={label}
+>
+  <rect width="512" height="512" rx="112" class="fill-blue-700 dark:fill-blue-500" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 132H362" class="stroke-blue-300 dark:stroke-blue-200" stroke-width="46" />
+    <path d="M150 132L260 256L150 380" class="stroke-white" stroke-width="52" />
+    <path d="M260 256H362" class="stroke-white" stroke-width="52" />
+    <path d="M150 380H362" class="stroke-blue-300 dark:stroke-blue-200" stroke-width="46" />
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Plurimath">
+  <title>Plurimath</title>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 132H362" stroke-width="46" opacity="0.5"/>
+    <path d="M150 132L260 256L150 380" stroke-width="52"/>
+    <path d="M260 256H362" stroke-width="52"/>
+    <path d="M150 380H362" stroke-width="46" opacity="0.5"/>
+  </g>
+</svg>

@@ -11,14 +11,15 @@ const headings = [
   { depth: 3, slug: 'typescript-package', text: 'TypeScript package' },
   { depth: 3, slug: 'browser-module', text: 'Browser module' },
   { depth: 3, slug: 'earlier-releases', text: 'Earlier releases' },
-  { depth: 2, slug: 'python-and-rust', text: 'Python and Rust' },
+  { depth: 2, slug: 'python', text: 'Python' },
+  { depth: 2, slug: 'rust', text: 'Rust' },
   { depth: 2, slug: 'next-steps', text: 'Next steps' },
 ];
 ---
 
 <DocsLayout
-  title="Using Plurimath (Ruby or Javascript)"
-  description="Install the Ruby gem or the JavaScript module, parse a formula, and convert it to any supported notation."
+  title="Using Plurimath (Ruby, JavaScript, Python, Rust)"
+  description="Install a Plurimath runtime, parse a formula, and convert it to any supported notation."
   canonicalPath="/usage/"
   headings={headings}
   crumbs={[
@@ -148,6 +149,27 @@ console.log(formula.toMathml());</code></pre>
     <code>@plurimath/plurimath/latex</code> expose parsers and writers without pulling in the
     other formats, and the package installs a <code>plurimath</code> command.
   </p>
+  <p>
+    The subpath entries are the slimmest way to use the package: each exports both
+    directions.
+  </p>
+  <pre><code class="language-javascript">import &#123; parseAsciimath &#125; from "@plurimath/plurimath/asciimath";
+import &#123; toLatex &#125; from "@plurimath/plurimath/latex";
+
+toLatex(parseAsciimath("x^2 + frac(1)(2)")); // x^{2} + \frac{1}{2}</code></pre>
+  <p>
+    Writer options mirror the Ruby keyword names: <code>toMathml(formula, &#123;
+    displayStyle: false, intent: true, splitOnLinebreak: true &#125;)</code>, and a{' '}
+    <code>formatter</code> option for number formatting (see{' '}
+    <a href="/guide/number-formats/">Number formats</a>). Every error extends{' '}
+    <code>PlurimathError</code> and carries a stable <code>code</code> —{' '}
+    <code>ParseError</code> (<code>PARSE_ERROR</code>), <code>RenderError</code>{' '}
+    (<code>RENDER_ERROR</code>), <code>UnsupportedFormatError</code>,{' '}
+    <code>InvalidTypeError</code>, and <code>UnsupportedFeatureError</code>. The root entry
+    also exports <code>parse(input, format, options?)</code> and{' '}
+    <code>evaluate(formula, bindings)</code> / <code>evaluateResult</code> for numeric
+    evaluation.
+  </p>
 
   <h3 id="browser-module">Browser module</h3>
   <p>
@@ -180,19 +202,54 @@ console.log(formula.toMathml());</code></pre>
     implementation.
   </p>
 
-  <h2 id="python-and-rust">Python and Rust</h2>
+  <h2 id="python">Python</h2>
   <p>
-    <a href="https://github.com/plurimath/plurimath-python">plurimath-python</a> provides{' '}
-    Python bindings over the Rust engines, and{' '}
-    <a href="https://github.com/plurimath/plurimath-rs">plurimath-rs</a> holds the Rust
-    format facade and numeric evaluator crates. Both are under active development; see
-    their repositories for build instructions and current format support.
+    <a href="https://pypi.org/project/plurimath/"><code>plurimath</code></a> on PyPI binds
+    the Rust engines through PyO3 and requires Python 3.10 or later.
+  </p>
+  <pre><code class="language-sh">pip install plurimath</code></pre>
+  <pre><code class="language-python">import plurimath
+
+formula = plurimath.parse("sin(1)", "asciimath")
+print(formula.to_latex())</code></pre>
+  <p>
+    <code>parse(text, input_format)</code> returns a <code>Formula</code>; the writers are{' '}
+    <code>to_asciimath()</code>, <code>to_latex()</code>, <code>to_mathml()</code>,{' '}
+    <code>to_omml()</code>, <code>to_unicodemath()</code>, and <code>to_html()</code>.
+    Format coverage is still in progress: the wheel refuses an unported operation with a
+    typed <code>unported_capability</code> error rather than guessing.{' '}
+    <code>plurimath.evaluate(request)</code> evaluates serialized numeric, quantity, and
+    GUM requests. See the{' '}
+    <a href="https://github.com/plurimath/plurimath-python">plurimath-python repository</a>{' '}
+    for the request profiles and the qualified format list.
+  </p>
+
+  <h2 id="rust">Rust</h2>
+  <p>
+    <a href="https://crates.io/crates/plurimath-facade"><code>plurimath-facade</code></a>{' '}
+    parses formulas into the common model and renders them through the source-backed
+    writers;{' '}
+    <a href="https://crates.io/crates/plurimath-numeric"><code>plurimath-numeric</code></a>{' '}
+    evaluates numeric, quantity, and GUM requests. Both are published on crates.io.
+  </p>
+  <pre><code class="language-sh">cargo add plurimath-facade</code></pre>
+  <pre><code class="language-rust">let model = plurimath_facade::parse("a/b", "asciimath").unwrap();
+let result = plurimath_facade::request_json(
+    br#"&#123;"op":"parse","format":"asciimath","input":"x+y"&#125;"#,
+);</code></pre>
+  <p>
+    Both crates expose JSON entry points and a version-1 C ABI; each request carries its
+    options explicitly. See the{' '}
+    <a href="https://github.com/plurimath/plurimath-rs">plurimath-rs repository</a> for
+    request examples, limits, and ownership rules.
   </p>
 
   <h2 id="next-steps">Next steps</h2>
   <ul>
+    <li><a href="/guide/installation/">Installation for every runtime</a></li>
     <li><a href="/guide/notations/">Notations and formats</a></li>
     <li><a href="/guide/conversions/">Conversion matrix</a></li>
+    <li><a href="/guide/number-formats/">Number formats</a></li>
     <li><a href="/functions/">Function reference</a></li>
     <li><a href="/demo/">Try the live demo</a></li>
   </ul>

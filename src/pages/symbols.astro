@@ -1,20 +1,19 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import yaml from 'js-yaml';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { loadSymbols, SYMBOL_COLUMNS, SYMBOL_PAGE_SIZE } from '../lib/symbols';
 
-const symbolsPath = path.join(process.cwd(), '_data', 'symbols_list.yml');
-const symbolsList = yaml.load(fs.readFileSync(symbolsPath, 'utf8')) as Array<Record<string, string[]>>;
-const types = ['asciimath', 'latex', 'unicodemath', 'mathml', 'omml'];
-const total = symbolsList.length;
-
-const searchText = (entry: Record<string, string[]>) =>
-  [...types, 'html']
-    .flatMap((key) => entry[key] || [])
-    .join(' ')
-    .toLowerCase();
+const rows = loadSymbols();
+const total = rows.length;
+const initialRows = rows.slice(0, SYMBOL_PAGE_SIZE);
+const columnLabels: Record<(typeof SYMBOL_COLUMNS)[number], string> = {
+  asciimath: 'AsciiMath',
+  latex: 'LaTeX',
+  unicodemath: 'UnicodeMath',
+  mathml: 'MathML',
+  omml: 'OMML',
+};
+const totalLabel = total.toLocaleString('en-US');
 ---
 
 <BaseLayout
@@ -31,12 +30,10 @@ const searchText = (entry: Record<string, string[]>) =>
       ]}
     />
     <header class="mb-8 max-w-3xl">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-        Reference
-      </p>
+      <p class="eyebrow mb-2">Reference</p>
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Plurimath supported symbols</h1>
       <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
-        {total} symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML.
+        {totalLabel} symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML.
         The first column shows the rendered symbol; the others give its source in each
         notation.
       </p>
@@ -51,10 +48,10 @@ const searchText = (entry: Record<string, string[]>) =>
           placeholder="Filter symbols, e.g. forall or alpha"
           autocomplete="off"
           data-symbol-filter
-          class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-900"
+          class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm placeholder:text-gray-500 dark:border-gray-700 dark:bg-gray-900"
         />
         <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400" data-symbol-count aria-live="polite">
-          {total} symbols
+          {totalLabel} symbols
         </p>
       </div>
       <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -65,7 +62,7 @@ const searchText = (entry: Record<string, string[]>) =>
       </p>
     </div>
 
-    <div class="max-h-[75vh] overflow-auto rounded-xl border border-gray-200 dark:border-gray-800">
+    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800" data-symbol-table>
       <table class="symbols-table">
         <caption class="sr-only">
           Symbols supported by Plurimath in AsciiMath, LaTeX, UnicodeMath, MathML, and OMML
@@ -73,87 +70,191 @@ const searchText = (entry: Record<string, string[]>) =>
         <thead>
           <tr>
             <th scope="col">Presentation</th>
-            <th scope="col">AsciiMath</th>
-            <th scope="col">LaTeX</th>
-            <th scope="col">UnicodeMath</th>
-            <th scope="col">MathML</th>
-            <th scope="col">OMML</th>
+            {SYMBOL_COLUMNS.map((column) => (
+              <th scope="col">{columnLabels[column]}</th>
+            ))}
           </tr>
         </thead>
-        <tbody>
-          {symbolsList.map((entry) => (
-            <tr data-symbol-row data-search={searchText(entry)}>
-              <td>
-                <math xmlns="http://www.w3.org/1998/Math/MathML">
-                  <mo set:html={entry.html?.[0] || ''} />
-                </math>
-              </td>
-              {types.map((type) => (
+        <tbody id="symbols-body" data-symbol-body>
+          {initialRows.map((row) => {
+            const [presentation, ...columns] = row;
+            return (
+              <tr data-symbol-row>
                 <td>
-                  <ul>
-                    {(entry[type] || []).map((sym) => (
-                      <li><code>{sym}</code></li>
-                    ))}
-                  </ul>
+                  <math xmlns="http://www.w3.org/1998/Math/MathML">
+                    <mo set:html={presentation} />
+                  </math>
                 </td>
-              ))}
-            </tr>
-          ))}
+                {columns.map((values) => (
+                  <td>
+                    <ul>
+                      {values.map((symbol) => (
+                        <li><code>{symbol}</code></li>
+                      ))}
+                    </ul>
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
-    <p data-symbol-empty class="hidden py-8 text-center text-gray-500 dark:text-gray-400">
+
+    <noscript>
+      <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+        Showing the first {SYMBOL_PAGE_SIZE} of {totalLabel} symbols. Enable JavaScript to
+        search and browse the full table.
+      </p>
+    </noscript>
+
+    <nav
+      data-symbol-pagination
+      aria-label="Symbol pages"
+      class="mt-4 flex items-center justify-between gap-3 text-sm"
+      hidden
+    >
+      <button
+        type="button"
+        data-symbol-prev
+        class="rounded-lg border border-gray-300 px-3 py-1.5 font-medium transition hover:border-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:hover:border-blue-400"
+      >
+        &larr; Previous
+      </button>
+      <p class="text-gray-500 dark:text-gray-400" data-symbol-page-info aria-live="polite">
+        Page 1 of 1
+      </p>
+      <button
+        type="button"
+        data-symbol-next
+        class="rounded-lg border border-gray-300 px-3 py-1.5 font-medium transition hover:border-blue-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:hover:border-blue-400"
+      >
+        Next &rarr;
+      </button>
+    </nav>
+
+    <p data-symbol-empty class="py-8 text-center text-gray-500 dark:text-gray-400" hidden>
       No symbols match that filter.
     </p>
   </div>
 
   <script>
-    const input = document.querySelector('[data-symbol-filter]');
-    if (input) {
-      const rows = Array.from(document.querySelectorAll('[data-symbol-row]'));
-      const count = document.querySelector('[data-symbol-count]');
-      const empty = document.querySelector('[data-symbol-empty]');
-      const total = rows.length;
+    // The table is paginated and filtered from /symbols-data.json: the static
+    // HTML carries the first page only, so the page is not tens of thousands
+    // of DOM nodes and no client-side formula typesetter runs over it.
+    const PAGE_SIZE = 60;
 
-      const apply = () => {
-        const query = input.value.trim().toLowerCase();
-        let visible = 0;
-        rows.forEach((row) => {
-          const text = row.getAttribute('data-search') || '';
-          const show = query === '' || text.includes(query);
-          row.hidden = !show;
-          if (show) visible += 1;
-        });
+    const input = document.querySelector<HTMLInputElement>('[data-symbol-filter]');
+    const tbody = document.querySelector<HTMLElement>('[data-symbol-body]');
+    const count = document.querySelector<HTMLElement>('[data-symbol-count]');
+    const empty = document.querySelector<HTMLElement>('[data-symbol-empty]');
+    const pagination = document.querySelector<HTMLElement>('[data-symbol-pagination]');
+    const prevBtn = document.querySelector<HTMLButtonElement>('[data-symbol-prev]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-symbol-next]');
+    const pageInfo = document.querySelector<HTMLElement>('[data-symbol-page-info]');
+    const tableWrap = document.querySelector<HTMLElement>('[data-symbol-table]');
+
+    if (input && tbody) {
+      type Row = [string, string[], string[], string[], string[], string[]];
+      const ESCAPES: Record<string, string> = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      };
+      const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ESCAPES[c]);
+
+      const cell = (values: string[]) =>
+        values.length
+          ? `<ul>${values.map((value) => `<li><code>${escapeHtml(value)}</code></li>`).join('')}</ul>`
+          : '';
+
+      const rowHtml = (row: Row) => {
+        const [presentation, ...columns] = row;
+        const math = String(presentation).replace(/[<>]/g, '');
+        return `<tr data-symbol-row><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>${math}</mo></math></td>${columns
+          .map((values) => `<td>${cell(values)}</td>`)
+          .join('')}</tr>`;
+      };
+
+      let rows: Row[] = [];
+      let search: string[] = [];
+      let total = 0;
+      let filtered: Row[] = [];
+      let query = '';
+      let page = 0;
+      let loaded = false;
+
+      const pageCount = () => Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+      const render = () => {
+        const pages = pageCount();
+        if (page > pages - 1) page = pages - 1;
+        if (page < 0) page = 0;
+        const start = page * PAGE_SIZE;
+        tbody.innerHTML = filtered
+          .slice(start, start + PAGE_SIZE)
+          .map(rowHtml)
+          .join('');
         if (count) {
-          count.textContent = query === '' ? `${total} symbols` : `${visible} of ${total} symbols`;
+          count.textContent = query
+            ? `${filtered.length.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} symbols`
+            : `${total.toLocaleString('en-US')} symbols`;
         }
-        if (empty) empty.hidden = visible !== 0;
+        if (pagination) pagination.hidden = pages <= 1;
+        if (pageInfo) pageInfo.textContent = `Page ${page + 1} of ${pages}`;
+        if (prevBtn) prevBtn.disabled = page === 0;
+        if (nextBtn) nextBtn.disabled = page >= pages - 1;
+        if (empty) empty.hidden = filtered.length !== 0;
       };
 
-      input.addEventListener('input', apply);
+      const applyFilter = () => {
+        if (!loaded) return;
+        const q = input.value.trim().toLowerCase();
+        query = q;
+        page = 0;
+        filtered = q ? rows.filter((_row, index) => search[index].includes(q)) : rows;
+        render();
+      };
+
+      const scrollToTable = () => {
+        tableWrap?.scrollIntoView({ block: 'start' });
+      };
+
+      prevBtn?.addEventListener('click', () => {
+        if (page > 0) {
+          page -= 1;
+          render();
+          scrollToTable();
+        }
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        if (page < pageCount() - 1) {
+          page += 1;
+          render();
+          scrollToTable();
+        }
+      });
+
+      input.addEventListener('input', applyFilter);
+
+      (async () => {
+        try {
+          const response = await fetch('/symbols-data.json');
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          rows = (await response.json()) as Row[];
+          total = rows.length;
+          search = rows.map((row) => row.flat().join(' ').toLowerCase());
+          filtered = rows;
+          loaded = true;
+          applyFilter();
+        } catch (error) {
+          console.error('Failed to load the symbol index:', error);
+          if (count) count.textContent = `${total} symbols (full index failed to load)`;
+        }
+      })();
     }
-  </script>
-
-  <script is:inline>
-    (function () {
-      window.MathJax = {
-        startup: {
-          ready: function () {
-            window.MathJax.startup.defaultReady();
-          },
-        },
-      };
-      var el = document.createElement('script');
-      el.id = 'MathJax-script';
-      el.type = 'text/javascript';
-      el.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-      el.async = true;
-      el.onload = function () {
-        if (window.MathJax && window.MathJax.typesetPromise) {
-          window.MathJax.typesetPromise();
-        }
-      };
-      document.head.appendChild(el);
-    })();
   </script>
 </BaseLayout>
