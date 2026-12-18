@@ -18,13 +18,13 @@ const projects = [
   {
     name: 'plurimath-rs',
     href: 'https://github.com/plurimath/plurimath-rs',
-    description: 'Native Rust format facade and numeric evaluation crates (in development)',
+    description: 'Rust format facade and numeric evaluator crates, published as plurimath-facade and plurimath-numeric',
     category: 'Core',
   },
   {
     name: 'plurimath-python',
     href: 'https://github.com/plurimath/plurimath-python',
-    description: 'Python bindings to the Rust engines (in development)',
+    description: 'Python bindings to the Rust engines, published as plurimath on PyPI',
     category: 'Core',
   },
   {
@@ -156,25 +156,37 @@ const projects = [
           <tr>
             <td><a href="https://github.com/plurimath/plurimath">Ruby gem</a></td>
             <td><code>plurimath</code></td>
-            <td>Reference implementation</td>
+            <td>Reference implementation; Ruby 3.2+</td>
           </tr>
           <tr>
             <td><a href="https://github.com/plurimath/plurimath-ts">TypeScript</a></td>
             <td><code>@plurimath/plurimath</code></td>
-            <td>Native port; powers this site's demo</td>
+            <td>Native port; powers this site's demo; Node.js 22+</td>
           </tr>
           <tr>
             <td><a href="https://github.com/plurimath/plurimath-rs">Rust</a></td>
-            <td><code>plurimath-rs</code></td>
-            <td>In development</td>
+            <td><code>plurimath-facade</code>, <code>plurimath-numeric</code></td>
+            <td>Published on crates.io; format coverage in progress</td>
           </tr>
           <tr>
             <td><a href="https://github.com/plurimath/plurimath-python">Python</a></td>
-            <td><code>plurimath-python</code></td>
-            <td>In development</td>
+            <td><code>plurimath</code> (PyPI)</td>
+            <td>PyO3 bindings to the Rust engines; Python 3.10+</td>
           </tr>
         </tbody>
       </table>
+      <p>
+        See <a href="/guide/installation/">Installation</a> for install commands, the
+        browser module, and the command line.
+      </p>
+
+      <h2>Brand</h2>
+      <p>
+        The Plurimath mark is a summation sign drawn as three notation strata, paired
+        with the Space Grotesk wordmark and the tagline
+        <em>One formula, every notation.</em> The identity, logo variants, and palette
+        are on the <a href="/brand/">brand page</a>.
+      </p>
 
       <h2 id="ecosystem" class="scroll-mt-20">The ecosystem</h2>
       <table>

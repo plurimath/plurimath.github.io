@@ -40,7 +40,7 @@ for (const list of byType.values()) {
         ]}
       />
       <header class="mb-10 max-w-3xl">
-        <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        <p class="eyebrow mb-2">
           Reference
         </p>
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Plurimath supported functions</h1>
@@ -50,12 +50,27 @@ for (const list of byType.values()) {
         </p>
       </header>
 
+      <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <label for="function-page-filter" class="sr-only">Filter functions</label>
+        <input
+          id="function-page-filter"
+          type="search"
+          placeholder="Filter functions…"
+          autocomplete="off"
+          data-functions-page-filter
+          class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm placeholder:text-gray-500 dark:border-gray-700 dark:bg-gray-900"
+        />
+        <p class="text-sm text-gray-500 dark:text-gray-400" data-functions-page-count aria-live="polite">
+          {allFunctions.length} functions
+        </p>
+      </div>
+
       <div class="not-prose space-y-10">
         {groups.map((group) => {
           const items = byType.get(group.key) || [];
           if (items.length === 0) return null;
           return (
-            <section aria-labelledby={`group-${group.key}`}>
+            <section data-functions-group aria-labelledby={`group-${group.key}`}>
               <div class="mb-3 flex items-baseline gap-3">
                 <h2
                   id={`group-${group.key}`}
@@ -69,7 +84,7 @@ for (const list of byType.values()) {
               </div>
               <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                 {items.map((fn) => (
-                  <li>
+                  <li data-functions-item data-name={fn.data.functionName}>
                     <a
                       href={`/functions/${fn.data.functionName}/`}
                       class="block rounded-lg border border-gray-200 px-3 py-2 font-mono text-sm transition hover:border-blue-500 hover:text-blue-700 dark:border-gray-800 dark:hover:border-blue-400 dark:hover:text-blue-400"
@@ -83,6 +98,42 @@ for (const list of byType.values()) {
           );
         })}
       </div>
+
+      <p data-functions-page-empty class="py-8 text-center text-gray-500 dark:text-gray-400" hidden>
+        No functions match that filter.
+      </p>
     </div>
   </div>
+
+  <script>
+    const filterInput = document.querySelector<HTMLInputElement>('[data-functions-page-filter]');
+    if (filterInput) {
+      const items = Array.from(document.querySelectorAll<HTMLElement>('[data-functions-item]'));
+      const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-functions-group]'));
+      const count = document.querySelector<HTMLElement>('[data-functions-page-count]');
+      const empty = document.querySelector<HTMLElement>('[data-functions-page-empty]');
+
+      filterInput.addEventListener('input', () => {
+        const query = filterInput.value.trim().toLowerCase();
+        let visible = 0;
+        items.forEach((item) => {
+          const show = query === '' || (item.dataset.name || '').toLowerCase().includes(query);
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        groups.forEach((group) => {
+          const any = Array.from(group.querySelectorAll<HTMLElement>('[data-functions-item]')).some(
+            (item) => !item.hidden,
+          );
+          group.hidden = !any;
+        });
+        if (count) {
+          count.textContent = query === ''
+            ? `${items.length} functions`
+            : `${visible} of ${items.length} functions`;
+        }
+        if (empty) empty.hidden = visible !== 0;
+      });
+    }
+  </script>
 </BaseLayout>

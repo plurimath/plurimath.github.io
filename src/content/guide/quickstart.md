@@ -51,7 +51,41 @@ console.log(formula.toUnicodemath()); // x^(2)
 
 The constructor accepts `asciimath`, `latex`, `mathml`, `html`, `unicode`,
 `omml`, and `unitsml`. Writers are `toAsciimath`, `toLatex`, `toMathml`,
-`toHtml`, `toOmml`, and `toUnicodemath`.
+`toHtml`, `toOmml`, and `toUnicodemath`. Writer options are passed as the
+second argument: `toMathml(formula, { displayStyle: false, intent: true,
+splitOnLinebreak: true })`.
+
+## Python
+
+```python
+import plurimath
+
+formula = plurimath.parse("x^2", "asciimath")
+print(formula.to_latex())   # x^{2}
+```
+
+`parse(text, input_format)` returns a `Formula`; the writers are the same six
+`to_*` methods. Python format coverage is being filled in; an operation that
+has not been ported raises a typed `unported_capability` error.
+
+## Options
+
+- `locale:` (Ruby) / `locale` (TypeScript) reads a locale's decimal marker when
+  parsing AsciiMath, LaTeX, HTML, and UnicodeMath input.
+- `display_style:` switches MathML and OMML between display and inline style.
+- `split_on_linebreak:` splits MathML and OMML output at each line break.
+- `intent:` adds MathML intent attributes to MathML output.
+- A number formatter controls grouping, precision, notation, and bases; see
+  [Number formats](/guide/number-formats/).
+
+## Errors
+
+An unreadable formula raises a parse error; a formula the writer cannot
+represent raises a render error. In Ruby these are
+`Plurimath::Math::ParseError` and `Plurimath::Error` subclasses; in TypeScript
+every error extends `PlurimathError` and carries a stable `code`
+(`ParseError` → `PARSE_ERROR`, `RenderError` → `RENDER_ERROR`,
+`UnsupportedFeatureError`, `InvalidTypeError`, `UnsupportedFormatError`).
 
 ## Command line
 
@@ -77,8 +111,13 @@ Plurimath::Math.parse("sqrt(a^2 + b^2)", :asciimath).evaluate(a: 3, b: 4)
 # => 5.0
 ```
 
+The TypeScript package exports `evaluate(formula, bindings)` and
+`evaluateResult` for the same numeric evaluation.
+
 ## Next steps
 
+- [Installation](/guide/installation/) for every runtime
 - [Notations and formats](/guide/notations/)
+- [Number formats](/guide/number-formats/)
 - [Function reference](/functions/)
 - [Try the live demo](/demo/)

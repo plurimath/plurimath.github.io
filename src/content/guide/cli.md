@@ -1,7 +1,7 @@
 ---
 title: Command line
 description: Convert formulas from a shell with the Ruby gem and TypeScript CLIs.
-order: 6
+order: 7
 ---
 
 Both the Ruby gem and the TypeScript package install a `plurimath` command.

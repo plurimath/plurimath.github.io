@@ -49,7 +49,40 @@ const references = [
   { title: 'Plurimath supported symbols', href: '/symbols/' },
   { title: 'Conversion matrix', href: '/guide/conversions/' },
   { title: 'Notations and formats', href: '/guide/notations/' },
-  { title: 'Using Plurimath (Ruby or Javascript)', href: '/usage/' },
+  { title: 'Using Plurimath (Ruby, JavaScript, Python, Rust)', href: '/usage/' },
+];
+
+const contracts = [
+  {
+    title: 'Common model contract',
+    href: 'https://github.com/plurimath/plurimath/blob/main/docs/core-model-contract.adoc',
+    description: 'The Formula tree every reader produces and every writer consumes.',
+  },
+  {
+    title: 'Catalog',
+    href: 'https://github.com/plurimath/plurimath/blob/main/docs/catalog.adoc',
+    description: 'The documented function catalogue and its serializer outputs.',
+  },
+  {
+    title: 'MathML',
+    href: 'https://github.com/plurimath/plurimath/blob/main/docs/mathml.adoc',
+    description: 'Reader and writer behaviour, options, and structured output.',
+  },
+  {
+    title: 'OpenMath',
+    href: 'https://github.com/plurimath/plurimath/blob/main/docs/openmath.adoc',
+    description: 'The supported OpenMath 2 and 3 semantic surface and typed refusals.',
+  },
+  {
+    title: 'Performance contract',
+    href: 'https://github.com/plurimath/plurimath/blob/main/docs/performance-contract.adoc',
+    description: 'Time and memory bounds used by the test suite.',
+  },
+  {
+    title: 'Presentation profile',
+    href: 'https://github.com/plurimath/plurimath/blob/main/docs/presentation-profile.adoc',
+    description: 'An opt-in identifier presentation profile.',
+  },
 ];
 ---
 
@@ -63,7 +96,11 @@ const references = [
     { label: 'Specifications' },
   ]}
 >
-  <p>Because specifications are cool!</p>
+  <p>
+    Each notation Plurimath reads or writes has a published specification. These are the
+    standards the converters are measured against, together with the Plurimath reference
+    documents that describe the common model and its contracts.
+  </p>
 
   <h2>Standards</h2>
   <ul class="not-prose grid gap-4 sm:grid-cols-2">
@@ -76,6 +113,23 @@ const references = [
           <span class="font-semibold text-blue-700 dark:text-blue-400">{standard.title}</span>
           <span class="mt-1 block text-sm text-gray-500 dark:text-gray-400">
             {standard.description}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Plurimath reference documents</h2>
+  <ul class="not-prose grid gap-4 sm:grid-cols-2">
+    {contracts.map((contract) => (
+      <li>
+        <a
+          href={contract.href}
+          class="block h-full rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <span class="font-semibold text-blue-700 dark:text-blue-400">{contract.title}</span>
+          <span class="mt-1 block text-sm text-gray-500 dark:text-gray-400">
+            {contract.description}
           </span>
         </a>
       </li>
