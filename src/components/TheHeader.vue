@@ -42,6 +42,25 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <button
+          ref="searchTrigger"
+          type="button"
+          class="search-trigger inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-gray-200 px-2 text-gray-600 transition hover:border-gray-400 hover:text-gray-900 sm:px-3 dark:border-gray-800 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:text-white"
+          aria-label="Search the site"
+          aria-haspopup="dialog"
+          :title="`Search (${shortcutLabel})`"
+          @click="openSearch"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span class="hidden text-xs font-medium sm:inline">Search</span>
+          <kbd class="hidden rounded border border-gray-200 px-1 font-mono text-[10px] leading-4 text-gray-400 lg:inline-block dark:border-gray-700 dark:text-gray-500">
+            {{ shortcutLabel }}
+          </kbd>
+        </button>
+
         <a
           href="https://github.com/plurimath/plurimath"
           target="_blank"
@@ -161,11 +180,115 @@
         <span>GitHub</span>
       </a>
     </nav>
+
   </header>
+
+    <div
+      v-if="searchOpen"
+      class="search-overlay fixed inset-0 z-50 flex items-start justify-center bg-gray-950/40 px-4 pt-[10vh] backdrop-blur-sm dark:bg-black/60"
+      @click.self="closeSearch"
+    >
+      <div
+        ref="dialogEl"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search Plurimath"
+        class="w-full max-w-xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900"
+      >
+        <div class="flex items-center gap-3 border-b border-gray-200 px-4 dark:border-gray-800">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-gray-400" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            ref="searchInput"
+            v-model="searchQuery"
+            type="search"
+            placeholder="Search functions, guides, pages…"
+            autocomplete="off"
+            spellcheck="false"
+            class="h-12 w-full bg-transparent text-base outline-none placeholder:text-gray-400 dark:text-gray-100"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="site-search-results"
+            aria-autocomplete="list"
+            :aria-activedescendant="resultLinks.length ? activeId : undefined"
+            aria-label="Search query"
+            @keydown="onSearchKeydown"
+          />
+          <kbd class="hidden shrink-0 rounded border border-gray-200 px-1.5 py-0.5 font-mono text-[11px] text-gray-500 sm:inline-block dark:border-gray-700 dark:text-gray-400">
+            Esc
+          </kbd>
+        </div>
+
+        <ul
+          id="site-search-results"
+          role="listbox"
+          aria-label="Search results"
+          class="max-h-[55vh] overflow-y-auto p-2"
+        >
+          <li
+            v-if="searchState === 'loading' && searchEntries.length === 0"
+            class="px-3 py-6 text-center text-sm text-gray-500 dark:text-gray-400"
+          >
+            Loading search index…
+          </li>
+          <li
+            v-else-if="searchState === 'error' && resultLinks.length === 0"
+            class="px-3 py-6 text-center text-sm text-gray-500 dark:text-gray-400"
+          >
+            The search index failed to load. Try the{' '}
+            <a href="/functions/" class="font-medium text-blue-700 hover:underline dark:text-blue-400">functions</a>{' '}
+            or{' '}
+            <a href="/symbols/" class="font-medium text-blue-700 hover:underline dark:text-blue-400">symbols</a>{' '}
+            pages instead.
+          </li>
+          <li v-for="(item, index) in resultLinks" :key="item.url + item.kind" role="presentation">
+            <a
+              :id="`site-search-option-${index}`"
+              :href="item.url"
+              role="option"
+              tabindex="-1"
+              :aria-selected="index === selectedIndex ? 'true' : 'false'"
+              class="flex flex-col gap-0.5 rounded-lg px-3 py-2 transition-colors"
+              :class="
+                index === selectedIndex
+                  ? 'bg-blue-50 dark:bg-blue-950/60'
+                  : 'hover:bg-gray-50 dark:hover:bg-gray-800/60'
+              "
+              @mouseenter="selectedIndex = index"
+            >
+              <span class="flex items-baseline justify-between gap-3">
+                <span class="truncate text-sm font-medium text-gray-900 dark:text-gray-100">
+                  {{ item.title }}
+                </span>
+                <span class="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                  {{ item.kind }}
+                </span>
+              </span>
+              <span v-if="item.description" class="line-clamp-1 text-xs text-gray-500 dark:text-gray-400">
+                {{ item.description }}
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-gray-200 px-4 py-2 text-[11px] text-gray-500 dark:border-gray-800 dark:text-gray-400">
+          <span>
+            <span aria-hidden="true">&uarr;&darr;</span> to navigate
+            <span aria-hidden="true">&middot;</span> Enter to open
+            <span aria-hidden="true">&middot;</span> Esc to close
+          </span>
+          <span class="hidden sm:inline">
+            Press <kbd class="rounded border border-gray-200 px-1 font-mono text-[10px] dark:border-gray-700">/</kbd> to filter a page
+          </span>
+        </div>
+      </div>
+    </div>
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue';
 
 const props = defineProps({
   currentPath: {
@@ -261,15 +384,192 @@ function onKeydown(event) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Command palette (search)
+// ---------------------------------------------------------------------------
+
+const searchTrigger = ref(null);
+const searchInput = ref(null);
+const dialogEl = ref(null);
+const searchOpen = ref(false);
+const searchQuery = ref('');
+const searchEntries = ref([]);
+const searchState = ref('idle'); // idle | loading | ready | error
+const selectedIndex = ref(0);
+const isMac = ref(true);
+
+const shortcutLabel = computed(() => (isMac.value ? '⌘K' : 'Ctrl K'));
+
+const resultLinks = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase();
+  const entries = searchEntries.value;
+  let results = [];
+
+  if (!query) {
+    results = entries.filter((entry) => entry.kind === 'Page').slice(0, 8);
+  } else {
+    const terms = query.split(/\s+/).filter(Boolean);
+    const scored = [];
+    for (const entry of entries) {
+      const haystack = `${entry.title} ${entry.description} ${entry.keywords} ${entry.kind}`.toLowerCase();
+      if (!terms.every((term) => haystack.includes(term))) continue;
+      const title = entry.title.toLowerCase();
+      let score = 0;
+      if (title === query) score += 100;
+      else if (title.startsWith(query)) score += 60;
+      else if (title.includes(query)) score += 30;
+      if (entry.kind === 'Function') score += 5;
+      if (entry.kind === 'Page') score += 2;
+      scored.push({ entry, score });
+    }
+    scored.sort(
+      (a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title),
+    );
+    results = scored.slice(0, 12).map((item) => item.entry);
+    if (searchQuery.value.trim()) {
+      results.push({
+        title: `Search symbols for “${searchQuery.value.trim()}”`,
+        url: `/symbols/?q=${encodeURIComponent(searchQuery.value.trim())}`,
+        kind: 'Symbols',
+        description: 'Open the symbol table filtered by this query.',
+      });
+    }
+  }
+  return results;
+});
+
+const activeId = computed(() => `site-search-option-${selectedIndex.value}`);
+
+async function loadSearchIndex() {
+  if (searchState.value === 'loading' || searchState.value === 'ready') return;
+  searchState.value = 'loading';
+  try {
+    const response = await fetch('/search-index.json');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    searchEntries.value = await response.json();
+    searchState.value = 'ready';
+  } catch (error) {
+    console.error('Failed to load the search index:', error);
+    searchState.value = 'error';
+  }
+}
+
+function openSearch() {
+  if (searchOpen.value) return;
+  searchOpen.value = true;
+  loadSearchIndex();
+  nextTick(() => {
+    searchInput.value?.focus();
+    searchInput.value?.select();
+  });
+}
+
+function closeSearch() {
+  if (!searchOpen.value) return;
+  searchOpen.value = false;
+  searchQuery.value = '';
+  selectedIndex.value = 0;
+  nextTick(() => searchTrigger.value?.focus());
+}
+
+function navigateTo(item) {
+  if (!item) return;
+  window.location.assign(item.url);
+}
+
+function onSearchKeydown(event) {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeSearch();
+    return;
+  }
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    if (resultLinks.value.length) {
+      selectedIndex.value = (selectedIndex.value + 1) % resultLinks.value.length;
+    }
+    return;
+  }
+  if (event.key === 'ArrowUp') {
+    event.preventDefault();
+    if (resultLinks.value.length) {
+      selectedIndex.value =
+        (selectedIndex.value - 1 + resultLinks.value.length) % resultLinks.value.length;
+    }
+    return;
+  }
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    navigateTo(resultLinks.value[selectedIndex.value]);
+    return;
+  }
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    searchInput.value?.focus();
+  }
+}
+
+watch(searchQuery, () => {
+  selectedIndex.value = 0;
+});
+
+watch(resultLinks, (list) => {
+  if (selectedIndex.value > list.length - 1) {
+    selectedIndex.value = Math.max(0, list.length - 1);
+  }
+});
+
+watch(searchOpen, (open) => {
+  if (typeof document === 'undefined') return;
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+function isEditable(target) {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+}
+
+function onGlobalKeydown(event) {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (searchOpen.value) closeSearch();
+    else openSearch();
+    return;
+  }
+  if (searchOpen.value && event.key === 'Escape') {
+    event.preventDefault();
+    closeSearch();
+    return;
+  }
+  if (searchOpen.value) return;
+  if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    if (isEditable(event.target)) return;
+    const filter = document.querySelector('[data-quick-filter]');
+    if (filter instanceof HTMLElement && filter.offsetParent !== null) {
+      event.preventDefault();
+      filter.focus();
+      if ('select' in filter && typeof filter.select === 'function') filter.select();
+    } else {
+      event.preventDefault();
+      openSearch();
+    }
+  }
+}
+
 onMounted(() => {
   const attr = document.documentElement.getAttribute('data-theme');
   if (attr === 'dark' || attr === 'light') {
     theme.value = attr;
   }
+  isMac.value = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   window.addEventListener('keydown', onKeydown);
+  window.addEventListener('keydown', onGlobalKeydown);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('keydown', onGlobalKeydown);
+  document.body.style.overflow = '';
 });
 </script>

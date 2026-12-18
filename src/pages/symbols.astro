@@ -35,21 +35,30 @@ const totalLabel = total.toLocaleString('en-US');
       <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
         {totalLabel} symbols supported across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML.
         The first column shows the rendered symbol; the others give its source in each
-        notation.
+        notation. Click any source to copy it.
       </p>
     </header>
 
     <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-1 items-center gap-3">
-        <label for="symbol-filter" class="sr-only">Filter symbols</label>
-        <input
-          id="symbol-filter"
-          type="search"
-          placeholder="Filter symbols, e.g. forall or alpha"
-          autocomplete="off"
-          data-symbol-filter
-          class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm placeholder:text-gray-500 dark:border-gray-700 dark:bg-gray-900"
-        />
+        <div class="relative w-full max-w-sm">
+          <label for="symbol-filter" class="sr-only">Filter symbols</label>
+          <input
+            id="symbol-filter"
+            type="search"
+            placeholder="Filter symbols, e.g. forall or alpha"
+            autocomplete="off"
+            data-symbol-filter
+            data-quick-filter
+            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 pr-8 text-sm placeholder:text-gray-500 dark:border-gray-700 dark:bg-gray-900"
+          />
+          <kbd
+            aria-hidden="true"
+            class="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-gray-200 px-1.5 py-0.5 font-mono text-[10px] text-gray-400 sm:inline-block dark:border-gray-700 dark:text-gray-500"
+          >
+            /
+          </kbd>
+        </div>
         <p class="shrink-0 text-sm text-gray-500 dark:text-gray-400" data-symbol-count aria-live="polite">
           {totalLabel} symbols
         </p>
@@ -61,6 +70,10 @@ const totalLabel = total.toLocaleString('en-US');
         <a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">notations</a>.
       </p>
     </div>
+
+    <p class="mb-4 text-sm text-gray-500 dark:text-gray-400" data-symbol-loading>
+      Loading the full symbol index…
+    </p>
 
     <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800" data-symbol-table>
       <table class="symbols-table">
@@ -77,19 +90,45 @@ const totalLabel = total.toLocaleString('en-US');
         </thead>
         <tbody id="symbols-body" data-symbol-body>
           {initialRows.map((row) => {
-            const [presentation, ...columns] = row;
+            const [presentation, asciimath, latex, unicodemath, mathml, omml, fnSlugs] = row;
+            const columns = [asciimath, latex, unicodemath, mathml, omml];
             return (
               <tr data-symbol-row>
                 <td>
-                  <math xmlns="http://www.w3.org/1998/Math/MathML">
-                    <mo set:html={presentation} />
-                  </math>
+                  <div>
+                    <math xmlns="http://www.w3.org/1998/Math/MathML">
+                      <mo set:html={presentation} />
+                    </math>
+                  </div>
+                  {fnSlugs.length > 0 && (
+                    <div class="symbol-function-links">
+                      {fnSlugs.map((slug) => (
+                        <a
+                          href={`/functions/${slug}/`}
+                          class="symbol-function-link"
+                          aria-label={`${slug} function`}
+                          title={`${slug} function`}
+                        >
+                          {slug}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </td>
                 {columns.map((values) => (
                   <td>
                     <ul>
                       {values.map((symbol) => (
-                        <li><code>{symbol}</code></li>
+                        <li>
+                          <button
+                            type="button"
+                            class="symbol-copy"
+                            data-copy={symbol}
+                            title={`Copy ${symbol}`}
+                          >
+                            <code>{symbol}</code>
+                          </button>
+                        </li>
                       ))}
                     </ul>
                   </td>
@@ -134,7 +173,14 @@ const totalLabel = total.toLocaleString('en-US');
     </nav>
 
     <p data-symbol-empty class="py-8 text-center text-gray-500 dark:text-gray-400" hidden>
-      No symbols match that filter.
+      No symbols match that filter.{' '}
+      <button
+        type="button"
+        data-symbol-clear
+        class="font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+      >
+        Clear filter
+      </button>
     </p>
   </div>
 
@@ -148,6 +194,8 @@ const totalLabel = total.toLocaleString('en-US');
     const tbody = document.querySelector<HTMLElement>('[data-symbol-body]');
     const count = document.querySelector<HTMLElement>('[data-symbol-count]');
     const empty = document.querySelector<HTMLElement>('[data-symbol-empty]');
+    const emptyClear = document.querySelector<HTMLElement>('[data-symbol-clear]');
+    const loading = document.querySelector<HTMLElement>('[data-symbol-loading]');
     const pagination = document.querySelector<HTMLElement>('[data-symbol-pagination]');
     const prevBtn = document.querySelector<HTMLButtonElement>('[data-symbol-prev]');
     const nextBtn = document.querySelector<HTMLButtonElement>('[data-symbol-next]');
@@ -155,7 +203,8 @@ const totalLabel = total.toLocaleString('en-US');
     const tableWrap = document.querySelector<HTMLElement>('[data-symbol-table]');
 
     if (input && tbody) {
-      type Row = [string, string[], string[], string[], string[], string[]];
+      // [presentation, asciimath, latex, unicodemath, mathml, omml, functions]
+      type Row = [string, string[], string[], string[], string[], string[], string[]];
       const ESCAPES: Record<string, string> = {
         '&': '&amp;',
         '<': '&lt;',
@@ -165,15 +214,26 @@ const totalLabel = total.toLocaleString('en-US');
       };
       const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
+      const copyButton = (value: string) =>
+        `<button type="button" class="symbol-copy" data-copy="${escapeHtml(value)}" title="Copy ${escapeHtml(value)}"><code>${escapeHtml(value)}</code></button>`;
+
       const cell = (values: string[]) =>
         values.length
-          ? `<ul>${values.map((value) => `<li><code>${escapeHtml(value)}</code></li>`).join('')}</ul>`
+          ? `<ul>${values.map((value) => `<li>${copyButton(value)}</li>`).join('')}</ul>`
           : '';
 
       const rowHtml = (row: Row) => {
-        const [presentation, ...columns] = row;
+        const [presentation, asciimath, latex, unicodemath, mathml, omml, functions = []] = row;
         const math = String(presentation).replace(/[<>]/g, '');
-        return `<tr data-symbol-row><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>${math}</mo></math></td>${columns
+        const fnLinks = functions.length
+          ? `<div class="symbol-function-links">${functions
+              .map(
+                (slug) =>
+                  `<a href="/functions/${encodeURIComponent(slug)}/" class="symbol-function-link" aria-label="${escapeHtml(slug)} function" title="${escapeHtml(slug)} function">${escapeHtml(slug)}</a>`,
+              )
+              .join('')}</div>`
+          : '';
+        return `<tr data-symbol-row><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>${math}</mo></math>${fnLinks}</td>${[asciimath, latex, unicodemath, mathml, omml]
           .map((values) => `<td>${cell(values)}</td>`)
           .join('')}</tr>`;
       };
@@ -185,8 +245,19 @@ const totalLabel = total.toLocaleString('en-US');
       let query = '';
       let page = 0;
       let loaded = false;
+      let urlTimer: number | undefined;
 
       const pageCount = () => Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+      const syncUrl = (value: string) => {
+        window.clearTimeout(urlTimer);
+        urlTimer = window.setTimeout(() => {
+          const url = new URL(window.location.href);
+          if (value) url.searchParams.set('q', value);
+          else url.searchParams.delete('q');
+          window.history.replaceState(null, '', url);
+        }, 200);
+      };
 
       const render = () => {
         const pages = pageCount();
@@ -216,6 +287,13 @@ const totalLabel = total.toLocaleString('en-US');
         page = 0;
         filtered = q ? rows.filter((_row, index) => search[index].includes(q)) : rows;
         render();
+        syncUrl(input.value.trim());
+      };
+
+      const clearFilter = () => {
+        input.value = '';
+        applyFilter();
+        input.focus();
       };
 
       const scrollToTable = () => {
@@ -239,6 +317,10 @@ const totalLabel = total.toLocaleString('en-US');
       });
 
       input.addEventListener('input', applyFilter);
+      emptyClear?.addEventListener('click', clearFilter);
+
+      const initialQuery = new URLSearchParams(window.location.search).get('q');
+      if (initialQuery) input.value = initialQuery;
 
       (async () => {
         try {
@@ -249,10 +331,13 @@ const totalLabel = total.toLocaleString('en-US');
           search = rows.map((row) => row.flat().join(' ').toLowerCase());
           filtered = rows;
           loaded = true;
+          if (loading) loading.hidden = true;
           applyFilter();
         } catch (error) {
           console.error('Failed to load the symbol index:', error);
-          if (count) count.textContent = `${total} symbols (full index failed to load)`;
+          if (loading) {
+            loading.textContent = 'Could not load the full symbol index — showing the first 60 symbols only.';
+          }
         }
       })();
     }

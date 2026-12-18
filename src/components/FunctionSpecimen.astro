@@ -1,0 +1,104 @@
+---
+import type { FunctionExample } from '../lib/function-examples';
+
+interface Props {
+  examples: FunctionExample[];
+  name: string;
+}
+
+const { examples, name } = Astro.props;
+const hasTabs = examples.length > 1;
+const FROM: Record<string, string> = {
+  asciimath: 'asciimath',
+  latex: 'latex',
+  mathml: 'mathml',
+  omml: 'omml',
+  unicodemath: 'unicode',
+};
+const demoHref = (example: FunctionExample) =>
+  `/demo/?from=${FROM[example.notation] ?? 'asciimath'}&to=mathml&formula=${encodeURIComponent(example.code)}`;
+const oneLine = (code: string) => code.replace(/\s+/g, ' ').trim();
+const hasPreview = examples.some((example) => example.mathml);
+---
+
+<section class="mb-10 max-w-3xl" aria-label="Rendered example">
+  <div
+    class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950"
+    data-tabs={hasTabs ? '' : undefined}
+  >
+    <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-gray-50/60 px-4 py-2.5 dark:border-gray-800 dark:bg-gray-900/40">
+      <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+        Rendered example
+      </span>
+      {hasTabs && (
+        <div
+          role="tablist"
+          aria-label="Notation for the rendered example"
+          class="ml-auto flex flex-wrap gap-1"
+        >
+          {examples.map((example, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`fn-specimen-tab-${example.notation}`}
+              aria-controls={`fn-specimen-panel-${example.notation}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+              class="tab-button font-mono text-xs"
+            >
+              {example.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+    {examples.map((example, index) => (
+      <div
+        role={hasTabs ? 'tabpanel' : undefined}
+        id={`fn-specimen-panel-${example.notation}`}
+        aria-labelledby={hasTabs ? `fn-specimen-tab-${example.notation}` : undefined}
+        hidden={hasTabs && index !== 0}
+      >
+        <div class="specimen-math flex min-h-[7.5rem] items-center justify-center overflow-x-auto bg-gray-50 px-6 py-6 dark:bg-gray-900">
+          {example.mathml ? (
+            <div set:html={example.mathml} />
+          ) : (
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+              No rendered output for this example.
+            </p>
+          )}
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-gray-200 px-4 py-2.5 dark:border-gray-800">
+          <span class="notation-chip">{example.label}</span>
+          <code
+            class="min-w-0 flex-1 truncate font-mono text-xs text-gray-600 dark:text-gray-300"
+            title={example.code}
+          >
+            {oneLine(example.code)}
+          </code>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy={example.code}
+            aria-label={`Copy ${example.label} example`}
+          >
+            <span data-copy-label>Copy</span>
+          </button>
+          <a
+            href={demoHref(example)}
+            class="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
+            aria-label={`Try ${name} in the live demo from the ${example.label} example`}
+          >
+            Try in live demo <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+  {hasPreview && (
+    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+      Rendered with native MathML. Choose a notation to see its source; every example renders the
+      same function in a different input language.
+    </p>
+  )}
+</section>
