@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocsNav from '../../components/DocsNav.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
+import { getFunctionEntry } from '../../lib/function-examples';
 
 const allFunctions = await getCollection('functions');
 const groups = [
@@ -22,11 +23,20 @@ for (const fn of allFunctions) {
 for (const list of byType.values()) {
   list.sort((a, b) => a.data.functionName.localeCompare(b.data.functionName));
 }
+
+const searchText = (fn: (typeof allFunctions)[number]) =>
+  [
+    fn.data.functionName,
+    fn.data.title.replace(/`/g, ''),
+    fn.data.functionType,
+  ]
+    .join(' ')
+    .toLowerCase();
 ---
 
 <BaseLayout
   title="Plurimath supported functions"
-  description="Reference of all mathematical functions supported by Plurimath, with conversion examples in AsciiMath, LaTeX, MathML, OMML, and UnicodeMath."
+  description="Reference of all mathematical functions supported by Plurimath, with rendered examples and conversion examples in AsciiMath, LaTeX, MathML, OMML, and UnicodeMath."
   canonicalPath="/functions/"
   ogType="article"
 >
@@ -39,27 +49,53 @@ for (const list of byType.values()) {
           { label: 'Functions' },
         ]}
       />
-      <header class="mb-10 max-w-3xl">
+      <header class="mb-8 max-w-3xl">
         <p class="eyebrow mb-2">
           Reference
         </p>
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Plurimath supported functions</h1>
         <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
-          Plurimath supports {allFunctions.length} functions. Each function page shows its
-          conversion examples across AsciiMath, LaTeX, MathML, OMML, and UnicodeMath.
+          Plurimath supports {allFunctions.length} functions. Each card shows the function's
+          rendered example, and every function page renders the math next to its source in
+          AsciiMath, LaTeX, MathML, OMML, and UnicodeMath.
         </p>
       </header>
 
+      <nav aria-label="Function types" class="mb-6 flex flex-wrap gap-2">
+        {groups.map((group) => {
+          const count = (byType.get(group.key) || []).length;
+          if (count === 0) return null;
+          return (
+            <a
+              href={`#group-${group.key}`}
+              class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-600 transition hover:border-blue-500 hover:text-blue-700 dark:border-gray-800 dark:text-gray-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
+            >
+              {group.label}
+              <span class="text-xs tabular-nums text-gray-400 dark:text-gray-500">{count}</span>
+            </a>
+          );
+        })}
+      </nav>
+
       <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <label for="function-page-filter" class="sr-only">Filter functions</label>
-        <input
-          id="function-page-filter"
-          type="search"
-          placeholder="Filter functions…"
-          autocomplete="off"
-          data-functions-page-filter
-          class="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm placeholder:text-gray-500 dark:border-gray-700 dark:bg-gray-900"
-        />
+        <div class="relative w-full max-w-sm">
+          <label for="function-page-filter" class="sr-only">Filter functions</label>
+          <input
+            id="function-page-filter"
+            type="search"
+            placeholder="Filter functions…"
+            autocomplete="off"
+            data-functions-page-filter
+            data-quick-filter
+            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 pr-8 text-sm placeholder:text-gray-500 dark:border-gray-700 dark:bg-gray-900"
+          />
+          <kbd
+            aria-hidden="true"
+            class="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-gray-200 px-1.5 py-0.5 font-mono text-[10px] text-gray-400 sm:inline-block dark:border-gray-700 dark:text-gray-500"
+          >
+            /
+          </kbd>
+        </div>
         <p class="text-sm text-gray-500 dark:text-gray-400" data-functions-page-count aria-live="polite">
           {allFunctions.length} functions
         </p>
@@ -82,17 +118,45 @@ for (const list of byType.values()) {
                   {items.length} {items.length === 1 ? 'function' : 'functions'}
                 </span>
               </div>
-              <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-                {items.map((fn) => (
-                  <li data-functions-item data-name={fn.data.functionName}>
-                    <a
-                      href={`/functions/${fn.data.functionName}/`}
-                      class="block rounded-lg border border-gray-200 px-3 py-2 font-mono text-sm transition hover:border-blue-500 hover:text-blue-700 dark:border-gray-800 dark:hover:border-blue-400 dark:hover:text-blue-400"
+              <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                {items.map((fn) => {
+                  const entry = getFunctionEntry(fn.data.functionName);
+                  const math = entry?.math;
+                  return (
+                    <li
+                      data-functions-item
+                      data-name={fn.data.functionName}
+                      data-search={searchText(fn)}
+                      class="min-w-0"
                     >
-                      {fn.data.functionName}
-                    </a>
-                  </li>
-                ))}
+                      <a
+                        href={`/functions/${fn.data.functionName}/`}
+                        class="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:border-blue-500 hover:shadow-sm dark:border-gray-800 dark:bg-gray-950 dark:hover:border-blue-400"
+                      >
+                        <span
+                          class="specimen-thumb flex h-20 items-center justify-center overflow-hidden border-b border-gray-100 bg-gray-50 px-3 dark:border-gray-800 dark:bg-gray-900"
+                          aria-hidden="true"
+                        >
+                          {math ? (
+                            <Fragment set:html={math} />
+                          ) : (
+                            <span class="font-mono text-sm text-gray-400 dark:text-gray-500">
+                              {fn.data.functionName}
+                            </span>
+                          )}
+                        </span>
+                        <span class="flex items-center justify-between gap-2 px-3 py-2">
+                          <span class="truncate font-mono text-sm font-medium group-hover:text-blue-700 dark:group-hover:text-blue-400">
+                            {fn.data.functionName}
+                          </span>
+                          <span class="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                            {fn.data.functionType}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           );
@@ -100,7 +164,14 @@ for (const list of byType.values()) {
       </div>
 
       <p data-functions-page-empty class="py-8 text-center text-gray-500 dark:text-gray-400" hidden>
-        No functions match that filter.
+        No functions match that filter.{' '}
+        <button
+          type="button"
+          data-functions-page-clear
+          class="font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-400"
+        >
+          Clear filter
+        </button>
       </p>
     </div>
   </div>
@@ -112,12 +183,14 @@ for (const list of byType.values()) {
       const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-functions-group]'));
       const count = document.querySelector<HTMLElement>('[data-functions-page-count]');
       const empty = document.querySelector<HTMLElement>('[data-functions-page-empty]');
+      const clear = document.querySelector<HTMLElement>('[data-functions-page-clear]');
 
-      filterInput.addEventListener('input', () => {
+      const applyFilter = () => {
         const query = filterInput.value.trim().toLowerCase();
         let visible = 0;
         items.forEach((item) => {
-          const show = query === '' || (item.dataset.name || '').toLowerCase().includes(query);
+          const haystack = item.dataset.search || (item.dataset.name || '').toLowerCase();
+          const show = query === '' || haystack.includes(query);
           item.hidden = !show;
           if (show) visible += 1;
         });
@@ -133,7 +206,20 @@ for (const list of byType.values()) {
             : `${visible} of ${items.length} functions`;
         }
         if (empty) empty.hidden = visible !== 0;
+      };
+
+      filterInput.addEventListener('input', applyFilter);
+      clear?.addEventListener('click', () => {
+        filterInput.value = '';
+        applyFilter();
+        filterInput.focus();
       });
+
+      const query = new URLSearchParams(window.location.search).get('q');
+      if (query) {
+        filterInput.value = query;
+        applyFilter();
+      }
     }
   </script>
 </BaseLayout>

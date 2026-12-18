@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocsNav from '../../components/DocsNav.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PagerNav from '../../components/PagerNav.astro';
+import FunctionSpecimen from '../../components/FunctionSpecimen.astro';
+import { getFunctionEntry } from '../../lib/function-examples';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -30,6 +32,7 @@ export async function getStaticPaths() {
 
 const { fn, prev, next, siblings = [] } = Astro.props;
 const { Content } = await render(fn);
+const exampleEntry = getFunctionEntry(fn.data.functionName);
 const plainTitle = fn.data.title.replace(/`/g, '');
 const titleHtml = fn.data.title.replace(/`([^`]+)`/g, '<code>$1</code>');
 const typeSlug = fn.data.functionType.toLowerCase();
@@ -71,6 +74,15 @@ const linkFor = (item: typeof fn) => ({
           AsciiMath, LaTeX, MathML, OMML, and UnicodeMath.
         </p>
       </header>
+
+      {exampleEntry && exampleEntry.examples.length > 0 && (
+        <FunctionSpecimen examples={exampleEntry.examples} name={fn.data.functionName} />
+      )}
+
+      <div class="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h2 class="text-xl font-semibold tracking-tight">Examples by notation</h2>
+        <span class="text-sm text-gray-500 dark:text-gray-400">Copy any example, or open it in the live demo</span>
+      </div>
 
       <article class="prose prose-lg max-w-3xl min-w-0 dark:prose-invert">
         <Content />

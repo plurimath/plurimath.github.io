@@ -116,6 +116,20 @@ const structuredData = jsonLd || defaultJsonLd;
       <slot />
     </main>
     <Footer />
+    <button
+      type="button"
+      class="back-to-top"
+      data-back-to-top
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="M5 12l7-7 7 7" />
+      </svg>
+    </button>
+    <div class="sr-only" aria-live="polite" data-copy-status></div>
     <script>
       // Accessible tab pattern shared by the notation switcher and code tabs:
       // markup carries data-tabs, buttons have role="tab" and panels role="tabpanel".
@@ -151,6 +165,126 @@ const structuredData = jsonLd || defaultJsonLd;
           });
         });
       });
+    </script>
+    <script>
+      // Progressive enhancements shared by every page: copy-to-clipboard
+      // buttons on code blocks and [data-copy] controls, heading anchor links,
+      // and a back-to-top button.
+      (() => {
+        const status = document.querySelector<HTMLElement>('[data-copy-status]');
+        const announce = (message: string) => {
+          if (!status) return;
+          status.textContent = '';
+          window.setTimeout(() => {
+            status.textContent = message;
+          }, 30);
+        };
+
+        const copyText = async (text: string) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              // fall through to the selection-based fallback
+            }
+          }
+          try {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-1000px';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            const ok = document.execCommand('copy');
+            area.remove();
+            return ok;
+          } catch {
+            return false;
+          }
+        };
+
+        const handleCopyButton = async (button: Element) => {
+          const text = button.getAttribute('data-copy');
+          if (text === null) return;
+          const ok = await copyText(text);
+          if (!ok) {
+            announce('Could not copy to the clipboard');
+            return;
+          }
+          const label = button.querySelector('[data-copy-label]');
+          if (label) {
+            const previous = label.textContent;
+            label.textContent = 'Copied';
+            window.setTimeout(() => {
+              label.textContent = previous || 'Copy';
+            }, 1600);
+          }
+          button.classList.add('is-copied');
+          window.setTimeout(() => button.classList.remove('is-copied'), 1600);
+          announce('Copied to clipboard');
+        };
+
+        document.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const button = target.closest('[data-copy]');
+          if (button) handleCopyButton(button);
+        });
+
+        // Wrap every code <pre> and attach a copy button.
+        document.querySelectorAll<HTMLPreElement>('pre').forEach((pre) => {
+          if (pre.dataset.copyEnhanced === 'true') return;
+          const code = pre.querySelector('code');
+          if (!code) return;
+          pre.dataset.copyEnhanced = 'true';
+          const shell = document.createElement('div');
+          shell.className = 'code-block-shell';
+          pre.parentNode?.insertBefore(shell, pre);
+          shell.appendChild(pre);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'code-copy-btn';
+          button.setAttribute('data-copy', code.textContent ?? '');
+          button.setAttribute('aria-label', 'Copy code');
+          button.title = 'Copy code';
+          button.innerHTML = '<span data-copy-label>Copy</span>';
+          shell.appendChild(button);
+        });
+
+        // Anchor links on prose headings.
+        document
+          .querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]')
+          .forEach((heading) => {
+            if (heading.querySelector('.heading-anchor')) return;
+            const anchor = document.createElement('a');
+            anchor.className = 'heading-anchor';
+            anchor.href = `#${heading.id}`;
+            anchor.setAttribute('aria-label', 'Link to this section');
+            anchor.innerHTML = '<span aria-hidden="true">#</span>';
+            heading.appendChild(anchor);
+          });
+
+        const backToTop = document.querySelector<HTMLElement>('[data-back-to-top]');
+        if (backToTop) {
+          const update = () => {
+            backToTop.hidden = window.scrollY < 600;
+          };
+          update();
+          window.addEventListener('scroll', update, { passive: true });
+          backToTop.addEventListener('click', () => {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            const main = document.getElementById('main-content');
+            if (main) {
+              main.setAttribute('tabindex', '-1');
+              main.focus({ preventScroll: true });
+            }
+          });
+        }
+      })();
     </script>
   </body>
 </html>

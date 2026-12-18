@@ -66,6 +66,12 @@ npm run test:acceptance
   are in `src/content/functions/`.
 - Function pages are generated from the function catalogue — change the
   generator or its data rather than editing the examples by hand.
+- Function pages render each example with native MathML. The rendered previews
+  live in `src/data/function-examples.json`; regenerate them after editing a
+  function page with `npm run build:function-examples` (needs
+  `npm run build:converter` first).
+- Site search reads `/search-index.json`, generated from the content
+  collections by `src/pages/search-index.json.ts`.
 - Symbols are rendered from `_data/symbols_list.yml`.
 - Legacy static redirects live in `public/` and keep old `.html` URLs working.
 - The browser converter is bundled from `javascript/plurimath-ts` by
