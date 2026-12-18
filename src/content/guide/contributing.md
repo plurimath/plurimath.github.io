@@ -1,7 +1,7 @@
 ---
 title: Contributing
 description: Repository layout, local development, and the checks a change must pass.
-order: 7
+order: 8
 ---
 
 Plurimath is an open source project of [Ribose](https://www.ribose.com/). All

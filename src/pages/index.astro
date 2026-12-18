@@ -1,5 +1,9 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandMark from '../components/BrandMark.astro';
 import HomeDemo from '../components/HomeDemo.vue';
 import NotationTabs from '../components/NotationTabs.astro';
 import CodeTabs from '../components/CodeTabs.astro';
@@ -7,9 +11,18 @@ import { getCollection } from 'astro:content';
 import notationData from '../data/notation-tabs.json';
 
 const functions = await getCollection('functions');
-const posts = (await getCollection('blog'))
+const allPosts = await getCollection('blog');
+const posts = allPosts
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
+const symbolsPath = path.join(process.cwd(), '_data', 'symbols_list.yml');
+const symbolCount = (yaml.load(fs.readFileSync(symbolsPath, 'utf8')) as unknown[]).length;
+const stats = [
+  { value: '5', label: 'notations' },
+  { value: String(functions.length), label: 'functions' },
+  { value: symbolCount.toLocaleString('en-US'), label: 'symbols' },
+  { value: String(allPosts.length), label: 'blog posts' },
+];
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', {
@@ -86,6 +99,16 @@ const projects = [
     description: 'Native TypeScript port of Plurimath. Powers the live demo on this site.',
   },
   {
+    title: 'Plurimath Python',
+    href: 'https://github.com/plurimath/plurimath-python',
+    description: 'Python bindings to the Rust engines, published as plurimath on PyPI.',
+  },
+  {
+    title: 'Plurimath Rust',
+    href: 'https://github.com/plurimath/plurimath-rs',
+    description: 'Rust format facade and numeric evaluator, published on crates.io.',
+  },
+  {
     title: 'Mml',
     href: 'https://github.com/plurimath/mml',
     description: 'MathML 3 and MathML 4 parser and builder for Ruby, built on LutaML.',
@@ -105,6 +128,16 @@ const projects = [
     href: 'https://github.com/plurimath/latexmath',
     description: 'LaTeX math parser for Ruby, used by Plurimath for LaTeX input.',
   },
+  {
+    title: 'Umath',
+    href: 'https://github.com/plurimath/umath',
+    description: 'UnicodeMath parser for Ruby, used by Plurimath for UnicodeMath input.',
+  },
+  {
+    title: 'Openmath',
+    href: 'https://github.com/plurimath/openmath',
+    description: 'OpenMath 2 and 3 and Content MathML for Ruby.',
+  },
 ];
 
 const quickStartTabs = [
@@ -123,6 +156,13 @@ const formula = new Plurimath("x^2", "asciimath");
 console.log(formula.toLatex());`,
   },
   {
+    label: 'Python',
+    code: `import plurimath
+
+formula = plurimath.parse("sin(1)", "asciimath")
+print(formula.to_latex())`,
+  },
+  {
     label: 'CLI',
     code: `printf 'frac(1)(2)' | plurimath convert --from asciimath --to mathml`,
   },
@@ -131,35 +171,25 @@ console.log(formula.toLatex());`,
 
 <BaseLayout
   title="Plurimath"
-  description="Plurimath converts formulas between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath in Ruby and JavaScript."
+  description="One formula, every notation. Plurimath converts formulas between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath in Ruby, TypeScript, Python, and Rust."
   canonicalPath="/"
 >
   <section class="mx-auto max-w-4xl px-6 pb-12 pt-16 text-center sm:pt-20">
     <div class="mb-6 flex items-center justify-center gap-3">
-      <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-white dark:bg-blue-500">
-        <svg
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 512 512"
-          class="h-7 w-7"
-        >
-          <path
-            fill="currentColor"
-            d="M239.1 6.3l-208 78c-18.7 7-31.1 25-31.1 45v225.1c0 18.2 10.3 34.8 26.5 42.9l208 104c13.5 6.8 29.4 6.8 42.9 0l208-104c16.3-8.1 26.5-24.8 26.5-42.9V129.3c0-20-12.4-37.9-31.1-44.9l-208-78C262 2.2 250 2.2 239.1 6.3zM256 34.2l224 84v.3l-224 97.1-224-97.1v-.3l224-84zM32 153.4l208 90.1v224.7l-208-104V153.4zm240 314.8V243.5l208-90.1v210.9L272 468.2z"
-          />
-        </svg>
+      <BrandMark class="h-12 w-12" />
+      <span class="brand-wordmark text-3xl leading-none">
+        <span class="brand-wordmark-pluri">Pluri</span><span class="brand-wordmark-math">math</span>
       </span>
-      <span class="text-3xl font-bold tracking-tight">Plurimath</span>
     </div>
-    <h1 class="mb-4 text-4xl font-bold tracking-tight">
-      Convert between multiple math representation languages
+    <h1 class="mx-auto mb-5 max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-5xl">
+      One formula, every notation.
     </h1>
     <p class="mx-auto mb-8 max-w-2xl text-lg text-gray-500 dark:text-gray-400">
-      Plurimath converts formulas between <a href="https://www.w3.org/Math/" class="text-blue-700 hover:underline dark:text-blue-400">MathML</a>,{' '}
+      <strong>Convert between multiple math representation languages</strong> — <a href="https://www.w3.org/Math/" class="text-blue-700 hover:underline dark:text-blue-400">MathML</a>,{' '}
       <a href="https://devblogs.microsoft.com/math-in-office/officemath/" class="text-blue-700 hover:underline dark:text-blue-400">OMML</a>,{' '}
       <a href="https://en.wikibooks.org/wiki/LaTeX/Mathematics" class="text-blue-700 hover:underline dark:text-blue-400">LaTeX math</a>,{' '}
-      <a href="https://asciimath.org" class="text-blue-700 hover:underline dark:text-blue-400">AsciiMath</a> and{' '}
-      <a href="https://unicodemath.org" class="text-blue-700 hover:underline dark:text-blue-400">UnicodeMath</a> in Ruby and JavaScript.
+      <a href="https://asciimath.org" class="text-blue-700 hover:underline dark:text-blue-400">AsciiMath</a>, and{' '}
+      <a href="https://unicodemath.org" class="text-blue-700 hover:underline dark:text-blue-400">UnicodeMath</a> — through one common formula model, in Ruby, TypeScript, Python, and Rust.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a
@@ -176,13 +206,24 @@ console.log(formula.toLatex());`,
       </a>
     </div>
     <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-      Available as the <code class="font-mono text-xs">plurimath</code> Ruby gem and the{' '}
-      <code class="font-mono text-xs">@plurimath/plurimath</code> TypeScript package.
-      See the <a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">usage guide</a>.
+      Available for Ruby, TypeScript and JavaScript, Python, and Rust, in the browser, and
+      on the command line.{' '}
+      <a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation</a>{' '}
+      &middot;{' '}
+      <a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">API usage</a>
     </p>
 
-    <p class="mt-12 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-      One formula, every notation
+    <div class="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <div class="rounded-xl border border-gray-200 px-3 py-3 dark:border-gray-800">
+          <p class="font-display text-2xl font-semibold tracking-tight">{stat.value}</p>
+          <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="eyebrow mt-12 mb-2">
+      The same formula in five notations
     </p>
     <div class="mx-auto mt-4 max-w-3xl">
       <NotationTabs
@@ -192,7 +233,7 @@ console.log(formula.toLatex());`,
         preview={notationData.preview}
       />
       <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-        The same formula in each notation, generated by Plurimath's TypeScript converter.{' '}
+        Generated by Plurimath's TypeScript converter.{' '}
         <a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">About the notations</a>
       </p>
     </div>
@@ -308,6 +349,11 @@ console.log(formula.toLatex());`,
         </a>
       ))}
     </div>
+    <p class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+      Plurimath was created for{' '}
+      <a href="https://www.metanorma.org" class="text-blue-700 hover:underline dark:text-blue-400">Metanorma</a>,
+      the open source standards publication suite.
+    </p>
     <p class="mt-8 text-center text-sm">
       <a href="/about/#ecosystem" class="text-blue-700 hover:underline dark:text-blue-400">
         See the full ecosystem &rarr;

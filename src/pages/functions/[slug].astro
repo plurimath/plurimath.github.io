@@ -19,11 +19,16 @@ export async function getStaticPaths() {
       fn,
       prev: index > 0 ? functions[index - 1] : undefined,
       next: index < functions.length - 1 ? functions[index + 1] : undefined,
+      siblings: functions.filter(
+        (item) =>
+          item.data.functionName !== fn.data.functionName &&
+          item.data.functionType.toLowerCase() === fn.data.functionType.toLowerCase(),
+      ),
     },
   }));
 }
 
-const { fn, prev, next } = Astro.props;
+const { fn, prev, next, siblings = [] } = Astro.props;
 const { Content } = await render(fn);
 const plainTitle = fn.data.title.replace(/`/g, '');
 const titleHtml = fn.data.title.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -51,13 +56,13 @@ const linkFor = (item: typeof fn) => ({
         ]}
       />
       <header class="mb-8 max-w-3xl">
-        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+        <p class="eyebrow mb-2">
           <span>Function reference</span>
           <span aria-hidden="true" class="text-gray-300 dark:text-gray-600">/</span>
-          <a href={`/functions/#${typeSlug}`} class="hover:underline">
+          <a href={`/functions/#group-${typeSlug}`} class="hover:underline">
             {fn.data.functionType} function
           </a>
-        </div>
+        </p>
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
           <span set:html={titleHtml} />
         </h1>
@@ -72,12 +77,32 @@ const linkFor = (item: typeof fn) => ({
       </article>
 
       <div class="max-w-3xl">
+        {siblings.length > 0 && (
+          <section aria-labelledby="siblings-heading" class="mt-10">
+            <h2 id="siblings-heading" class="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              More {fn.data.functionType} functions
+            </h2>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {siblings.map((item) => (
+                <li>
+                  <a
+                    href={`/functions/${item.data.functionName}/`}
+                    class="inline-block rounded-md border border-gray-200 px-2 py-0.5 font-mono text-xs text-gray-600 transition hover:border-blue-500 hover:text-blue-700 dark:border-gray-800 dark:text-gray-300 dark:hover:border-blue-400 dark:hover:text-blue-400"
+                  >
+                    {item.data.functionName}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <PagerNav label="Function pages" prev={prev ? linkFor(prev) : undefined} next={next ? linkFor(next) : undefined} />
         <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
           See also:{' '}
           <a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">all functions</a>,{' '}
           <a href="/symbols/" class="text-blue-700 hover:underline dark:text-blue-400">symbol table</a>, and{' '}
           <a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">conversion matrix</a>.
+          Try this notation in the <a href="/demo/" class="text-blue-700 hover:underline dark:text-blue-400">live demo</a>.
         </p>
       </div>
     </div>

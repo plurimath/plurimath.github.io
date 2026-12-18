@@ -1,19 +1,27 @@
 <template>
-  <header class="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80">
+  <header
+    ref="headerEl"
+    class="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"
+  >
     <nav class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-6" aria-label="Main navigation">
-      <a href="/" class="flex shrink-0 items-center gap-2 text-lg font-bold">
+      <a href="/" class="flex shrink-0 items-center gap-2" aria-label="Plurimath home">
         <svg
-          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 512 512"
-          class="h-6 w-6 text-blue-700 dark:text-blue-400"
+          class="h-8 w-8"
+          aria-hidden="true"
         >
-          <path
-            fill="currentColor"
-            d="M239.1 6.3l-208 78c-18.7 7-31.1 25-31.1 45v225.1c0 18.2 10.3 34.8 26.5 42.9l208 104c13.5 6.8 29.4 6.8 42.9 0l208-104c16.3-8.1 26.5-24.8 26.5-42.9V129.3c0-20-12.4-37.9-31.1-44.9l-208-78C262 2.2 250 2.2 239.1 6.3zM256 34.2l224 84v.3l-224 97.1-224-97.1v-.3l224-84zM32 153.4l208 90.1v224.7l-208-104V153.4zm240 314.8V243.5l208-90.1v210.9L272 468.2z"
-          />
+          <rect width="512" height="512" rx="112" class="fill-blue-700 dark:fill-blue-500" />
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M150 132H362" class="stroke-blue-300 dark:stroke-blue-200" stroke-width="46" />
+            <path d="M150 132L260 256L150 380" class="stroke-white" stroke-width="52" />
+            <path d="M260 256H362" class="stroke-white" stroke-width="52" />
+            <path d="M150 380H362" class="stroke-blue-300 dark:stroke-blue-200" stroke-width="46" />
+          </g>
         </svg>
-        <span>Plurimath</span>
+        <span class="brand-wordmark text-lg leading-none">
+          <span class="brand-wordmark-pluri">Pluri</span><span class="brand-wordmark-math">math</span>
+        </span>
       </a>
 
       <div class="hidden items-center gap-6 text-sm md:flex">
@@ -28,17 +36,30 @@
               : 'text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white',
           ]"
           :aria-current="isActive(item) ? 'page' : undefined"
-          :target="item.external ? '_blank' : undefined"
-          :rel="item.external ? 'noopener' : undefined"
         >
           {{ item.title }}
         </a>
       </div>
 
       <div class="flex items-center gap-2">
+        <a
+          href="https://github.com/plurimath/plurimath"
+          target="_blank"
+          rel="noopener"
+          class="github-button inline-flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-gray-400 hover:text-gray-900 dark:border-gray-800 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:text-white"
+          aria-label="Plurimath on GitHub (opens in a new tab)"
+          title="Plurimath on GitHub"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+            />
+          </svg>
+        </a>
+
         <button
           type="button"
-          class="theme-toggle inline-flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:bg-gray-100 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900"
+          class="theme-toggle inline-flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-gray-400 hover:text-gray-900 dark:border-gray-800 dark:text-gray-300 dark:hover:border-gray-600 dark:hover:text-white"
           :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
           :title="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
           @click="toggleTheme"
@@ -82,12 +103,13 @@
         </button>
 
         <button
+          ref="hamburgerEl"
           type="button"
           class="hamburger inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition hover:bg-gray-100 md:hidden dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900"
           :aria-expanded="menuOpen ? 'true' : 'false'"
           aria-controls="mobile-nav"
           aria-label="Toggle site menu"
-          @click="menuOpen = !menuOpen"
+          @click="toggleMenu"
         >
           <svg v-if="!menuOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6" />
@@ -113,24 +135,37 @@
         :key="item.url"
         :href="item.url"
         :aria-current="isActive(item) ? 'page' : undefined"
-        :target="item.external ? '_blank' : undefined"
-        :rel="item.external ? 'noopener' : undefined"
         :class="[
           'rounded px-2 py-1.5 transition-colors',
           isActive(item)
             ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-400'
             : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
         ]"
-        @click="item.external && (menuOpen = false)"
+        @click="closeMenu"
       >
         {{ item.title }}
+      </a>
+      <a
+        href="https://github.com/plurimath/plurimath"
+        target="_blank"
+        rel="noopener"
+        class="mt-1 flex items-center gap-2 rounded border-t border-gray-200 px-2 pb-1.5 pt-3 text-gray-600 transition-colors hover:text-gray-900 dark:border-gray-800 dark:text-gray-300 dark:hover:text-white"
+        aria-label="Plurimath on GitHub (opens in a new tab)"
+        @click="closeMenu"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+          />
+        </svg>
+        <span>GitHub</span>
       </a>
     </nav>
   </header>
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
 
 const props = defineProps({
   currentPath: {
@@ -141,18 +176,18 @@ const props = defineProps({
 
 const navItems = [
   { title: 'Introduction', url: '/guide/introduction/' },
-  { title: 'Documentation', url: '/guide/', group: 'docs' },
+  { title: 'Documentation', url: '/guide/' },
   { title: 'Demo', url: '/demo/' },
   { title: 'Blog', url: '/blog/' },
   { title: 'About', url: '/about/' },
-  { title: 'GitHub', url: 'https://github.com/plurimath/plurimath', external: true },
 ];
 
 const menuOpen = ref(false);
 const theme = ref('light');
+const headerEl = ref(null);
+const hamburgerEl = ref(null);
 
 function isActive(item) {
-  if (item.external) return false;
   const path = props.currentPath;
   if (item.url === '/guide/') {
     if (path.startsWith('/guide/introduction')) return false;
@@ -180,9 +215,49 @@ function toggleTheme() {
   applyTheme(theme.value === 'dark' ? 'light' : 'dark');
 }
 
+function closeMenu({ returnFocus = false } = {}) {
+  if (!menuOpen.value) return;
+  menuOpen.value = false;
+  if (returnFocus && hamburgerEl.value) hamburgerEl.value.focus();
+}
+
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value;
+  if (menuOpen.value) {
+    nextTick(() => {
+      const first = headerEl.value?.querySelector('#mobile-nav a');
+      if (first) first.focus();
+    });
+  }
+}
+
+function focusable() {
+  if (!headerEl.value) return [];
+  return Array.from(
+    headerEl.value.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((el) => el.offsetParent !== null);
+}
+
 function onKeydown(event) {
-  if (event.key === 'Escape' && menuOpen.value) {
-    menuOpen.value = false;
+  if (!menuOpen.value) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeMenu({ returnFocus: true });
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const items = focusable();
+  if (items.length === 0) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
   }
 }
 

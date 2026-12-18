@@ -66,6 +66,15 @@ const jsonLd = {
       ]}
     />
     <PostMeta authors={post.data.authors} date={post.data.date} readingTime={readingTime} />
+    {post.data.categories.length > 0 && (
+      <ul class="mb-6 flex flex-wrap gap-2" aria-label="Tags">
+        {post.data.categories.map((category) => (
+          <li class="rounded-full border border-gray-200 px-2.5 py-0.5 text-xs text-gray-600 dark:border-gray-800 dark:text-gray-400">
+            {category}
+          </li>
+        ))}
+      </ul>
+    )}
     <article class="prose prose-lg max-w-none dark:prose-invert">
       <h1>{post.data.title}</h1>
       <Content />

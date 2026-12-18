@@ -36,6 +36,12 @@ formula.to_mathml(display_style: false)
 formula.to_omml(display_style: false)
 ```
 
+The TypeScript writers take the same option:
+
+```js
+toMathml(formula, { displayStyle: false });
+```
+
 ### MathML intent
 
 `to_mathml(intent: true)` adds MathML intent attributes. UnicodeMath input can
@@ -44,8 +50,15 @@ carry intent information into the conversion; see
 
 ### Line breaks
 
-`split_on_linebreak: true` splits MathML and OMML output at each line break.
-See [Preserving line breaks across math formats](/blog/2025-04-10-split-on-linebreak/).
+`split_on_linebreak: true` splits MathML and OMML output at each line break,
+so a multi-line calculation becomes one equation per line instead of a single
+run-on formula. See
+[Preserving line breaks across math formats](/blog/2025-04-10-split-on-linebreak/).
+
+```ruby
+Plurimath::Math.parse("a = b \\\\ c = d", :latex)
+  .to_mathml(split_on_linebreak: true)
+```
 
 ### Localized decimals
 
@@ -59,8 +72,27 @@ Plurimath::Math.parse("1,2", :asciimath, locale: :fr)
 ### Number formatting
 
 Writers accept a number formatter for precise control over how numbers are
-presented. See
-[Number formatting now supported in formulas](/blog/2024-09-16-formula-number-formatting/).
+presented — grouping, precision, scientific and base notation, and number
+authorities. The full option list and examples are in
+[Number formats](/guide/number-formats/).
+
+### Errors
+
+Two different failures are reported separately:
+
+- a **parse error** means the input could not be read;
+- a **render error** means the formula was read, but this writer will not
+  produce an output for it.
+
+In Ruby, unreadable input raises `Plurimath::Math::ParseError`, and invalid
+formatter options raise `Plurimath::ConfigurationError` or
+`Plurimath::Errors::InvalidNumber`. In TypeScript every error extends
+`PlurimathError` and carries a stable `code` — `ParseError`
+(`PARSE_ERROR`), `RenderError` (`RENDER_ERROR`), `UnsupportedFormatError`,
+`InvalidTypeError`, `UnsupportedFeatureError`, and `ParseOptionError`. Branch
+on the code rather than on `instanceof` when a caller may load two copies of
+the package. The command line reports the same failures through exit codes; see
+[Command line](/guide/cli/).
 
 ## Caveats
 

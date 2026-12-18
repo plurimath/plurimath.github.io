@@ -3,10 +3,62 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* ==========================================================================
+   Plurimath brand tokens
+   --------------------------------------------------------------------------
+   The blue ramp is the "Ultramarine" brand scale (deep blue for light
+   surfaces, bright sky for dark surfaces) and replaces Tailwind's default
+   blue so every blue-* utility on the site follows the identity.
+   The "signal" gold is a sparing accent — backgrounds, rules and dots only;
+   signal-700 is the darkest accessible text-on-white value.
+   Display type is Space Grotesk (SIL OFL 1.1, self-hosted in /fonts).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+}
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-blue-50: #eef3ff;
+  --color-blue-100: #dbe4ff;
+  --color-blue-200: #bccdff;
+  --color-blue-300: #93a8ff;
+  --color-blue-400: #6d86f7;
+  --color-blue-500: #4a64ea;
+  --color-blue-600: #3348d8;
+  --color-blue-700: #2438bd;
+  --color-blue-800: #1e2f99;
+  --color-blue-900: #1d2c7a;
+  --color-blue-950: #111a45;
+
+  --color-signal-50: #fdf8ec;
+  --color-signal-100: #faedcc;
+  --color-signal-200: #f4d88f;
+  --color-signal-300: #edbe52;
+  --color-signal-400: #e3a72f;
+  --color-signal-500: #c68a1b;
+  --color-signal-600: #9c6a12;
+  --color-signal-700: #7a520e;
+}
+
 @layer base {
   html {
     scroll-padding-top: 4rem;
     scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
   }
 
   html[data-theme="light"] {
@@ -80,6 +132,54 @@
 
   .callout > :last-child {
     margin-bottom: 0;
+  }
+
+  /* Brand eyebrow: a small gold "signal" dot before section overlines. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-blue-700);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-signal-400);
+    flex: none;
+  }
+
+  html[data-theme="dark"] .eyebrow {
+    color: var(--color-blue-400);
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-wordmark-pluri {
+    color: var(--color-blue-700);
+  }
+
+  .brand-wordmark-math {
+    color: var(--color-blue-500);
+  }
+
+  html[data-theme="dark"] .brand-wordmark-pluri {
+    color: #f0f4ff;
+  }
+
+  html[data-theme="dark"] .brand-wordmark-math {
+    color: var(--color-blue-300);
   }
 
   .prose table {

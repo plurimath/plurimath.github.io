@@ -11,7 +11,46 @@ const quickLinks = [
   {
     title: 'API usage',
     href: '/usage/',
-    description: 'The Ruby and JavaScript API in detail.',
+    description: 'The Ruby, JavaScript, Python, and Rust API in detail.',
+  },
+];
+
+const runtimes = [
+  {
+    name: 'Ruby',
+    package: 'plurimath',
+    href: '/guide/installation/#ruby',
+    description: 'The reference implementation. Ruby 3.2 or later.',
+  },
+  {
+    name: 'TypeScript / JavaScript',
+    package: '@plurimath/plurimath',
+    href: '/guide/installation/#typescript-and-javascript',
+    description: 'Native TypeScript port for Node.js 22+ and bundlers.',
+  },
+  {
+    name: 'Python',
+    package: 'plurimath',
+    href: '/guide/installation/#python',
+    description: 'PyO3 bindings to the Rust engines. Python 3.10 or later.',
+  },
+  {
+    name: 'Rust',
+    package: 'plurimath-facade · plurimath-numeric',
+    href: '/guide/installation/#rust',
+    description: 'Crates for parsing, writing, and numeric evaluation.',
+  },
+  {
+    name: 'Browser',
+    package: 'plurimath.js + parsanol_bg.wasm',
+    href: '/guide/installation/#browser-module',
+    description: 'WebAssembly build of the TypeScript port; powers the live demo.',
+  },
+  {
+    name: 'Command line',
+    package: 'plurimath convert',
+    href: '/guide/installation/#command-line',
+    description: 'Shell pipelines, shipped by the Ruby gem and the npm package.',
   },
 ];
 ---
@@ -30,6 +69,28 @@ const quickLinks = [
       and the <a class="font-medium text-blue-700 hover:underline dark:text-blue-400" href="/guide/quickstart/">Quick start</a>,{' '}
       then use the reference when you need a specific function or symbol.
     </p>
+
+    <section aria-labelledby="runtimes-heading">
+      <h2 id="runtimes-heading" class="text-xl font-semibold tracking-tight">Runtimes</h2>
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        One formula model, six ways to run it. Pick the runtime that fits your stack –
+        the notations and outputs are the same in every one.
+      </p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {runtimes.map((runtime) => (
+          <a
+            href={runtime.href}
+            class="group rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+          >
+            <h3 class="font-semibold group-hover:text-blue-700 dark:group-hover:text-blue-400">
+              {runtime.name}
+            </h3>
+            <p class="mt-1 font-mono text-xs text-blue-700 dark:text-blue-400">{runtime.package}</p>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{runtime.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
 
     {docsNav.map((group) => (
       <section>

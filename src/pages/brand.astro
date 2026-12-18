@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BrandMark from '../components/BrandMark.astro';
+
+const palette = [
+  {
+    name: 'Ultramarine',
+    token: 'blue-700',
+    hex: '#2438BD',
+    role: 'Primary. Links, actions, and the wordmark on light surfaces.',
+    onDark: '#F0F4FF',
+    swatchClass: 'bg-blue-700',
+  },
+  {
+    name: 'Ultramarine bright',
+    token: 'blue-500',
+    hex: '#4A64EA',
+    role: 'Wordmark "math", active marks, the mark tile on dark surfaces.',
+    onDark: '#BCCDFF',
+    swatchClass: 'bg-blue-500',
+  },
+  {
+    name: 'Sky',
+    token: 'blue-300',
+    hex: '#93A8FF',
+    role: 'Light strands of the mark; the wordmark on dark surfaces.',
+    onDark: '#6D86F7',
+    swatchClass: 'bg-blue-300',
+  },
+  {
+    name: 'Signal gold',
+    token: 'signal-400',
+    hex: '#E3A72F',
+    role: 'Sparing accent: the eyebrow dot, rules, and small highlights.',
+    onDark: '#EDBE52',
+    swatchClass: 'bg-signal-400',
+  },
+  {
+    name: 'Ink',
+    token: 'gray-950',
+    hex: '#030712',
+    role: 'Dark surfaces and body text on light.',
+    onDark: '#F9FAFB',
+    swatchClass: 'bg-gray-950',
+  },
+];
+
+const assets = [
+  { href: '/brand/plurimath-mark.svg', label: 'plurimath-mark.svg', note: 'Mark tile, light surfaces' },
+  { href: '/brand/plurimath-mark-dark.svg', label: 'plurimath-mark-dark.svg', note: 'Mark tile, dark surfaces' },
+  { href: '/brand/plurimath-mark-mono.svg', label: 'plurimath-mark-mono.svg', note: 'Single-colour mark (currentColor)' },
+  { href: '/brand/plurimath-logo-light.svg', label: 'plurimath-logo-light.svg', note: 'Horizontal lockup, light' },
+  { href: '/brand/plurimath-logo-dark.svg', label: 'plurimath-logo-dark.svg', note: 'Horizontal lockup, dark' },
+  { href: '/brand/plurimath-wordmark-light.svg', label: 'plurimath-wordmark-light.svg', note: 'Wordmark only, light' },
+  { href: '/brand/plurimath-wordmark-dark.svg', label: 'plurimath-wordmark-dark.svg', note: 'Wordmark only, dark' },
+  { href: '/favicon.svg', label: 'favicon.svg', note: 'Browser favicon' },
+  { href: '/og-image.png', label: 'og-image.png', note: 'Open Graph card, 1200 × 630' },
+  { href: '/brand/plurimath-og.svg', label: 'plurimath-og.svg', note: 'Open Graph card source' },
+];
+---
+
+<BaseLayout
+  title="Plurimath brand"
+  description="The Plurimath identity: the summation mark, the Space Grotesk wordmark, the Ultramarine palette, and the tagline One formula, every notation."
+  canonicalPath="/brand/"
+  ogType="article"
+>
+  <div class="mx-auto max-w-4xl px-6 py-12">
+    <Breadcrumbs items={[{ label: 'Brand' }]} />
+
+    <header class="mb-12">
+      <p class="eyebrow mb-3">Identity</p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">The Plurimath brand</h1>
+      <p class="mt-3 max-w-2xl text-lg text-gray-500 dark:text-gray-400">
+        A summation sign drawn as three notation strata, a Space Grotesk wordmark, and
+        one line that says what the project does.
+      </p>
+    </header>
+
+    <section aria-labelledby="brand-lockup" class="mb-14">
+      <h2 id="brand-lockup" class="mb-4 text-xl font-semibold tracking-tight">Lockup and tagline</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="flex items-center justify-center rounded-xl border border-gray-200 bg-white p-10 dark:border-gray-800">
+          <img
+            src="/brand/plurimath-logo-light.svg"
+            alt="Plurimath logo — mark and wordmark, light version"
+            width="1104"
+            height="160"
+            class="h-12 w-auto"
+          />
+        </div>
+        <div class="flex items-center justify-center rounded-xl border border-gray-800 bg-[#0b1220] p-10">
+          <img
+            src="/brand/plurimath-logo-dark.svg"
+            alt="Plurimath logo — mark and wordmark, dark version"
+            width="1104"
+            height="160"
+            class="h-12 w-auto"
+          />
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col items-start gap-3">
+        <p class="brand-wordmark text-3xl">
+          <span class="brand-wordmark-pluri">Pluri</span><span class="brand-wordmark-math">math</span>
+        </p>
+        <p class="text-lg text-gray-600 dark:text-gray-300">
+          <span class="mr-2 inline-block h-2 w-2 rounded-full bg-signal-400 align-middle" aria-hidden="true"></span>
+          <strong class="font-display font-semibold">One formula, every notation.</strong>
+        </p>
+        <p class="max-w-2xl text-sm text-gray-500 dark:text-gray-400">
+          Use the tagline as a sentence, with a full stop, in the display face at
+          semibold. It pairs with the mark; it is not a replacement for the name.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="brand-mark" class="mb-14">
+      <h2 id="brand-mark" class="mb-4 text-xl font-semibold tracking-tight">The mark</h2>
+      <div class="grid gap-6 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-start">
+        <div class="flex items-center justify-center rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+          <BrandMark class="h-20 w-20" />
+        </div>
+        <div class="text-base text-gray-600 dark:text-gray-300">
+          <p>
+            The mark is a bold summation sign — the most recognisable operator in
+            mathematics — drawn as three strata. The upper and lower rails are light
+            sky; the body is the common formula model that carries them. It reads as a
+            sigma at any size, from a 16 px favicon to a poster.
+          </p>
+          <ul class="mt-4 space-y-1 text-sm text-gray-500 dark:text-gray-400">
+            <li>Tile corner radius follows the 512 px master (112 px, about 22%).</li>
+            <li>Light tile: Ultramarine <code>#2438BD</code>. Dark tile: bright Ultramarine <code>#4A64EA</code>.</li>
+            <li>Clear space around the mark: one quarter of its height.</li>
+            <li>Minimum size: 24 px for the tile, 16 px for the favicon.</li>
+            <li>Do not redraw, stretch, rotate, add shadows, or recolour the strands outside the palette.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <div class="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800">
+          <img src="/brand/plurimath-mark.svg" alt="Plurimath mark on a light background" width="512" height="512" class="h-16 w-16" loading="lazy" />
+          <span class="text-xs text-gray-500 dark:text-gray-400">Mark · light surfaces</span>
+        </div>
+        <div class="flex flex-col items-center gap-3 rounded-xl border border-gray-800 bg-[#0b1220] p-6">
+          <img src="/brand/plurimath-mark-dark.svg" alt="Plurimath mark on a dark background" width="512" height="512" class="h-16 w-16" loading="lazy" />
+          <span class="text-xs text-gray-400">Mark · dark surfaces</span>
+        </div>
+        <div class="flex flex-col items-center gap-3 rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+          <span class="text-gray-900 dark:text-gray-100">
+            <img src="/brand/plurimath-mark-mono.svg" alt="Plurimath single-colour mark" width="512" height="512" class="h-16 w-16 dark:invert" loading="lazy" />
+          </span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">Mark · mono (currentColor)</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="brand-palette" class="mb-14">
+      <h2 id="brand-palette" class="mb-4 text-xl font-semibold tracking-tight">Palette</h2>
+      <p class="mb-6 max-w-2xl text-sm text-gray-500 dark:text-gray-400">
+        The Ultramarine ramp replaces Tailwind's default blue across the site, so every
+        blue utility follows the identity. Signal gold is used only as an accent —
+        never as small text on white.
+      </p>
+      <ul class="not-prose grid gap-4 sm:grid-cols-2">
+        {palette.map((colour) => (
+          <li class="flex gap-4 rounded-xl border border-gray-200 p-4 dark:border-gray-800">
+            <span class:list={['h-14 w-14 shrink-0 rounded-lg border border-black/5 dark:border-white/10', colour.swatchClass]} aria-hidden="true"></span>
+            <div class="min-w-0">
+              <p class="font-semibold">{colour.name}</p>
+              <p class="font-mono text-xs text-gray-500 dark:text-gray-400">
+                {colour.hex} · <span class="text-blue-700 dark:text-blue-400">{colour.token}</span>
+              </p>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{colour.role}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="brand-type" class="mb-14">
+      <h2 id="brand-type" class="mb-4 text-xl font-semibold tracking-tight">Typography</h2>
+      <div class="space-y-4">
+        <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            Display · Space Grotesk (SIL OFL 1.1)
+          </p>
+          <p class="font-display mt-2 text-4xl font-semibold tracking-tight">One formula, every notation.</p>
+          <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            Headings, the wordmark, the tagline, and section eyebrows. Self-hosted at{' '}
+            <code>/fonts/space-grotesk-latin.woff2</code> and preloaded on every page;
+            licensed under the{' '}
+            <a href="/fonts/space-grotesk-OFL.txt" class="text-blue-700 hover:underline dark:text-blue-400">SIL Open Font License</a>.
+          </p>
+        </div>
+        <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            Body · system sans · Notation · system mono
+          </p>
+          <p class="mt-2 text-base text-gray-700 dark:text-gray-300">
+            Prose uses the platform sans-serif stack so the site matches the wider
+            Plurimath and LutaML documentation family. Formulas and source input use
+            the monospace stack: <code class="font-mono text-sm">sum_(i=1)^n i^3</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="brand-assets" class="mb-14">
+      <h2 id="brand-assets" class="mb-4 text-xl font-semibold tracking-tight">Assets</h2>
+      <ul class="not-prose divide-y divide-gray-200 rounded-xl border border-gray-200 dark:divide-gray-800 dark:border-gray-800">
+        {assets.map((asset) => (
+          <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+            <a href={asset.href} class="font-mono text-sm text-blue-700 hover:underline dark:text-blue-400">
+              {asset.label}
+            </a>
+            <span class="text-sm text-gray-500 dark:text-gray-400">{asset.note}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+        Wordmark outlines were generated from Space Grotesk at weight 600. The logo and
+        mark files are SVG; the Open Graph card is PNG at 1200 × 630.
+      </p>
+    </section>
+
+    <p class="text-sm">
+      <a href="/" class="text-blue-700 hover:underline dark:text-blue-400">&larr; Back to home</a>
+    </p>
+  </div>
+</BaseLayout>
