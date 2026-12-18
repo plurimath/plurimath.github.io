@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "build:converter": "node scripts/build-converter.mjs",
     "check:conformance": "node scripts/site-conformance-check.mjs",
-    "test:acceptance": "node tests/acceptance/run.mjs"
+    "test:acceptance": "node tests/acceptance/run.mjs",
+    "build:function-examples": "node scripts/build-function-examples.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
