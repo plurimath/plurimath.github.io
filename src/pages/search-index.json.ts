@@ -66,6 +66,14 @@ const PAGES: SearchEntry[] = [
     keywords: 'specs specifications standards mathml omml latex',
   },
   {
+    title: 'Specification register',
+    url: '/docs/',
+    kind: 'Page',
+    description:
+      'The formal Plurimath specifications: the math model, uncertainty model, format interfaces, evaluation, and notations.',
+    keywords: 'specification register pm 1001 model uncertainty interfaces evaluation notations',
+  },
+  {
     title: 'Blog',
     url: '/blog/',
     kind: 'Page',
