@@ -150,6 +150,10 @@ const CORE_ROUTES = [
     path: '/blog/2025-04-10-split-on-linebreak/',
     markers: ['Preserving line breaks across math formats'],
   },
+  {
+    path: '/blog/2026-12-19-asciimath-js-and-asciimath-ruby/',
+    markers: ['AsciiMath and Asciimath', 'ASCIIMathML.js', 'PM 1005'],
+  },
 ];
 
 const functionFilesDir = path.join(ROOT_DIR, 'src/content/functions');
