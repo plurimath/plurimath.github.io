@@ -88,6 +88,12 @@ export const docsNav: DocsNavGroup[] = [
         href: '/specs/',
         description: 'Standards references for each notation and Plurimath specifications.',
       },
+      {
+        title: 'Specification register',
+        href: '/docs/',
+        description:
+          'The formal Plurimath specifications: the math model, uncertainty model, format interfaces, evaluation, and notations.',
+      },
     ],
   },
   {
