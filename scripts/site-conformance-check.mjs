@@ -519,6 +519,17 @@ function configuredOrigin(dir, explicit) {
   return null;
 }
 
+// Paths served by sibling GitHub Pages projects under the same custom
+// domain rather than by this build's dist/:
+//   /docs/ — the Plurimath specification register (plurimath/docs Pages).
+const EXTERNAL_SUBPATHS = ["/docs/"];
+
+function isExternalSubpath(pathname) {
+  return EXTERNAL_SUBPATHS.some(
+    (prefix) => pathname === prefix.replace(/\/$/, "") || pathname.startsWith(prefix),
+  );
+}
+
 function localHrefTarget(rawHref, sourceRoute, origin) {
   const href = rawHref.trim();
   if (!href || href.startsWith("#")) return null;
@@ -567,6 +578,7 @@ function crawlFilesystem(root, origin) {
     for (const href of extractHrefs(html)) {
       const target = localHrefTarget(href, sourceRoute, origin);
       if (!target) continue;
+      if (isExternalSubpath(target.pathname)) continue;
       checked++;
       if (!findFsFile(root, target.pathname)) {
         broken.push({
