@@ -6,7 +6,7 @@ import FullDemo from '../components/FullDemo.vue';
 
 <BaseLayout
   title="Live Demo"
-  description="Convert a formula between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath in your browser."
+  description="Convert a formula between MathML, OMML, LaTeX math, AsciiMath, UnicodeMath, HTML, and UnitsML units in your browser."
   canonicalPath="/demo/"
 >
   <div class="mx-auto max-w-5xl px-6 py-8 lg:py-12">
@@ -17,14 +17,21 @@ import FullDemo from '../components/FullDemo.vue';
       </p>
       <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Live Demo</h1>
       <p class="mt-3 text-lg text-gray-500 dark:text-gray-400">
-        Convert a formula between MathML, OMML, LaTeX math, AsciiMath, and UnicodeMath.
+        Convert a formula between MathML, OMML, LaTeX math, AsciiMath, UnicodeMath, HTML, and UnitsML units.
         The converter runs locally in your browser — nothing is sent to a server.
       </p>
     </header>
 
     <FullDemo client:visible />
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <h2 class="font-semibold">Examples</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Load a prepared formula — a sum, a quadratic, an integral, a matrix, an uncertainty
+          result or a UnitsML unit — to see the conversion in action.
+        </p>
+      </div>
       <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
         <h2 class="font-semibold">Swap</h2>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -37,6 +44,20 @@ import FullDemo from '../components/FullDemo.vue';
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Add MathML intent attributes to MathML output. Read about{' '}
           <a href="/blog/2024-09-18-intent-support/" class="text-blue-700 hover:underline dark:text-blue-400">semantic math in Plurimath</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <h2 class="font-semibold">Shareable links</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          The input notation, output notation and formula stay in the URL. Use{' '}
+          <strong>Copy link</strong> to share the exact conversion.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <h2 class="font-semibold">Copy &amp; shortcuts</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Copy the converted output or its rendering tree with one click, and press
+          Ctrl+Enter (Cmd+Enter on macOS) to convert immediately.
         </p>
       </div>
       <div class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
