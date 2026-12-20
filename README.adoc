@@ -43,7 +43,10 @@ fail when the committed pages differ from what the gem produces.
 
 === Serving site preview
 
-* Run `bundle exec jekyll serve` from within the site directory
+* Run `npm run dev` for the Astro development server
+* Run `npm run build && npm run preview` for the production build
+* Run `npm run test:acceptance` to build the site and run the acceptance checks
+* Run `npm run check:conformance` to run the site conformance gate against `dist/`
 
 The playground uses the native TypeScript converter from the pinned
 `javascript/plurimath-ts` submodule. It does not require an npm release or Opal.
@@ -52,6 +55,11 @@ Rebuild with `npm run build:converter` after changing the pinned source.
 The Block/Inline switch on the demo page changes the preview only. The
 converter writes every formula as a display equation; the inline preview is
 that MathML with `displaystyle="false"` and a non-block `display`.
+
+The demo accepts AsciiMath, LaTeX, UnicodeMath, MathML, OMML, HTML and
+UnitsML units. It ships prepared examples, copies the output and rendering
+tree, keeps the conversion state in the URL (Copy link), and converts on
+Ctrl+Enter (Cmd+Enter on macOS).
 
 
 == Workflow
