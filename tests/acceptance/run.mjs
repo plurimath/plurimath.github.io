@@ -104,7 +104,7 @@ const CORE_ROUTES = [
   },
   {
     path: '/demo/',
-    markers: ['Live Demo', 'Rendering Tree'],
+    markers: ['Live Demo', 'Rendering Tree', 'Examples', 'Copy link', 'UnitsML', 'Shareable links'],
   },
   {
     path: '/blog/2023-08-11-introducing-plurimath/',
@@ -805,6 +805,65 @@ async function runFunctionSymbolChecks(baseUrl) {
   }
 }
 
+async function runDemoChecks(baseUrl) {
+  const formatOptions = ['asciimath', 'latex', 'unicode', 'mathml', 'omml', 'html', 'unitsml'];
+  const exampleLabels = [
+    'Sum of cubes',
+    'Quadratic formula',
+    'Definite integral',
+    'Matrix',
+    'Inline units',
+    'UnitsML unit',
+  ];
+
+  try {
+    const res = await fetch(`${baseUrl}/demo/`);
+    const html = await res.text();
+    const missingFormats = formatOptions.filter((format) => !html.includes(`value="${format}"`));
+    const missingExamples = exampleLabels.filter((label) => !html.includes(label));
+    const controls = [
+      'id="swap-button"',
+      'id="engine-toggle"',
+      'id="inline-toggle"',
+      'id="display-intent"',
+      'id="copy-link-button"',
+      'id="math_tree"',
+      'data-copy-target="output"',
+      'data-copy-target="tree"',
+    ].filter((marker) => !html.includes(marker));
+    if (res.status === 200 && missingFormats.length === 0 && missingExamples.length === 0 && controls.length === 0) {
+      recordPass(
+        'demo: form controls, UnitsML input and examples',
+        `${formatOptions.length} input formats, ${exampleLabels.length} examples, copy and share controls`
+      );
+    } else {
+      recordFail(
+        'demo: form controls, UnitsML input and examples',
+        `status=${res.status} formats=[${missingFormats.join(',')}] examples=[${missingExamples.join(',')}] controls=[${controls.join(',')}]`
+      );
+    }
+  } catch (err) {
+    recordFail('demo: form controls, UnitsML input and examples', err.message);
+  }
+
+  try {
+    const res = await fetch(`${baseUrl}/`);
+    const html = await res.text();
+    const hasHomeDemo =
+      html.includes('id="open-full-demo"') &&
+      html.includes('value="unitsml"') &&
+      html.includes('data-copy-target="output"') &&
+      exampleLabels.every((label) => html.includes(label));
+    if (res.status === 200 && hasHomeDemo) {
+      recordPass('demo: homepage converter features', 'examples, UnitsML input, copy button and full-demo link');
+    } else {
+      recordFail('demo: homepage converter features', `status=${res.status} hasHomeDemo=${hasHomeDemo}`);
+    }
+  } catch (err) {
+    recordFail('demo: homepage converter features', err.message);
+  }
+}
+
 async function main() {
   console.log('Running acceptance tests...\n');
 
@@ -816,6 +875,7 @@ async function main() {
       await runRouteChecks(baseUrl);
       await runSymbolsPerformanceCheck(baseUrl);
       await runFunctionSymbolChecks(baseUrl);
+      await runDemoChecks(baseUrl);
       await runRedirectChecks(baseUrl);
       await runAsciidocLeakChecks();
       await runThemeChecks(baseUrl);
