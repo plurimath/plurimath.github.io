@@ -6,10 +6,11 @@ This is the Plurimath project site,
 part of Ribose Open Project network,
 located at https://www.plurimath.org.
 
-It is a https://jekyllrb.com[Jekyll]-based site
-created with the Open Project Jekyll theme.
-
-Refer to their respective docs for details.
+The site is built with Astro 7, Vue islands, and Tailwind CSS 4. Legacy Jekyll
+sources (`_pages/`, `_layouts/`, `_posts/`, `_site/`) and the old Opal
+`javascript/plurimath.js` build remain in the tree for historical reference;
+edit the Astro sources under `src/` and rebuild the converter from the pinned
+`javascript/plurimath-ts` submodule.
 
 
 == Content management
