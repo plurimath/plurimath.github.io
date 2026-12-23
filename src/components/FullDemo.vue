@@ -198,136 +198,55 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from 'vue';
-import { DEMO_EXAMPLES, FORMAT_LABELS, copyText, describeError } from '../lib/demo.js';
+import { ref, onMounted } from 'vue';
+import { copyText } from '../lib/demo.js';
+import { useConverter } from '../composables/useConverter.js';
 
-const examples = DEMO_EXAMPLES;
-const fromFmt = ref('asciimath');
-const prevFromFmt = ref('asciimath');
-const toFmt = ref('Mathml');
-const fromText = ref('sum_(i=1)^n i^3=((n(n+1))/2)^2');
-const toText = ref('');
-const treeText = ref('');
 const useMathJax = ref(true);
 const isInline = ref(false);
 const displayIntent = ref(false);
-const loading = ref(false);
-const errorMsg = ref('');
 const linkCopied = ref(false);
-const previewEl = ref(null);
-
-let PlurimathClass = null;
-let toMathmlFn = null;
-let debounceTimer = null;
 let linkTimer = null;
-let lastMathml = '';
 
-function capitalize(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-function ensureMathJax() {
-  if (typeof document === 'undefined') return;
-  if (document.getElementById('MathJax-script')) return;
-
-  window.MathJax = {
-    startup: {
-      typeset: false,
-      ready: () => {
-        window.MathJax.startup.defaultReady();
-        window.MathJax.startup.promise.then(() => {
-          if (useMathJax.value) renderPreview();
-        });
-      },
-    },
-  };
-
-  const script = document.createElement('script');
-  script.id = 'MathJax-script';
-  script.type = 'text/javascript';
-  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-  script.async = true;
-  document.head.appendChild(script);
-}
-
-async function renderPreview() {
-  await nextTick();
-  const el = previewEl.value;
-  if (!el) return;
-  window.MathJax?.typesetClear?.([el]);
-  el.innerHTML = lastMathml;
-  if (!useMathJax.value) return;
-  ensureMathJax();
-  if (window.MathJax?.typesetPromise) {
-    try {
-      await window.MathJax.typesetPromise([el]);
-    } catch (err) {
-      console.error(err);
-    }
-  }
-}
+const {
+  examples,
+  fromFmt,
+  prevFromFmt,
+  toFmt,
+  fromText,
+  toText,
+  treeText,
+  errorMsg,
+  loading,
+  previewEl,
+  renderPreview,
+  runConvert,
+  handleFromFormatChange,
+  scheduleConvert,
+  applyExample,
+  loadConverter,
+} = useConverter({
+  initialTo: 'Mathml',
+  debounceMs: 500,
+  getMathjaxEnabled: () => useMathJax.value,
+  getIntent: () => toFmt.value === 'Mathml' && displayIntent.value,
+  // displayStyle: false sets displaystyle="false" on <math>; the renderer
+  // keeps display="block" for parity with the Ruby writer, so the inline
+  // preview swaps the display attribute itself.
+  renderMathml: (pm, { module }) =>
+    isInline.value && module?.toMathml
+      ? module.toMathml(pm.data, { displayStyle: false }).replace('display="block"', 'display="inline"')
+      : pm.toMathml(),
+  afterConvert: () => syncUrl(),
+  onExample: () => {
+    displayIntent.value = false;
+    isInline.value = false;
+  },
+});
 
 function handleRendererChange() {
   renderPreview();
   syncUrl();
-}
-
-function runConvert() {
-  errorMsg.value = '';
-  if (!PlurimathClass) return;
-  if (fromText.value.trim() === '') {
-    toText.value = '';
-    treeText.value = '';
-    lastMathml = '';
-    renderPreview();
-    syncUrl();
-    return;
-  }
-
-  try {
-    const pm = new PlurimathClass(fromText.value, fromFmt.value);
-    if (isInline.value && toMathmlFn) {
-      lastMathml = toMathmlFn(pm.data, { displayStyle: false }).replace('display="block"', 'display="inline"');
-    } else {
-      lastMathml = pm.toMathml();
-    }
-    const useIntent = toFmt.value === 'Mathml' && displayIntent.value;
-    toText.value = pm[`to${toFmt.value}`](useIntent);
-    treeText.value = pm.toDisplay(toFmt.value === 'Html' ? 'mathml' : toFmt.value.toLowerCase());
-    renderPreview();
-  } catch (err) {
-    console.error(err);
-    toText.value = '';
-    treeText.value = '';
-    lastMathml = '';
-    renderPreview();
-    errorMsg.value = describeError(err);
-  }
-  syncUrl();
-}
-
-function handleFromFormatChange() {
-  const previous = prevFromFmt.value;
-  prevFromFmt.value = fromFmt.value;
-  if (!PlurimathClass || fromText.value.trim() === '') {
-    runConvert();
-    return;
-  }
-  if (fromFmt.value === 'unitsml') {
-    runConvert();
-    return;
-  }
-
-  try {
-    const pm = new PlurimathClass(fromText.value, previous);
-    const targetMethod = fromFmt.value === 'unicode' ? 'toUnicodemath' : `to${capitalize(fromFmt.value)}`;
-    fromText.value = pm[targetMethod]();
-    runConvert();
-  } catch (err) {
-    console.error(err);
-    errorMsg.value = `Could not convert the input to ${FORMAT_LABELS[fromFmt.value] ?? fromFmt.value}. ${describeError(err)}`;
-    syncUrl();
-  }
 }
 
 function swapInputOutput() {
@@ -357,21 +276,6 @@ function swapInputOutput() {
   fromFmt.value = toToFromMap[oldTo] || 'asciimath';
   prevFromFmt.value = fromFmt.value;
   toFmt.value = fromToToMap[oldFrom] || 'Mathml';
-  displayIntent.value = false;
-  isInline.value = false;
-  runConvert();
-}
-
-function scheduleConvert() {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(runConvert, 500);
-}
-
-function applyExample(example) {
-  fromFmt.value = example.from;
-  prevFromFmt.value = example.from;
-  toFmt.value = example.to;
-  fromText.value = example.formula;
   displayIntent.value = false;
   isInline.value = false;
   runConvert();
@@ -458,18 +362,6 @@ async function copyLink() {
 
 onMounted(async () => {
   applyQueryParams();
-  loading.value = true;
-  try {
-    const mod = await import(/* @vite-ignore */ '/javascript/plurimath.js');
-    await mod.initialize();
-    PlurimathClass = mod.default;
-    toMathmlFn = mod.toMathml;
-    runConvert();
-  } catch (err) {
-    console.error('Failed to load plurimath.js:', err);
-    errorMsg.value = 'Failed to load the Plurimath converter module. Reload the page to try again.';
-  } finally {
-    loading.value = false;
-  }
+  if (await loadConverter()) runConvert();
 });
 </script>
