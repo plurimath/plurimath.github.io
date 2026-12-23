@@ -54,6 +54,12 @@ export const docsNav: DocsNavGroup[] = [
         description:
           'Localized decimals, digit grouping, precision, scientific and base notation, and number authorities.',
       },
+{
+  title: 'Ractor and thread safety',
+  href: '/guide/ractor-safety/',
+  description:
+    'Using Plurimath from Ruby Ractors and concurrent threads: warm-up, configuration, caches and errors.',
+},
       {
         title: 'Command line',
         href: '/guide/cli/',
