@@ -34,6 +34,9 @@ jobs:
       - name: Check the function examples are current
         run: node scripts/build-function-examples.mjs --check
 
+      - name: Check the options reference is current
+        run: node scripts/build-options-reference.mjs --check
+
   functions-check:
     runs-on: ubuntu-latest
     steps:
