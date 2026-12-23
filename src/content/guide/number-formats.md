@@ -7,8 +7,8 @@ order: 6
 Plurimath formats numbers at render time: decimal and grouping markers,
 digit grouping, precision and significant digits, scientific or engineering
 notation, non-decimal bases, and the conventions of a publishing authority.
-The same option vocabulary is used in Ruby, TypeScript, Python, and the Rust
-engines.
+Ruby and TypeScript share the option vocabulary; the Python and Rust engines
+expose the subset their current coverage supports.
 
 ## Format numbers in a formula
 
@@ -41,10 +41,10 @@ A `formatter:` passed to a writer takes precedence over the configured default.
 | Standard | `Plurimath::Formatter::Standard` | Formulas and standalone numbers; a comprehensive default option set |
 | Base | `Plurimath::NumberFormatter` | Locale-first formatting of standalone numbers |
 
-The option vocabulary is defined once, in
+The option vocabulary is defined in
 `Plurimath::Formatter::Standard::DEFAULT_OPTIONS`
-(`lib/plurimath/formatter/standard.rb`), and mirrored by every Plurimath
-engine.
+(`lib/plurimath/formatter/standard.rb`); mirror any new option in the other
+runtimes.
 
 ### Standard profile
 

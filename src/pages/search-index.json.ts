@@ -34,7 +34,7 @@ const PAGES: SearchEntry[] = [
     title: 'Functions',
     url: '/functions/',
     kind: 'Page',
-    description: 'Every supported function, with rendered examples in all five notations.',
+    description: 'Every supported function, with rendered examples in five core notations.',
     keywords: 'functions reference symbols operators',
   },
   {
