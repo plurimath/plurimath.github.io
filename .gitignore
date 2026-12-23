@@ -2,8 +2,9 @@ dist/
 .astro/
 node_modules/
 .DS_Store
-public/javascript/plurimath.js
-public/javascript/parsanol_bg.wasm
+public/javascript/
+public/mathjax/
+src/generated/
 javascript/plurimath.js
 _site
 .sass-cache

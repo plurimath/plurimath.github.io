@@ -79,7 +79,14 @@ npm run test:acceptance
 - Symbols are rendered from `_data/symbols_list.yml`.
 - Legacy static redirects live in `public/` and keep old `.html` URLs working.
 - The browser converter is bundled from `javascript/plurimath-ts` by
-  `scripts/build-converter.mjs` into `public/javascript/`.
+  `scripts/build-converter.mjs` into the git-ignored `public/javascript/`:
+  content-hashed per-notation chunks loaded lazily by the demos
+  (`converter-entry-*.js`), the documented stable `plurimath.js` entry
+  (a shim to the hashed `plurimath-*.js`), the hashed `parsanol_bg-*.wasm`
+  (optimized with `wasm-opt` when available), and
+  `src/generated/converter-manifest.js` naming the hashed entry for the site.
+  `scripts/copy-mathjax.mjs` copies the self-hosted MathJax component and
+  fonts into `public/mathjax/`; both run as part of `npm run build:converter`.
 
 ## Pull requests
 
