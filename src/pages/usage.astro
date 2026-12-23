@@ -225,26 +225,23 @@ print(formula.to_latex())</code></pre>
   </p>
 
   <h2 id="rust">Rust</h2>
-  <p>
-    <a href="https://crates.io/crates/plurimath-facade"><code>plurimath-facade</code></a>{' '}
-    parses formulas into the common model and renders them through the source-backed
-    writers;{' '}
-    <a href="https://crates.io/crates/plurimath-numeric"><code>plurimath-numeric</code></a>{' '}
-    evaluates numeric, quantity, and GUM requests. Both are published on crates.io.
-  </p>
-  <pre><code class="language-sh">cargo add plurimath-facade</code></pre>
-  <pre><code class="language-rust">let model = plurimath_facade::parse("a/b", "asciimath").unwrap();
-let result = plurimath_facade::request_json(
-    br#"&#123;"op":"parse","format":"asciimath","input":"x+y"&#125;"#,
+<p>
+  The single <a href="https://crates.io/crates/plurimath"><code>plurimath</code></a>{' '}
+  crate exposes the format facade and the numeric evaluator, and is published on
+  crates.io.
+</p>
+<pre><code class="language-sh">cargo add plurimath</code></pre>
+<pre><code class="language-rust">let result = plurimath::request_json(
+  br#"&#123;"op":"parse","format":"asciimath","input":"x+y"&#125;"#,
 );</code></pre>
-  <p>
-    Both crates expose JSON entry points and a version-1 C ABI; each request carries its
-    options explicitly. See the{' '}
-    <a href="https://github.com/plurimath/plurimath-rs">plurimath-rs repository</a> for
-    request examples, limits, and ownership rules.
-  </p>
+<p>
+  It exposes JSON entry points and a version-1 C ABI; each request carries its
+  options explicitly. Format coverage is still filling out; see the{' '}
+  <a href="https://github.com/plurimath/plurimath-rs">plurimath-rs repository</a> for
+  feature flags, request examples, limits, and ownership rules.
+</p>
 
-  <h2 id="next-steps">Next steps</h2>
+<h2 id="next-steps">Next steps</h2>
   <ul>
     <li><a href="/guide/installation/">Installation for every runtime</a></li>
     <li><a href="/guide/notations/">Notations and formats</a></li>
