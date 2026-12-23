@@ -9,6 +9,7 @@ import NotationTabs from '../components/NotationTabs.astro';
 import CodeTabs from '../components/CodeTabs.astro';
 import { getCollection } from 'astro:content';
 import notationData from '../data/notation-tabs.json';
+import { CORE_NOTATION_COUNT_WORD } from '../lib/notations';
 
 const functions = await getCollection('functions');
 const allPosts = await getCollection('blog');
@@ -72,7 +73,7 @@ const docs = [
   {
     title: 'Functions',
     href: '/functions/',
-    description: `${functions.length} supported functions, each with examples in five core notations.`,
+    description: `${functions.length} supported functions, each with examples in ${CORE_NOTATION_COUNT_WORD} core notations.`,
   },
   {
     title: 'Symbols',
@@ -223,7 +224,7 @@ print(formula.to_latex())`,
     </div>
 
     <p class="eyebrow mt-12 mb-2">
-      The same formula in five core notations
+      The same formula in {CORE_NOTATION_COUNT_WORD} core notations
     </p>
     <div class="mx-auto mt-4 max-w-3xl">
       <NotationTabs

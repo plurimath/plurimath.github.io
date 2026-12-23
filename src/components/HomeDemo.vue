@@ -163,24 +163,32 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted, nextTick } from 'vue';
-import { DEMO_EXAMPLES, FORMAT_LABELS, describeError } from '../lib/demo.js';
+import { computed, ref, onMounted } from 'vue';
+import { useConverter } from '../composables/useConverter.js';
 
-const examples = DEMO_EXAMPLES;
-const fromFmt = ref('asciimath');
-const prevFromFmt = ref('asciimath');
-const toFmt = ref('Asciimath');
 const engine = ref('mathjax');
-const fromText = ref('sum_(i=1)^n i^3=((n(n+1))/2)^2');
-const toText = ref('');
-const treeText = ref('');
-const errorMsg = ref('');
-const loading = ref(false);
-const previewEl = ref(null);
 
-let PlurimathClass = null;
-let debounceTimer = null;
-let lastMathml = '';
+const {
+  examples,
+  fromFmt,
+  toFmt,
+  fromText,
+  toText,
+  treeText,
+  errorMsg,
+  loading,
+  previewEl,
+  renderPreview,
+  runConvert,
+  handleFromFormatChange,
+  scheduleConvert,
+  applyExample,
+  loadConverter,
+} = useConverter({
+  initialTo: 'Asciimath',
+  debounceMs: 400,
+  getMathjaxEnabled: () => engine.value === 'mathjax',
+});
 
 const demoLink = computed(() => {
   const params = new URLSearchParams();
@@ -190,126 +198,7 @@ const demoLink = computed(() => {
   return `/demo/?${params.toString()}`;
 });
 
-function capitalize(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-function ensureMathJax() {
-  if (typeof document === 'undefined') return;
-  if (document.getElementById('MathJax-script')) return;
-
-  window.MathJax = {
-    startup: {
-      typeset: false,
-      ready: () => {
-        window.MathJax.startup.defaultReady();
-        window.MathJax.startup.promise.then(() => {
-          if (engine.value === 'mathjax') renderPreview();
-        });
-      },
-    },
-  };
-
-  const script = document.createElement('script');
-  script.id = 'MathJax-script';
-  script.type = 'text/javascript';
-  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-  script.async = true;
-  document.head.appendChild(script);
-}
-
-async function renderPreview() {
-  await nextTick();
-  const el = previewEl.value;
-  if (!el) return;
-  window.MathJax?.typesetClear?.([el]);
-  el.innerHTML = lastMathml;
-  if (engine.value !== 'mathjax') return;
-  ensureMathJax();
-  if (window.MathJax?.typesetPromise) {
-    try {
-      await window.MathJax.typesetPromise([el]);
-    } catch (err) {
-      console.error(err);
-    }
-  }
-}
-
-function runConvert() {
-  errorMsg.value = '';
-  if (!PlurimathClass) return;
-  if (fromText.value.trim() === '') {
-    toText.value = '';
-    treeText.value = '';
-    lastMathml = '';
-    renderPreview();
-    return;
-  }
-
-  try {
-    const pm = new PlurimathClass(fromText.value, fromFmt.value);
-    lastMathml = pm.toMathml();
-    toText.value = pm[`to${toFmt.value}`](false);
-    treeText.value = pm.toDisplay(toFmt.value === 'Html' ? 'mathml' : toFmt.value.toLowerCase());
-    renderPreview();
-  } catch (err) {
-    console.error(err);
-    toText.value = '';
-    treeText.value = '';
-    lastMathml = '';
-    renderPreview();
-    errorMsg.value = describeError(err);
-  }
-}
-
-function handleFromFormatChange() {
-  const previous = prevFromFmt.value;
-  prevFromFmt.value = fromFmt.value;
-  if (!PlurimathClass || fromText.value.trim() === '') {
-    runConvert();
-    return;
-  }
-  if (fromFmt.value === 'unitsml') {
-    runConvert();
-    return;
-  }
-
-  try {
-    const pm = new PlurimathClass(fromText.value, previous);
-    const targetMethod = fromFmt.value === 'unicode' ? 'toUnicodemath' : `to${capitalize(fromFmt.value)}`;
-    fromText.value = pm[targetMethod]();
-    runConvert();
-  } catch (err) {
-    console.error(err);
-    errorMsg.value = `Could not convert the input to ${FORMAT_LABELS[fromFmt.value] ?? fromFmt.value}. ${describeError(err)}`;
-  }
-}
-
-function applyExample(example) {
-  fromFmt.value = example.from;
-  prevFromFmt.value = example.from;
-  toFmt.value = example.to;
-  fromText.value = example.formula;
-  runConvert();
-}
-
-function scheduleConvert() {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(runConvert, 400);
-}
-
 onMounted(async () => {
-  loading.value = true;
-  try {
-    const mod = await import(/* @vite-ignore */ '/javascript/plurimath.js');
-    await mod.initialize();
-    PlurimathClass = mod.default;
-    runConvert();
-  } catch (err) {
-    console.error('Failed to load plurimath.js:', err);
-    errorMsg.value = 'Failed to load the Plurimath converter module. Reload the page to try again.';
-  } finally {
-    loading.value = false;
-  }
+  if (await loadConverter()) runConvert();
 });
 </script>

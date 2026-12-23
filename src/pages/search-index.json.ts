@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { docsNav } from '../lib/docs-nav';
+import { CORE_NOTATION_COUNT_WORD } from '../lib/notations';
 
 /**
  * Client-side search payload for the header command palette
@@ -34,7 +35,7 @@ const PAGES: SearchEntry[] = [
     title: 'Functions',
     url: '/functions/',
     kind: 'Page',
-    description: 'Every supported function, with rendered examples in five core notations.',
+    description: `Every supported function, with rendered examples in ${CORE_NOTATION_COUNT_WORD} core notations.`,
     keywords: 'functions reference symbols operators',
   },
   {
