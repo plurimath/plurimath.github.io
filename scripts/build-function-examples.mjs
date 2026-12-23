@@ -235,7 +235,21 @@ for (const file of files) {
   };
 }
 
-fs.writeFileSync(OUT_FILE, `${JSON.stringify(output, null, 2)}\n`);
+const rendered = `${JSON.stringify(output, null, 2)}\n`;
+const check = process.argv.includes('--check');
+if (check) {
+  const current = fs.existsSync(OUT_FILE) ? fs.readFileSync(OUT_FILE, 'utf8') : '';
+  if (current === rendered) {
+    console.log('src/data/function-examples.json is current');
+  } else {
+    console.error(
+      'src/data/function-examples.json is out of date; run npm run build:function-examples',
+    );
+    process.exitCode = 1;
+  }
+} else {
+  fs.writeFileSync(OUT_FILE, rendered);
+}
 console.log(
   `function examples: ${files.length} functions, ${converted} examples rendered` +
     (fallbacks ? `, ${fallbacks} fallback` : '') +
