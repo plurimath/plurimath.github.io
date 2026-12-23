@@ -18,7 +18,7 @@ const posts = allPosts
 const symbolsPath = path.join(process.cwd(), '_data', 'symbols_list.yml');
 const symbolCount = (yaml.load(fs.readFileSync(symbolsPath, 'utf8')) as unknown[]).length;
 const stats = [
-  { value: '5', label: 'notations' },
+  { value: '10', label: 'notations' },
   { value: String(functions.length), label: 'functions' },
   { value: symbolCount.toLocaleString('en-US'), label: 'symbols' },
   { value: String(allPosts.length), label: 'blog posts' },
@@ -72,7 +72,7 @@ const docs = [
   {
     title: 'Functions',
     href: '/functions/',
-    description: `${functions.length} supported functions, each with examples in all five notations.`,
+    description: `${functions.length} supported functions, each with examples in five core notations.`,
   },
   {
     title: 'Symbols',
@@ -223,7 +223,7 @@ print(formula.to_latex())`,
     </div>
 
     <p class="eyebrow mt-12 mb-2">
-      The same formula in five notations
+      The same formula in five core notations
     </p>
     <div class="mx-auto mt-4 max-w-3xl">
       <NotationTabs

@@ -7,8 +7,8 @@ order: 2
 Plurimath ships as a family of packages that share one formula model. The Ruby
 gem is the reference implementation; the TypeScript port runs natively on
 Node.js and in the browser; the Python bindings wrap the Rust engines; and the
-Rust crates expose the parser, writers, and numeric evaluator. Every runtime
-reads the same notations and writes the same outputs.
+Rust crate exposes the parser, writers, and numeric evaluator. Notation
+coverage differs by runtime; see the capability notes below.
 
 ## Runtimes at a glance
 
@@ -17,7 +17,7 @@ reads the same notations and writes the same outputs.
 | Ruby | [`plurimath`](https://rubygems.org/gems/plurimath) on RubyGems | `gem install plurimath` | Ruby 3.2+ |
 | TypeScript / JavaScript | [`@plurimath/plurimath`](https://www.npmjs.com/package/@plurimath/plurimath) on npm | `npm install @plurimath/plurimath` | Node.js 22+ |
 | Python | [`plurimath`](https://pypi.org/project/plurimath/) on PyPI | `pip install plurimath` | Python 3.10+ |
-| Rust | [`plurimath-facade`](https://crates.io/crates/plurimath-facade), [`plurimath-numeric`](https://crates.io/crates/plurimath-numeric) | `cargo add plurimath-facade` | Rust 1.95 |
+| Rust | [`plurimath`](https://crates.io/crates/plurimath) | `cargo add plurimath` | Rust 1.95 |
 | Browser | [`/javascript/plurimath.js`](https://www.plurimath.org/javascript/plurimath.js) + `parsanol_bg.wasm` | `<script type="module">` | WebAssembly support |
 | Command line | `plurimath` from the Ruby gem or the npm package | see [Command line](/guide/cli/) | — |
 
@@ -96,29 +96,24 @@ the request profiles and the qualified format list.
 
 ## Rust
 
-Two crates are published on crates.io:
-
-| Crate | Library | Purpose |
-| --- | --- | --- |
-| [`plurimath-facade`](https://crates.io/crates/plurimath-facade) | `plurimath_facade` | Parse formulas into the Plurimath common model and render them through the source-backed writers |
-| [`plurimath-numeric`](https://crates.io/crates/plurimath-numeric) | `plurimath_numeric` | Evaluate numeric, quantity, and GUM JSON requests |
+The single [`plurimath`](https://crates.io/crates/plurimath) crate exposes the
+format facade (parse / `request_json`) and the numeric evaluator.
 
 ```sh
-cargo add plurimath-facade
+cargo add plurimath
 ```
 
 ```rust
-let model = plurimath_facade::parse("a/b", "asciimath").unwrap();
-let result = plurimath_facade::request_json(
+let result = plurimath::request_json(
     br#"{"op":"parse","format":"asciimath","input":"x+y"}"#,
 );
 ```
 
-Both crates expose JSON entry points and a version-1 C ABI implemented as owned
-result/free functions; each request carries its options explicitly. The format
-facade is still filling out its input and writer coverage. The workspace is
+The crate exposes JSON entry points and a version-1 C ABI; each request carries
+its options explicitly. Format coverage is still filling out. The workspace is
 built with Rust 1.95; see the
-[plurimath-rs README](https://github.com/plurimath/plurimath-rs).
+[plurimath-rs README](https://github.com/plurimath/plurimath-rs) for feature
+flags and request examples.
 
 ## Browser module
 

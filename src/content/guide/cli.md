@@ -56,7 +56,8 @@ plurimath convert --from omml --to asciimath formula.omml
 ```
 
 `--from` and `--to` accept `asciimath`, `latex`, `mathml`, `html`,
-`unicodemath`, and `omml`. Input comes from the file argument, or from standard
+`unicodemath`, and `omml`; `--from` also accepts `unitsml` (UnitsML is input-only,
+so it is not a `--to` value). Input comes from the file argument, or from standard
 input when there is none. The command strips one trailing newline, so
 `echo 'x^2' | plurimath convert --from unicodemath --to latex` prints `x^{2}`.
 
