@@ -30,3 +30,23 @@ jobs:
 
       - name: Run acceptance tests
         run: node tests/acceptance/run.mjs
+
+      - name: Check the function examples are current
+        run: node scripts/build-function-examples.mjs --check
+
+  functions-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          working-directory: _tasks
+          bundler-cache: true
+
+      - name: Check the generated function pages
+        env:
+          BUNDLE_GEMFILE: _tasks/Gemfile
+        run: bundle exec rake functions:check
