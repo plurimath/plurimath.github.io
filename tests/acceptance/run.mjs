@@ -175,28 +175,33 @@ const ROUTES = [...CORE_ROUTES, ...FUNCTION_ROUTES];
 
 // The converter's entry and wasm filenames are content-hashed at build time;
 // the generated manifest (src/generated/converter-manifest.js) names them.
-const converterManifest = fs
-  .readFileSync(path.join(ROOT_DIR, 'src/generated/converter-manifest.js'), 'utf8');
-const hashedAsset = (name) => {
-  const match = converterManifest.match(new RegExp(`/javascript/(${name})`));
+// Read lazily: the manifest only exists after `npm run build`.
+function hashedAsset(name) {
+  const manifest = fs.readFileSync(
+    path.join(ROOT_DIR, 'src/generated/converter-manifest.js'),
+    'utf8',
+  );
+  const match = manifest.match(new RegExp(`/javascript/(${name})`));
   if (!match) throw new Error(`converter-manifest.js does not name a ${name} file`);
   return `/javascript/${match[1]}`;
-};
+}
 
-const ASSET_PATHS = [
-  '/javascript/plurimath.js',
-  hashedAsset('converter-entry-[A-Za-z0-9]+\\.js'),
-  hashedAsset('parsanol_bg-[0-9a-f]+\\.wasm'),
-  '/mathjax/es5/tex-mml-chtml.js',
-  '/sitemap-index.xml',
-  '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
-  '/rss.xml',
-  '/symbols-data.json',
-  '/search-index.json',
-  '/brand/plurimath-logo-light.svg',
-  '/brand/plurimath-logo-dark.svg',
-  '/fonts/space-grotesk-latin.woff2',
-];
+function assetPaths() {
+  return [
+    '/javascript/plurimath.js',
+    hashedAsset('converter-entry-[A-Za-z0-9]+\\.js'),
+    hashedAsset('parsanol_bg-[0-9a-f]+\\.wasm'),
+    '/mathjax/es5/tex-mml-chtml.js',
+    '/sitemap-index.xml',
+    '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
+    '/rss.xml',
+    '/symbols-data.json',
+    '/search-index.json',
+    '/brand/plurimath-logo-light.svg',
+    '/brand/plurimath-logo-dark.svg',
+    '/fonts/space-grotesk-latin.woff2',
+  ];
+}
 
 const LEGACY_REDIRECTS = [
   { path: '/demo.html', target: '/demo/' },
@@ -412,7 +417,7 @@ async function runRouteChecks(baseUrl) {
     }
   }
 
-  for (const assetPath of ASSET_PATHS) {
+  for (const assetPath of assetPaths()) {
     try {
       const res = await fetch(`${baseUrl}${assetPath}`);
       if (res.status !== 200) {
