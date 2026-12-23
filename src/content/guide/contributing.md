@@ -70,6 +70,10 @@ npm run test:acceptance
   live in `src/data/function-examples.json`; regenerate them after editing a
   function page with `npm run build:function-examples` (needs
   `npm run build:converter` first).
+- The number formatter options table in `guide/number-formats.md` is generated
+  from `src/data/number-formatter-options.json` (the `option_schema` section of
+  plurimath-testsuite's `exports/number-formatter.json`) by
+  `node scripts/build-options-reference.mjs`.
 - Site search reads `/search-index.json`, generated from the content
   collections by `src/pages/search-index.json.ts`.
 - Symbols are rendered from `_data/symbols_list.yml`.

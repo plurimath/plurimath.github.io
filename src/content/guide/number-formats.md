@@ -42,9 +42,10 @@ A `formatter:` passed to a writer takes precedence over the configured default.
 | Base | `Plurimath::NumberFormatter` | Locale-first formatting of standalone numbers |
 
 The option vocabulary is defined in
-`Plurimath::Formatter::Standard::DEFAULT_OPTIONS`
-(`lib/plurimath/formatter/standard.rb`); mirror any new option in the other
-runtimes.
+`Plurimath::Formatter::OptionSchema` (`lib/plurimath/formatter/option_schema.rb`),
+which `Plurimath::Formatter::Standard::DEFAULT_OPTIONS` derives from; every
+engine mirrors the same schema (`option_schema` in plurimath-testsuite's
+`exports/number-formatter.json`).
 
 ### Standard profile
 
@@ -95,29 +96,37 @@ Plurimath::NumberFormatter.new(:en).localized_number(
 
 ## Options
 
+<!-- BEGIN GENERATED number-formatter-options -->
 | Option | Default | What it does |
 | --- | --- | --- |
-| `decimal` | `"."` | Decimal point symbol |
-| `group` | `","` | Integer grouping delimiter |
-| `group_digits` | `3` | Digits per integer group |
-| `fraction_group` | `"'"` | Fraction grouping delimiter |
 | `fraction_group_digits` | `3` | Digits per fraction group |
-| `secondary_group_digits` | `0` | Width of every group above the least significant (CLDR 3-2-2, e.g. `en-IN`) |
+| `exponent_sign` | unset | :plus marks positive exponents |
+| `fraction_group` | `"'"` | Fraction grouping delimiter |
+| `number_sign` | unset | :plus adds a leading + to positive numbers |
+| `notation` | `:basic` | :basic, :e, :scientific, or :engineering; the last three switch the notation renderer, anything else renders the localized number |
+| `padding` | `"0"` | Pad the integer part (the first character of the string is used) |
+| `group_digits` | `3` | Digits per integer group |
+| `secondary_group_digits` | `0` | Width of every group above the least significant (CLDR 3-2-2, e.g. en-IN) |
 | `minimum_grouping_digits` | `1` | Leave shorter numbers ungrouped (CLDR) |
-| `hanging` | `:isolate` | Keep a lone leading group (`1 234`) or fold it (`1234`, BIPM SI Brochure) |
-| `precision` | unset | Decimal places kept; truncated, not rounded |
+| `hanging` | `:isolate` | Keep a lone leading group (1 234) or fold it (1234, BIPM SI Brochure) |
 | `significant` | `0` | Significant digits to show; rounded |
 | `digit_count` | `0` | Total digits (integer and fraction) |
-| `padding`, `padding_digits`, `padding_group_digits` | `"0"`, unset | Pad the integer part |
-| `number_sign` | unset | `:plus` adds a leading `+` to positive numbers |
-| `notation` | `:basic` | `:basic`, `:e`, `:scientific`, or `:engineering` |
-| `e` | `"e"` | Exponent symbol for `:e` notation |
-| `times` | `"×"` | Multiplication symbol for scientific and engineering notation |
-| `exponent_sign` | unset | `:plus` marks positive exponents |
-| `base` | `10` | `2`, `8`, `10`, or `16` |
-| `base_prefix`, `base_postfix` | `0b`, `0o`, `0x` | Prefix or postfix for non-decimal bases |
-| `hex_capital` | off | Uppercase hexadecimal digits (`true`, `:numbers_only`) |
-| `authority`, `format` | unset | A publishing authority and one of its named formats |
+| `precision` | unset | Decimal places kept; truncated, not rounded |
+| `decimal` | `"."` | Decimal point symbol |
+| `group` | `","` | Integer grouping delimiter |
+| `times` | `"x"` | Multiplication symbol for scientific and engineering notation |
+| `e` | `"e"` | Exponent symbol for :e notation |
+| `base` | `10` | Numeric base: 2, 8, 10, or 16 |
+| `base_prefix` | unset | Prefix for non-decimal bases (0b, 0o, 0x by default) |
+| `base_postfix` | unset | Postfix for non-decimal bases |
+| `padding_digits` | `0` | Pad the integer part to this many digits |
+| `padding_group_digits` | `0` | Pad the integer part to this many grouped digits (cannot be combined with padding_digits) |
+| `hex_capital` | unset | Uppercase hexadecimal digits (true, :numbers_only) |
+<!-- END GENERATED number-formatter-options -->
+
+Two reserved keys travel beside them: `authority` selects a number authority
+(`metanorma`, `iso-80000-1`, `iso-2533`, `itu`, `si-brochure`, `plain`) and
+`format` names one of its named formats.
 
 Count options accept an integer or its string form. An invalid value raises
 `Plurimath::ConfigurationError`. The
