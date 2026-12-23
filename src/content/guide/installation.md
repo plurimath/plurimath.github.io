@@ -18,7 +18,7 @@ coverage differs by runtime; see the capability notes below.
 | TypeScript / JavaScript | [`@plurimath/plurimath`](https://www.npmjs.com/package/@plurimath/plurimath) on npm | `npm install @plurimath/plurimath` | Node.js 22+ |
 | Python | [`plurimath`](https://pypi.org/project/plurimath/) on PyPI | `pip install plurimath` | Python 3.10+ |
 | Rust | [`plurimath`](https://crates.io/crates/plurimath) | `cargo add plurimath` | Rust 1.95 |
-| Browser | [`/javascript/plurimath.js`](https://www.plurimath.org/javascript/plurimath.js) + `parsanol_bg.wasm` | `<script type="module">` | WebAssembly support |
+| Browser | [`/javascript/plurimath.js`](https://www.plurimath.org/javascript/plurimath.js) (+ hashed chunks and wasm) | `<script type="module">` | WebAssembly support |
 | Command line | `plurimath` from the Ruby gem or the npm package | see [Command line](/guide/cli/) | — |
 
 ## Ruby
@@ -119,8 +119,9 @@ flags and request examples.
 
 This website publishes a browser build of a pinned
 [`plurimath-ts`](https://github.com/plurimath/plurimath-ts) revision at
-`/javascript/plurimath.js`, together with its WebAssembly engine at
-`/javascript/parsanol_bg.wasm`. Initialize the engine once before converting:
+`/javascript/plurimath.js`, together with its WebAssembly engine (a
+content-hashed `parsanol_bg-*.wasm` file in the same directory). Initialize
+the engine once before converting:
 
 ```html
 <script type="module">
@@ -132,9 +133,9 @@ This website publishes a browser build of a pinned
 </script>
 ```
 
-The same module powers the [live demo](/demo/) on this site. Load
-`plurimath.js` and `parsanol_bg.wasm` from the same directory so the engine URL
-resolves.
+The same build powers the [live demo](/demo/) on this site. The module files
+are content-hashed and loaded by relative URL, so serve the whole
+`/javascript/` directory.
 
 ## Command line
 

@@ -2,6 +2,8 @@
   <form
     class="relative flex w-full flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 text-left dark:border-gray-800 dark:bg-gray-950"
     @submit.prevent="runConvert"
+    @focusin.once="ensureConverter"
+    @pointerdown.once="ensureConverter"
   >
     <div
       v-if="loading"
@@ -132,7 +134,7 @@
       class="min-h-[60px] overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-xl dark:border-gray-800 dark:bg-gray-900"
     ></div>
 
-    <details class="rounded-lg border border-gray-200 dark:border-gray-800">
+    <details class="rounded-lg border border-gray-200 dark:border-gray-800" @toggle="handleTreeToggle">
       <summary class="cursor-pointer px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300">
         Rendering Tree
       </summary>
@@ -163,10 +165,11 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref } from 'vue';
 import { useConverter } from '../composables/useConverter.js';
 
 const engine = ref('mathjax');
+const treeOpen = ref(false);
 
 const {
   examples,
@@ -180,6 +183,7 @@ const {
   previewEl,
   renderPreview,
   runConvert,
+  loadTree,
   handleFromFormatChange,
   scheduleConvert,
   applyExample,
@@ -188,6 +192,11 @@ const {
   initialTo: 'Asciimath',
   debounceMs: 400,
   getMathjaxEnabled: () => engine.value === 'mathjax',
+  onMathjaxUnavailable: () => {
+    engine.value = 'mathml';
+  },
+  // The tree dump pulls every renderer; load it only when the panel opens.
+  wantTree: () => treeOpen.value,
 });
 
 const demoLink = computed(() => {
@@ -198,7 +207,24 @@ const demoLink = computed(() => {
   return `/demo/?${params.toString()}`;
 });
 
-onMounted(async () => {
-  if (await loadConverter()) runConvert();
-});
+// The converter bundle is split per notation and the first notation chunks
+// are megabytes: load it on the first interaction with the demo rather than
+// on mount.
+let converterRequested = false;
+function ensureConverter() {
+  if (converterRequested) return loadConverter();
+  converterRequested = true;
+  return loadConverter().then((ok) => {
+    if (ok) runConvert();
+    return ok;
+  });
+}
+
+function handleTreeToggle(event) {
+  treeOpen.value = event.target.open;
+  if (treeOpen.value) {
+    ensureConverter();
+    loadTree();
+  }
+}
 </script>
