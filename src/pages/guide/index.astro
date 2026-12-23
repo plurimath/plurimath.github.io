@@ -1,6 +1,7 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import { docsNav } from '../../lib/docs-nav';
+import { CORE_NOTATION_COUNT_WORD } from '../../lib/notations';
 import { getCollection } from 'astro:content';
 
 const functionCount = (await getCollection('functions')).length;
@@ -114,7 +115,7 @@ const runtimes = [
     <section class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
       <h2 class="text-xl font-semibold tracking-tight">At a glance</h2>
       <p class="mt-2 text-gray-600 dark:text-gray-300">
-        {functionCount} documented functions, a symbol table across five notations, and
+        {functionCount} documented functions, a symbol table across {CORE_NOTATION_COUNT_WORD} notations, and
         {postCount} blog posts.
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
