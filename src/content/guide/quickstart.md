@@ -35,8 +35,7 @@ formula.to_openmath
 formula.to_content_mathml
 ```
 
-Any supported input can be written to any supported output because all readers
-produce the same formula model.
+Readers produce the same formula model; render it through the writers the library supports. PMA and standalone UnitsML are input-only and have no writers.
 
 ## TypeScript and JavaScript
 
@@ -50,7 +49,7 @@ console.log(formula.toUnicodemath()); // x^(2)
 ```
 
 The constructor accepts `asciimath`, `latex`, `mathml`, `html`, `unicode`,
-`omml`, and `unitsml`. Writers are `toAsciimath`, `toLatex`, `toMathml`,
+`omml`, and `unitsml` (the lower-level parser API also accepts PMA input). Writers are `toAsciimath`, `toLatex`, `toMathml`,
 `toHtml`, `toOmml`, and `toUnicodemath`. Writer options are passed as the
 second argument: `toMathml(formula, { displayStyle: false, intent: true,
 splitOnLinebreak: true })`.
