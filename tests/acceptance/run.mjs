@@ -173,9 +173,21 @@ const FUNCTION_ROUTES = fs.existsSync(functionFilesDir)
 
 const ROUTES = [...CORE_ROUTES, ...FUNCTION_ROUTES];
 
+// The converter's entry and wasm filenames are content-hashed at build time;
+// the generated manifest (src/generated/converter-manifest.js) names them.
+const converterManifest = fs
+  .readFileSync(path.join(ROOT_DIR, 'src/generated/converter-manifest.js'), 'utf8');
+const hashedAsset = (name) => {
+  const match = converterManifest.match(new RegExp(`/javascript/(${name})`));
+  if (!match) throw new Error(`converter-manifest.js does not name a ${name} file`);
+  return `/javascript/${match[1]}`;
+};
+
 const ASSET_PATHS = [
   '/javascript/plurimath.js',
-  '/javascript/parsanol_bg.wasm',
+  hashedAsset('converter-entry-[A-Za-z0-9]+\\.js'),
+  hashedAsset('parsanol_bg-[0-9a-f]+\\.wasm'),
+  '/mathjax/es5/tex-mml-chtml.js',
   '/sitemap-index.xml',
   '/assets/blog/2023-08-15_plurimath_latex_constants.pdf',
   '/rss.xml',

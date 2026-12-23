@@ -233,14 +233,19 @@ const {
   // displayStyle: false sets displaystyle="false" on <math>; the renderer
   // keeps display="block" for parity with the Ruby writer, so the inline
   // preview swaps the display attribute itself.
-  renderMathml: (pm, { module }) =>
-    isInline.value && module?.toMathml
-      ? module.toMathml(pm.data, { displayStyle: false }).replace('display="block"', 'display="inline"')
-      : pm.toMathml(),
+  renderMathml: (tree, converter) =>
+    isInline.value
+      ? converter
+          .renderMathml(tree, { displayStyle: false })
+          .then((mathml) => mathml.replace('display="block"', 'display="inline"'))
+      : converter.renderMathml(tree),
   afterConvert: () => syncUrl(),
   onExample: () => {
     displayIntent.value = false;
     isInline.value = false;
+  },
+  onMathjaxUnavailable: () => {
+    useMathJax.value = false;
   },
 });
 
