@@ -91,7 +91,7 @@ write it out. Format coverage is still in progress: the wheel refuses anything
 it has not ported with a typed `unported_capability` error rather than
 guessing. `plurimath.evaluate(request)` evaluates serialized numeric, quantity,
 and GUM requests. See the
-[plurimath-python README](https://github.com/plurimath/plurimath-python) for
+[plurimath-py README](https://github.com/plurimath/plurimath-py) for
 the request profiles and the qualified format list.
 
 ## Rust
