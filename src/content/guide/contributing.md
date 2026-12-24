@@ -16,7 +16,7 @@ pull request.
 | [plurimath](https://github.com/plurimath/plurimath) | The Ruby gem and reference implementation |
 | [plurimath-ts](https://github.com/plurimath/plurimath-ts) | Native TypeScript implementation; builds the browser converter |
 | [plurimath-rs](https://github.com/plurimath/plurimath-rs) | Rust format facade and numeric evaluation crates |
-| [plurimath-python](https://github.com/plurimath/plurimath-python) | Python bindings to the Rust engines |
+| [plurimath-py](https://github.com/plurimath/plurimath-py) | Python bindings to the Rust engines |
 | [mml](https://github.com/plurimath/mml), [omml](https://github.com/plurimath/omml) | MathML and OMML parsers and builders |
 | [amath](https://github.com/plurimath/amath), [latexmath](https://github.com/plurimath/latexmath), [umath](https://github.com/plurimath/umath) | AsciiMath, LaTeX math, and UnicodeMath parsers |
 | [plurimath-testsuite](https://github.com/plurimath/plurimath-testsuite) | Shared conformance fixtures |
