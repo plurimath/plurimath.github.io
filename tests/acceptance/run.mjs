@@ -635,7 +635,9 @@ async function runNewsmlChecks(baseUrl) {
   const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"\s*\/>/g)].map(
     (m) => m[1]
   );
-  const expectedCanonicals = posts.map((p) => `https://www.plurimath.org/blog/${p.date}-${p.slug}`);
+  const expectedCanonicals = posts.map(
+    (p) => `https://www.plurimath.org/blog/${p.date}-${p.slug}/`
+  );
   const canonicalMismatch =
     canonicals.length !== expectedCanonicals.length ||
     expectedCanonicals.some((c, i) => canonicals[i] !== c);
@@ -654,9 +656,16 @@ async function runNewsmlChecks(baseUrl) {
 
   const tmpOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'newsml-reemit-'));
   try {
+    // Mirror scripts/emit-newsml.mjs: the canonical is the page's final URL,
+    // with the trailing slash Astro's directory pages are served at.
+    const canonicalBase = cfg.base.replace(/\/$/, '');
+    const postsPath = cfg.postsPath ?? 'blog';
     emitNewsml({
-      spoke: { id: cfg.id, name: cfg.name, base: cfg.base },
-      posts,
+      spoke: { id: cfg.id, name: cfg.name, base: cfg.base, guidPrefix: cfg.guidPrefix, postsPath },
+      posts: posts.map((p) => ({
+        ...p,
+        canonical: `${canonicalBase}/${postsPath}/${p.date}-${p.slug}/`,
+      })),
       outDir: tmpOutDir,
       renderBody: (md) => marked.parse(md, { async: false }),
     });
