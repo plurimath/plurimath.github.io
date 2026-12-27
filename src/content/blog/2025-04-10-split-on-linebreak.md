@@ -103,6 +103,11 @@ The actual output includes the symbols and their `<mstyle>` wrappers.
 There is no need to split the LaTeX string and parse each line yourself;
 Plurimath uses the break already present in the parsed formula.
 
+That detail is what keeps the option small. The break it acts on lives in the
+formula object, not in the source text, so the input is not cut into lines and
+re-parsed — and the same option applies to a formula that arrived from any
+reader that records line breaks, not only from the LaTeX reader used here.
+
 The option belongs to the export call. We can therefore keep the same
 formula and choose the output structure to suit the application consuming
 it. Calling `formula.to_mathml` without the option retains the single
@@ -125,6 +130,25 @@ OMML has a
 of its own. The purpose of this option is to offer separate equation
 elements when that is the structure the publishing application needs.
 
+## The same option in TypeScript
+
+The option is not Ruby-only. The TypeScript package mirrors the Ruby keyword
+names in its writer options, so a JavaScript or browser workflow can ask for
+the same structure:
+
+```javascript
+import { parseAsciimath } from "@plurimath/plurimath/asciimath";
+import { toMathml } from "@plurimath/plurimath/mathml";
+
+toMathml(parseAsciimath("x + 1 = 2 \\\\ x = 1"), { splitOnLinebreak: true });
+```
+
+`displayStyle` and `intent` ride along in the same options object, which is
+worth knowing because the three interact: an application that wants one
+equation per step, inline rather than display styling, and intent attributes
+for assistive technology can ask for all three in a single call instead of
+post-processing the markup afterwards.
+
 ## Where splitting helps
 
 There is a boundary between preserving the author's breaks and typesetting
@@ -132,6 +156,13 @@ the calculation. `split_on_linebreak` handles the former: it uses explicit
 breaks in the input. It does not decide where a long expression should
 wrap, or align the equals signs in a derivation. Those remain layout
 decisions for the document or math renderer.
+
+The distinction matters most where a derivation is typeset one step per line
+so that each step can be read on its own — the usual practice in standards and
+textbooks. When the publishing system places equations as individual blocks,
+an internal break marker is the wrong shape no matter how faithfully it was
+carried across: the information survived the conversion, but in a form the
+pipeline cannot use.
 
 For a workflow that already displays internal breaks as intended, the
 default output may be all that is needed. When the application needs each
@@ -142,4 +173,7 @@ The option was introduced in
 [Plurimath 0.7.0](https://github.com/plurimath/plurimath/pull/191)
 and is available on both `to_mathml` and `to_omml`. See the
 [usage guide](/usage/) for installing Plurimath and converting your own
-formulas.
+formulas, the
+[conversion matrix](/guide/conversions/) for how this option combines with the
+others, and the [live demo](/demo/) to try a calculation without installing
+anything.
