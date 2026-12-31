@@ -1,0 +1,146 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+---
+
+<LandingLayout
+  title="Plurimath, MathJax, and KaTeX"
+  description="How a formula converter like Plurimath relates to browser math renderers such as MathJax and KaTeX — complementary layers, not substitutes."
+  canonicalPath="/compare/mathjax-katex/"
+  eyebrow="Compare"
+  audience="Teams building math display on the web"
+  crumbs={[{ label: 'Compare', href: '/compare/' }, { label: 'MathJax & KaTeX' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/demo/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Live demo
+    </a>
+    <a href="/guide/notations/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Notations and formats
+    </a>
+  </div>
+
+  <section aria-labelledby="at-a-glance">
+    <h2 id="at-a-glance" class="text-2xl font-semibold tracking-tight">At a glance</h2>
+    <p class="mt-2 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
+      Based on public documentation as of December 2026 and the SOTA 2027 research in{' '}
+      <a href={roadmap.sota.url} class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue}</a>.
+    </p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">Plurimath, MathJax, and KaTeX compared</caption>
+        <thead class="bg-gray-50 dark:bg-gray-900">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Dimension</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Plurimath</th>
+            <th scope="col" class="px-4 py-3 font-semibold">MathJax / KaTeX</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Role</th>
+            <td class="px-4 py-3 align-top">Converter/compiler: parses notation into one model and writes another notation</td>
+            <td class="px-4 py-3 align-top">Browser display renderers: lay out math typesetting on a page</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Inputs</th>
+            <td class="px-4 py-3 align-top">MathML, OMML, LaTeX math, AsciiMath, UnicodeMath/PMA, HTML, UnitsML, OpenMath/Content MathML</td>
+            <td class="px-4 py-3 align-top">TeX math (MathJax and KaTeX); MathJax also accepts MathML input</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Outputs</th>
+            <td class="px-4 py-3 align-top">MathML, OMML, LaTeX, AsciiMath, UnicodeMath, HTML, OpenMath — the notation you need</td>
+            <td class="px-4 py-3 align-top">Rendered HTML/SVG/CHTML in the browser</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Runtimes</th>
+            <td class="px-4 py-3 align-top">Ruby, TypeScript/JavaScript, Rust, Python, browser/WASM, CLI</td>
+            <td class="px-4 py-3 align-top">Browser JavaScript libraries (MathJax can also run server-side through Node.js)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Units inside formulas</th>
+            <td class="px-4 py-3 align-top">UnitsML inside formulas; publishing-authority number formats</td>
+            <td class="px-4 py-3 align-top">Typesetting/macro packages, not a unit model</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Accessibility</th>
+            <td class="px-4 py-3 align-top">Produces MathML with intent attributes; speech/braille bridge on the roadmap (#838)</td>
+            <td class="px-4 py-3 align-top">MathML output and accessibility extensions are part of the renderer ecosystem</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Standards provenance</th>
+            <td class="px-4 py-3 align-top">Built for Metanorma; publishing authorities; shared conformance fixtures</td>
+            <td class="px-4 py-3 align-top">Web math rendering</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="fit">
+    <h2 id="fit" class="text-2xl font-semibold tracking-tight">How they fit together</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Plurimath is not a renderer and does not compete with MathJax or KaTeX at typesetting.
+        It converts between notations, so it can <strong>target both</strong>: emit LaTeX math for
+        KaTeX or MathJax's TeX input, or emit MathML for MathJax's MathML input. This site
+        renders its live-demo previews with a self-hosted MathJax build — see{' '}
+        <a href="/demo/">Live Demo</a>.
+      </p>
+      <p>
+        If your content already arrives as TeX and only needs to be displayed in a browser, a
+        renderer is enough. If the same equation has to be stored or published as MathML or
+        OMML as well, convert with Plurimath and render the resulting notation with the
+        renderer of your choice.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="renderers-stronger">
+    <h2 id="renderers-stronger" class="text-2xl font-semibold tracking-tight">Where MathJax and KaTeX are stronger</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <ul>
+        <li><strong>On-screen typesetting:</strong> they lay out math in the browser with font metrics, line breaking, and TeX macro handling.</li>
+        <li><strong>TeX completeness:</strong> their input is TeX, including macros and packages; Plurimath reads the math subset of LaTeX.</li>
+        <li><strong>Ecosystem:</strong> both are widely deployed browser libraries with established web integration paths.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources" class="text-2xl font-semibold tracking-tight">Sources</h2>
+    <ul class="mt-4 space-y-1 text-sm">
+      <li><a href="https://www.mathjax.org" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">MathJax</a></li>
+      <li><a href="https://katex.org" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">KaTeX</a></li>
+      <li><a href={roadmap.sota.url} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue} — SOTA 2027 research</a></li>
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Notations and formats</a></li>
+      <li><a href="/demo/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Live Demo</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Plurimath by the numbers</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="try">
+    <h2 id="try" class="text-2xl font-semibold tracking-tight">Try Plurimath</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation for every runtime</a></li>
+      <li><a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">Conversion matrix</a></li>
+      <li><a href="/solutions/developers/" class="text-blue-700 hover:underline dark:text-blue-400">Developers and APIs</a></li>
+      <li><a href="/solutions/accessibility/" class="text-blue-700 hover:underline dark:text-blue-400">Accessibility</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

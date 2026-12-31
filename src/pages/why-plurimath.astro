@@ -1,0 +1,168 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import ProofBand from '../components/ProofBand.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { roadmap, roadmapItems } from '../data/roadmap';
+import { comparePages } from '../data/compare';
+import { loadSiteStats, proofStats } from '../lib/site-stats';
+
+const stats = await loadSiteStats();
+
+const usps = [
+  {
+    id: 'one-model',
+    title: 'One conformance-proven model, six ways to run it',
+    body:
+      'Every implementation parses into the same Formula model and writes from it: the Ruby gem, the native TypeScript package, the Rust crate, the Python wheels, the browser/WASM module, and the command line. The implementations are checked against a shared fixture corpus in plurimath-testsuite rather than against separate hand-written format converters. Python and Rust format coverage is still filling out; the Python wheel refuses unsupported operations with a typed error.',
+    links: [
+      { label: 'Installation for every runtime', href: '/guide/installation/' },
+      { label: 'Developers and APIs', href: '/solutions/developers/' },
+      { label: 'plurimath-testsuite', href: 'https://github.com/plurimath/plurimath-testsuite' },
+    ],
+  },
+  {
+    id: 'notations',
+    title: 'The broadest notation matrix',
+    body:
+      'MathML 3 and 4 (including intent), OMML, LaTeX math, AsciiMath, UnicodeMath/PMA, HTML, UnitsML, and OpenMath 2/3 with Content MathML — ten notations across nine readers and seven writers, through one model. A new notation only needs a reader and a writer against the model; the conversion matrix comes for free.',
+    links: [
+      { label: 'Notations and formats', href: '/guide/notations/' },
+      { label: 'Conversion matrix', href: '/guide/conversions/' },
+      { label: 'Function reference', href: '/functions/' },
+    ],
+  },
+  {
+    id: 'provenance',
+    title: 'Standards-publishing provenance',
+    body:
+      'Plurimath was created for Metanorma, the open source standards publication suite. Its number formatter ships publishing authorities (metanorma, iso-80000-1, iso-2533, itu, si-brochure, plain), its units work sits in the UnitsML ecosystem developed at NIST and standardized at CalConnect since 2020, and its readers and writers raise structured parse and render errors instead of emitting invalid output.',
+    links: [
+      { label: 'Publishing and standards bodies', href: '/solutions/publishing-standards/' },
+      { label: 'Number formats', href: '/guide/number-formats/' },
+      { label: 'Specifications', href: '/specs/' },
+    ],
+  },
+  {
+    id: 'units',
+    title: 'Semantic units inside math',
+    body:
+      'Plurimath parses UnitsML expressions inside formulas and keeps the units when converting to other notations, and formats numbers to SI Brochure and ISO publishing authorities. Finishing SI Brochure composition rules, UnitsML 2.0 alignment, and UCUM interoperability are open roadmap items.',
+    links: [
+      { label: 'Scientific units and quantities', href: '/solutions/units-quantities/' },
+      { label: 'UnitsML support in Plurimath (blog)', href: '/blog/2024-04-08-unitsml/' },
+      { label: 'UnitsML vs UCUM', href: '/compare/unitsml-ucum/' },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'A deterministic compiler for host-side math',
+    body:
+      'For AI and agent pipelines, Plurimath offers the shipped half of host compilation: strict parse into one canonical model, typed error codes, and deterministic writers for the target notation. A dedicated validate/normalize/compile contract with offset, category, and cause diagnostics is planned, not yet shipped.',
+    links: [
+      { label: 'AI and LLM pipelines', href: '/solutions/ai-pipelines/' },
+      { label: `Roadmap: LLM contract (#${roadmap.llm.issue})`, href: roadmap.llm.url },
+      { label: 'SOTA 2027 research', href: roadmap.sota.url },
+    ],
+  },
+];
+---
+
+<LandingLayout
+  title="Why Plurimath"
+  description="One formula model across notations and runtimes, with standards-publishing provenance, semantic units inside math, and deterministic output."
+  canonicalPath="/why-plurimath/"
+  eyebrow="Why Plurimath"
+  audience="Teams evaluating math conversion and standards tooling"
+  crumbs={[{ label: 'Why Plurimath' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/quickstart/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Get started
+    </a>
+    <a href="/compare/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Compare with other tools
+    </a>
+  </div>
+
+  <section aria-labelledby="usps">
+    <h2 id="usps" class="text-2xl font-semibold tracking-tight">What sets Plurimath apart</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      {usps.map((usp) => (
+        <article id={usp.id} class="scroll-mt-20 rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+          <h3 class="text-lg font-semibold">{usp.title}</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">{usp.body}</p>
+          <ul class="mt-4 space-y-1 text-sm">
+            {usp.links.map((link) => (
+              <li>
+                {link.href.startsWith('http') ? (
+                  <a href={link.href} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">{link.label}</a>
+                ) : (
+                  <a href={link.href} class="text-blue-700 hover:underline dark:text-blue-400">{link.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <div class="mt-4">
+      <ProofBand
+        stats={proofStats(stats)}
+        heading="Repository counts"
+        note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+      />
+      <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+        Shared conformance fixtures:{' '}
+        <a href="https://github.com/plurimath/plurimath-testsuite" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath-testsuite</a>
+        &middot;{' '}
+        <a href={roadmap.performance.url} class="text-blue-700 hover:underline dark:text-blue-400">Roadmap: public conformance proof (#{roadmap.performance.issue})</a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="not-sota">
+    <h2 id="not-sota" class="text-2xl font-semibold tracking-tight">Where we are not yet SOTA</h2>
+    <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-300">
+      The SOTA 2027 research in{' '}
+      <a href={roadmap.sota.url} class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue}</a>{' '}
+      names the gaps. Each is tracked as an open issue:
+    </p>
+    <ul class="mt-6 space-y-3">
+      {roadmapItems.map((item) => (
+        <li class="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+          <a href={item.url} rel="noopener" class="font-semibold text-blue-700 hover:underline dark:text-blue-400">
+            #{item.issue} — {item.title}
+          </a>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{item.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="compare">
+    <h2 id="compare" class="text-2xl font-semibold tracking-tight">Compare with adjacent tools</h2>
+    <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-300">
+      Dated, sourced comparisons of where Plurimath overlaps with — and differs from — other
+      math conversion, rendering, accessibility, and units tools.
+    </p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {comparePages.map((page) => (
+        <a
+          href={page.href}
+          class="group rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <h3 class="font-semibold group-hover:text-blue-700 dark:group-hover:text-blue-400">
+            {page.subject}
+          </h3>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{page.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

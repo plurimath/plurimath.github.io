@@ -1,0 +1,37 @@
+---
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'Install Plurimath and convert a formula today',
+  text = 'One formula model across Ruby, TypeScript, Rust, Python, the browser, and the command line.',
+} = Astro.props;
+---
+
+<section class="rounded-2xl border border-blue-200 bg-blue-50/60 p-8 text-center dark:border-blue-900 dark:bg-blue-950/40">
+  <h2 class="text-2xl font-semibold tracking-tight">{heading}</h2>
+  <p class="mx-auto mt-2 max-w-2xl text-gray-600 dark:text-gray-300">{text}</p>
+  <div class="mt-6 flex flex-wrap justify-center gap-3">
+    <a
+      href="/guide/quickstart/"
+      class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800"
+    >
+      Get started
+    </a>
+    <a
+      href="/demo/"
+      class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400"
+    >
+      Try the live demo
+    </a>
+    <a
+      href="https://github.com/plurimath/plurimath/issues"
+      rel="noopener"
+      class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400"
+    >
+      Talk to us
+    </a>
+  </div>
+</section>

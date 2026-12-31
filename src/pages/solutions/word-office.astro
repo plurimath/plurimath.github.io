@@ -1,0 +1,177 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+import { CORE_NOTATIONS } from '../../lib/notations';
+
+const stats = await loadSiteStats();
+
+const quickstartTabs = [
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+mathml = '<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math>'
+formula = Plurimath::Math.parse(mathml, :mathml)
+puts formula.to_omml
+
+formula = Plurimath::Math.parse("x^2", :unicode)
+puts formula.to_mathml`,
+  },
+  {
+    label: 'TypeScript',
+    code: `import Plurimath from "@plurimath/plurimath";
+
+const formula = new Plurimath("x^2", "unicode");
+console.log(formula.toOmml());`,
+  },
+  {
+    label: 'CLI',
+    code: `plurimath convert --from mathml --to omml formula.mml
+plurimath convert --from omml --to asciimath formula.omml`,
+  },
+];
+
+const demoLinks = [
+  { label: 'MathML → OMML', href: `/demo/?from=mathml&to=omml&formula=${encodeURIComponent('<msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup>')}` },
+  { label: 'OMML → MathML', href: `/demo/?from=omml&to=mathml&formula=${encodeURIComponent('<m:oMath><m:sSup><m:e><m:r><m:t>x</m:t></m:r></m:e><m:sup><m:r><m:t>2</m:t></m:r></m:sup></m:sSup></m:oMath>')}` },
+];
+---
+
+<LandingLayout
+  title="Word and Office documents"
+  description="Convert between MathML and OMML so equations move between the web, standards source, and Microsoft Word documents."
+  canonicalPath="/solutions/word-office/"
+  eyebrow="Solutions"
+  audience="Word and Office document workflows"
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: 'Word and Office documents' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/quickstart/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Quick start
+    </a>
+    <a href="/demo/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Live demo
+    </a>
+  </div>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem" class="text-2xl font-semibold tracking-tight">The job</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Word stores equations in Office Math Markup Language (OMML), not MathML. Content
+        authored for the web or for standards often lives in MathML, LaTeX math, AsciiMath, or
+        UnicodeMath — Word's linear notation. Moving the same equation between authoring source,
+        web output, and Word documents is a conversion problem.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="provides">
+    <h2 id="provides" class="text-2xl font-semibold tracking-tight">What Plurimath provides</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">OMML read and write</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Parse OMML into the common formula model and write OMML from any supported input, or
+          convert OMML out to MathML, LaTeX, AsciiMath, UnicodeMath, and HTML. See the{' '}
+          <a href="/guide/notations/#omml" class="text-blue-700 hover:underline dark:text-blue-400">notation guide</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Every function has an OMML example</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Each of the {stats.functions} documented functions has a page with its conversion
+          examples in {CORE_NOTATIONS.length} core notations, OMML included. Browse the{' '}
+          <a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">function reference</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Display style and line breaks</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <code>display_style:</code> switches MathML and OMML between display and inline style,
+          and <code>split_on_linebreak: true</code> splits MathML and OMML output at each line
+          break so a multi-line calculation becomes one equation per line.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Word's linear notation included</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          UnicodeMath — the linear notation specified by Unicode Technical Note 28 and used by
+          Word's equation editor — is a first-class input and output notation alongside OMML.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart" class="text-2xl font-semibold tracking-tight">Quick start</h2>
+    <div class="mt-6 max-w-3xl">
+      <CodeTabs id="word-quickstart" label="Word and OMML quick start" tabs={quickstartTabs} />
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      Try it in the live demo:{' '}
+      {demoLinks.map((link, index) => (
+        <>
+          {index > 0 && ' · '}
+          <a href={link.href} class="text-blue-700 hover:underline dark:text-blue-400">{link.label}</a>
+        </>
+      ))}
+    </p>
+  </section>
+
+  <section aria-labelledby="caveats">
+    <h2 id="caveats" class="text-2xl font-semibold tracking-tight">Round-trip caveats</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Conversion is semantic: a formula converted to another notation and back is not
+        guaranteed to reproduce the input byte for byte. An expression a reader cannot parse,
+        or a writer cannot represent, raises an error rather than producing invalid output.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="roadmap">
+    <h2 id="roadmap" class="text-2xl font-semibold tracking-tight">Roadmap</h2>
+    <div class="callout not-prose">
+      <p>
+        <strong>Roadmap.</strong> Per-symbol spacing, namespaces, a Word round-trip corpus, and
+        OMML writer speed are tracked in{' '}
+        <a href={roadmap.omml.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath#{roadmap.omml.issue}
+        </a>.
+        MathML Core-safe output and browser/Word qualification for legacy MathML constructs are
+        tracked in{' '}
+        <a href={roadmap.mathml.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          #{roadmap.mathml.issue}
+        </a>. These are open work, not shipped features.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="related">
+    <h2 id="related" class="text-2xl font-semibold tracking-tight">Related documentation</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Notations and formats: OMML</a></li>
+      <li><a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">Conversion matrix and options</a></li>
+      <li><a href="/blog/2025-04-10-split-on-linebreak/" class="text-blue-700 hover:underline dark:text-blue-400">Blog: Preserving line breaks across math formats</a></li>
+      <li><a href="/blog/2024-04-04-unicodemath/" class="text-blue-700 hover:underline dark:text-blue-400">Blog: UnicodeMath support in Plurimath</a></li>
+      <li><a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">Function reference</a></li>
+      <li><a href="/compare/texmath/" class="text-blue-700 hover:underline dark:text-blue-400">Compare: texmath (Pandoc)</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

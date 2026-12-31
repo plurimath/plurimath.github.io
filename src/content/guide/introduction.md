@@ -78,3 +78,8 @@ install commands for each runtime.
 - [Installation](/guide/installation/)
 - [Quick start](/guide/quickstart/)
 - [Using Plurimath (Ruby, JavaScript, Python, Rust)](/usage/)
+
+## Related use cases
+
+- [Why Plurimath](/why-plurimath/) — the case for one model across notations and runtimes
+- [Solutions](/solutions/) — entry points by audience and use case

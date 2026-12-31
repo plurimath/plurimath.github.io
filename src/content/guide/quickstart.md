@@ -120,3 +120,8 @@ The TypeScript package exports `evaluate(formula, bindings)` and
 - [Number formats](/guide/number-formats/)
 - [Function reference](/functions/)
 - [Try the live demo](/demo/)
+
+## Related use cases
+
+- [Developers and APIs](/solutions/developers/) — runtime selection and install commands
+- [AI and LLM pipelines](/solutions/ai-pipelines/) — host-side deterministic conversion
