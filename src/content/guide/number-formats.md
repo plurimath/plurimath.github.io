@@ -250,3 +250,8 @@ request; see the [plurimath-facade README](https://github.com/plurimath/plurimat
 - [API usage](/usage/)
 - [Number formatting support in Plurimath](/blog/2024-07-09-number-formatter/)
 - [Number formatting now supported in formulas](/blog/2024-09-16-formula-number-formatting/)
+
+## Related use cases
+
+- [Publishing and standards bodies](/solutions/publishing-standards/) — number authorities for standards output
+- [Scientific units and quantities](/solutions/units-quantities/) — SI Brochure formatting and UnitsML

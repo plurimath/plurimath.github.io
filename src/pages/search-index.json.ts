@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { docsNav } from '../lib/docs-nav';
 import { CORE_NOTATION_COUNT_WORD } from '../lib/notations';
+import { solutionPages, solutionsHub } from '../data/solutions';
+import { comparePages, compareHub } from '../data/compare';
 
 /**
  * Client-side search payload for the header command palette
@@ -16,7 +18,7 @@ interface SearchEntry {
   keywords: string;
 }
 
-const PAGES: SearchEntry[] = [
+const CORE_PAGES: SearchEntry[] = [
   {
     title: 'Home',
     url: '/',
@@ -95,7 +97,47 @@ const PAGES: SearchEntry[] = [
     description: 'The mark, wordmark, palette, and typography of the Plurimath identity.',
     keywords: 'brand logo design colors',
   },
+  {
+    title: 'Why Plurimath',
+    url: '/why-plurimath/',
+    kind: 'Page',
+    description:
+      'What sets Plurimath apart: one model across runtimes, notation breadth, standards provenance, units inside math, and the roadmap to SOTA.',
+    keywords: 'why plurimath usp positioning roadmap sota compare',
+  },
+  {
+    title: solutionsHub.title,
+    url: solutionsHub.href,
+    kind: 'Page',
+    description: solutionsHub.description,
+    keywords:
+      'solutions use cases audiences publishing standards developers ai word office accessibility units quantities',
+  },
+  ...solutionPages.map((page): SearchEntry => ({
+    title: page.title,
+    url: page.href,
+    kind: 'Page',
+    description: page.description,
+    keywords: `solutions use case ${page.keywords}`,
+  })),
+  {
+    title: compareHub.title,
+    url: compareHub.href,
+    kind: 'Page',
+    description: compareHub.description,
+    keywords:
+      'compare comparison alternatives texmath pandoc mathjax katex mathcat mathema unitsml ucum',
+  },
+  ...comparePages.map((page): SearchEntry => ({
+    title: page.title,
+    url: page.href,
+    kind: 'Page',
+    description: page.description,
+    keywords: `compare comparison ${page.keywords}`,
+  })),
 ];
+
+const PAGES: SearchEntry[] = [...CORE_PAGES];
 
 export const GET: APIRoute = async () => {
   const [functions, guides, posts] = await Promise.all([

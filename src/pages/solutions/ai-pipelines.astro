@@ -1,0 +1,177 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+
+const quickstartTabs = [
+  {
+    label: 'TypeScript',
+    code: `import Plurimath from "@plurimath/plurimath";
+
+// Parse on the host into the canonical model, then compile to the target.
+const formula = new Plurimath("\\\\frac{a}{b}", "latex");
+const mathml = formula.toMathml();
+const omml = formula.toOmml();`,
+  },
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+formula = Plurimath::Math.parse("sum_(i=1)^n i^3", :asciimath)
+mathml = formula.to_mathml
+omml = formula.to_omml`,
+  },
+  {
+    label: 'CLI',
+    code: `plurimath convert --from latex --to mathml formula.tex`,
+  },
+];
+
+const demoLink = `/demo/?from=latex&to=mathml&formula=${encodeURIComponent('\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}')}`;
+---
+
+<LandingLayout
+  title="AI and LLM pipelines"
+  description="Host-compiled, deterministic math for LLM and agent workflows: strict parse into one canonical model, typed errors, and stable target notation."
+  canonicalPath="/solutions/ai-pipelines/"
+  eyebrow="Solutions"
+  audience="AI and LLM pipeline builders"
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: 'AI and LLM pipelines' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/quickstart/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Quick start
+    </a>
+    <a href="/usage/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      API usage
+    </a>
+  </div>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem" class="text-2xl font-semibold tracking-tight">The job</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Asking a language model to emit mathematical markup directly is error-prone and
+        token-heavy. A more reliable pattern is to keep the model in the notation it writes
+        best — LaTeX or AsciiMath — and compile to the target markup deterministically on the
+        host, with validation and typed errors at the boundary.
+      </p>
+      <p>
+        Plurimath parses a formula once into a canonical model and writes it out in the target
+        notation. The same model is available in Ruby, TypeScript, Rust, Python, the browser,
+        and the command line.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ships">
+    <h2 id="ships" class="text-2xl font-semibold tracking-tight">What ships today</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Strict parse → model → target</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Nine readers and seven writers through one <code>Formula</code> model. Unreadable input
+          raises a parse error and an unrepresentable formula raises a render error rather than
+          emitting invalid output.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Typed, stable errors</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          In TypeScript every error extends <code>PlurimathError</code> and carries a stable{' '}
+          <code>code</code> — <code>PARSE_ERROR</code>, <code>RENDER_ERROR</code>,{' '}
+          <code>UnsupportedFormatError</code>, <code>InvalidTypeError</code>, and{' '}
+          <code>UnsupportedFeatureError</code>. Branch on the code, not on exception identity.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Host-side runtimes</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Run the compiler where your pipeline runs: the Ruby gem, the native TypeScript
+          package, the Rust crate, Python wheels, browser/WASM, or the CLI. See{' '}
+          <a href="/solutions/developers/" class="text-blue-700 hover:underline dark:text-blue-400">Developers and APIs</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Compact inputs, multiple targets</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Accept compact LaTeX math, AsciiMath, or UnicodeMath and emit MathML, OMML, LaTeX,
+          AsciiMath, UnicodeMath, HTML, or OpenMath. The notation matrix is in{' '}
+          <a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">Conversions</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence" class="text-2xl font-semibold tracking-tight">The evidence behind host compilation</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        The SOTA 2027 research in{' '}
+        <a href={roadmap.sota.url}>plurimath/plurimath#{roadmap.sota.issue}</a> cites
+        PaperGlass (arXiv:2612.48894, December 2026): host-compiled LaTeX via Pandoc cut output
+        tokens by 61–66% and roughly halved latency compared with direct MathML emission, with
+        notation-match parity. The design lesson is to separate structure decisions from markup
+        emission and compile deterministically on the host.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="roadmap">
+    <h2 id="roadmap" class="text-2xl font-semibold tracking-tight">Roadmap: the LLM/agent contract</h2>
+    <div class="callout not-prose">
+      <p>
+        <strong>Roadmap.</strong> A dedicated deterministic validate/normalize/compile API with
+        structured diagnostics — offsets, category, and cause — and token-efficient inputs is
+        tracked in{' '}
+        <a href={roadmap.llm.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath#{roadmap.llm.issue}
+        </a>.
+        Performance, no-panic safety, and distribution are tracked in{' '}
+        <a href={roadmap.performance.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          #{roadmap.performance.issue}
+        </a>. These are open work, not shipped features.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart" class="text-2xl font-semibold tracking-tight">Quick start</h2>
+    <div class="mt-6 max-w-3xl">
+      <CodeTabs id="ai-quickstart" label="AI pipeline quick start" tabs={quickstartTabs} />
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      Try the <a href={demoLink} class="text-blue-700 hover:underline dark:text-blue-400">LaTeX → MathML conversion in the live demo</a>.
+      The CLI ships with both the Ruby gem and the npm package; see the{' '}
+      <a href="/guide/cli/" class="text-blue-700 hover:underline dark:text-blue-400">Command line guide</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="related">
+    <h2 id="related" class="text-2xl font-semibold tracking-tight">Related documentation</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">API usage: Ruby, JavaScript, Python, and Rust</a></li>
+      <li><a href="/guide/quickstart/" class="text-blue-700 hover:underline dark:text-blue-400">Quick start</a></li>
+      <li><a href="/guide/conversions/#errors" class="text-blue-700 hover:underline dark:text-blue-400">Conversion matrix: errors</a></li>
+      <li><a href="/guide/ractor-safety/" class="text-blue-700 hover:underline dark:text-blue-400">Ractor and thread safety</a></li>
+      <li><a href="/why-plurimath/" class="text-blue-700 hover:underline dark:text-blue-400">Why Plurimath</a></li>
+      <li><a href="/compare/mathema/" class="text-blue-700 hover:underline dark:text-blue-400">Compare: mathema</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

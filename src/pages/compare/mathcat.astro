@@ -1,0 +1,142 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+---
+
+<LandingLayout
+  title="Plurimath and MathCAT"
+  description="MathCAT turns MathML into speech and braille; Plurimath produces the MathML. Where the two meet and what the accessibility roadmap adds."
+  canonicalPath="/compare/mathcat/"
+  eyebrow="Compare"
+  audience="Accessibility and assistive-technology teams"
+  crumbs={[{ label: 'Compare', href: '/compare/' }, { label: 'MathCAT' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/solutions/accessibility/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Accessibility solution
+    </a>
+    <a href="/blog/2024-09-18-intent-support/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      MathML intent
+    </a>
+  </div>
+
+  <section aria-labelledby="at-a-glance">
+    <h2 id="at-a-glance" class="text-2xl font-semibold tracking-tight">At a glance</h2>
+    <p class="mt-2 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
+      Based on public documentation as of December 2026 and the SOTA 2027 research in{' '}
+      <a href={roadmap.sota.url} class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue}</a>.
+    </p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">Plurimath and MathCAT compared</caption>
+        <thead class="bg-gray-50 dark:bg-gray-900">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Dimension</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Plurimath</th>
+            <th scope="col" class="px-4 py-3 font-semibold">MathCAT</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Role</th>
+            <td class="px-4 py-3 align-top">Converts formulas between notations and produces MathML</td>
+            <td class="px-4 py-3 align-top">Produces speech and braille from MathML</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Inputs</th>
+            <td class="px-4 py-3 align-top">MathML, OMML, LaTeX, AsciiMath, UnicodeMath/PMA, HTML, UnitsML, OpenMath/Content MathML</td>
+            <td class="px-4 py-3 align-top">MathML (including intent)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Outputs</th>
+            <td class="px-4 py-3 align-top">Any supported notation, including MathML 3/4 with intent attributes</td>
+            <td class="px-4 py-3 align-top">Spoken math and braille (ClearSpeak, Nemeth, UEB as covered by the SOTA research)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Speech and braille</th>
+            <td class="px-4 py-3 align-top">Not shipped — planned in the accessibility roadmap (#838)</td>
+            <td class="px-4 py-3 align-top">Core function</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">MathML intent</th>
+            <td class="px-4 py-3 align-top">Supports MathML intent output via <code>to_mathml(intent: true)</code> and UnicodeMath intent input</td>
+            <td class="px-4 py-3 align-top">Consumes MathML; the intent bridge is part of the roadmap (#838)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Runtimes</th>
+            <td class="px-4 py-3 align-top">Ruby, TypeScript/JavaScript, Rust, Python, browser/WASM, CLI</td>
+            <td class="px-4 py-3 align-top">Assistive-technology library</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">WCAG conformance</th>
+            <td class="px-4 py-3 align-top">No conformance claim; WCAG 2.2 AA path tracked in roadmap (#838)</td>
+            <td class="px-4 py-3 align-top">One component of an accessible delivery pipeline</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="fit">
+    <h2 id="fit" class="text-2xl font-semibold tracking-tight">How they fit together</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        They are adjacent layers of one pipeline: convert the authored notation with Plurimath
+        to MathML carrying intent attributes, then hand that MathML to MathCAT for speech and
+        braille. Plurimath does not generate spoken math or braille today, and the planned
+        bridge — MathML intent, MathCAT speech/braille, and a WCAG 2.2 AA path — is tracked
+        in{' '}
+        <a href={roadmap.accessibility.url}>plurimath/plurimath#{roadmap.accessibility.issue}</a>.
+        MathML Core-safe output and MathML 4 qualification are tracked in{' '}
+        <a href={roadmap.mathml.url}>#{roadmap.mathml.issue}</a>.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="mathcat-stronger">
+    <h2 id="mathcat-stronger" class="text-2xl font-semibold tracking-tight">Where MathCAT is stronger</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <ul>
+        <li><strong>Speech and braille:</strong> MathCAT's entire purpose is turning MathML semantics into spoken and braille output.</li>
+        <li><strong>Assistive-technology integration:</strong> it is built to plug into screen readers and braille displays.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources" class="text-2xl font-semibold tracking-tight">Sources</h2>
+    <ul class="mt-4 space-y-1 text-sm">
+      <li><a href="https://github.com/daisy/MathCAT" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">daisy/MathCAT on GitHub</a></li>
+      <li><a href={roadmap.accessibility.url} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.accessibility.issue} — accessibility pipeline roadmap</a></li>
+      <li><a href={roadmap.sota.url} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue} — SOTA 2027 research</a></li>
+      <li><a href="/blog/2024-09-18-intent-support/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: MathML intent support</a></li>
+      <li><a href="/solutions/accessibility/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Accessibility solution</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Plurimath by the numbers</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="try">
+    <h2 id="try" class="text-2xl font-semibold tracking-tight">Try Plurimath</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/solutions/accessibility/" class="text-blue-700 hover:underline dark:text-blue-400">Accessibility solution</a></li>
+      <li><a href="/guide/conversions/#mathml-intent" class="text-blue-700 hover:underline dark:text-blue-400">MathML intent options</a></li>
+      <li><a href="/demo/?from=unicodemath&to=mathml&intent=1" class="text-blue-700 hover:underline dark:text-blue-400">Live demo: intent toggle</a></li>
+      <li><a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation for every runtime</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

@@ -1,0 +1,182 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+
+const quickstartTabs = [
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+formula = Plurimath::Math.parse('9.8 "unitsml(m*s^-2)"', :asciimath)
+puts formula.to_latex
+
+formula = Plurimath::Math.parse("kg*m*s^-2", :unitsml)
+puts formula.to_mathml`,
+  },
+  {
+    label: 'TypeScript',
+    code: `import Plurimath from "@plurimath/plurimath";
+
+const formula = new Plurimath("kg*m*s^-2", "unitsml");
+console.log(formula.toMathml());`,
+  },
+  {
+    label: 'CLI',
+    code: `plurimath convert --from unitsml --to mathml unit.txt`,
+  },
+];
+
+const demoLinks = [
+  { label: 'Inline units (AsciiMath)', href: `/demo/?from=asciimath&to=mathml&formula=${encodeURIComponent('9.8 "unitsml(m*s^-2)"')}` },
+  { label: 'UnitsML unit → MathML', href: `/demo/?from=unitsml&to=mathml&formula=${encodeURIComponent('kg*m*s^-2')}` },
+];
+---
+
+<LandingLayout
+  title="Scientific units and quantities"
+  description="UnitsML inside formulas: parse units with the math, keep them through conversion, and format numbers to SI Brochure and publishing-authority conventions."
+  canonicalPath="/solutions/units-quantities/"
+  eyebrow="Solutions"
+  audience="Scientific and metrology content teams"
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: 'Scientific units and quantities' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/number-formats/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Number formats
+    </a>
+    <a href="/compare/unitsml-ucum/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      UnitsML vs UCUM
+    </a>
+  </div>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem" class="text-2xl font-semibold tracking-tight">The job</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Scientific formulas carry units, and units are semantics: prefixes, exponents, and
+        composition rules matter, and conventions such as the SI Brochure govern how values and
+        units are written. Encoding units as plain text inside a formula loses that meaning, and
+        converting the formula to another notation can lose it altogether.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="provides">
+    <h2 id="provides" class="text-2xl font-semibold tracking-tight">What Plurimath provides</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">UnitsML inside formulas</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Plurimath parses UnitsML expressions and keeps them when converting to the other
+          notations. Standalone UnitsML is an input-only notation; the live demo accepts it and
+          ships examples for inline units and a standalone UnitsML unit.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Publishing-authority number formats</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Format numbers in formulas and standalone values by locale, grouping, precision,
+          notation, and authority — including the <code>si-brochure</code>,{' '}
+          <code>iso-80000-1</code>, <code>iso-2533</code>, <code>itu</code>, and{' '}
+          <code>metanorma</code> authorities.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Numeric, quantity, and uncertainty evaluation</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          The Ruby and TypeScript packages expose numeric evaluation (<code>evaluate</code>),
+          and the Python wheel's <code>plurimath.evaluate(request)</code> evaluates serialized
+          numeric, quantity, and GUM requests. See{' '}
+          <a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">API usage</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Units survive conversion</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Because conversion goes through one formula model, a formula with units is written to
+          MathML, OMML, LaTeX, AsciiMath, UnicodeMath, or HTML without dropping the unit. See{' '}
+          <a href="/guide/notations/#unitsml" class="text-blue-700 hover:underline dark:text-blue-400">UnitsML</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence" class="text-2xl font-semibold tracking-tight">Context and evidence</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        <a href="https://www.unitsml.org">UnitsML</a> was developed at NIST and is standardized
+        at <a href="https://www.calconnect.org">CalConnect</a> since 2020; UnitsML incorporates
+        UnitsDB for unit definitions and relationships. UCUM is the compact code system
+        dominant in healthcare systems. The SOTA 2027 research in{' '}
+        <a href={roadmap.sota.url}>plurimath/plurimath#{roadmap.sota.issue}</a> tracks UnitsML
+        2.0 and the ISQ-SMART measured-quantity model, and the need to prove UCUM
+        interoperability rather than only claim superset coverage.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart" class="text-2xl font-semibold tracking-tight">Quick start</h2>
+    <div class="mt-6 max-w-3xl">
+      <CodeTabs id="units-quickstart" label="Units quick start" tabs={quickstartTabs} />
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      Try it in the live demo:{' '}
+      {demoLinks.map((link, index) => (
+        <>
+          {index > 0 && ' · '}
+          <a href={link.href} class="text-blue-700 hover:underline dark:text-blue-400">{link.label}</a>
+        </>
+      ))}
+      . Background: <a href="/blog/2024-04-08-unitsml/" class="text-blue-700 hover:underline dark:text-blue-400">UnitsML support in Plurimath</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="roadmap">
+    <h2 id="roadmap" class="text-2xl font-semibold tracking-tight">Roadmap</h2>
+    <div class="callout not-prose">
+      <p>
+        <strong>Roadmap.</strong> Finishing SI Brochure value/unit composition rules is tracked
+        in{' '}
+        <a href={roadmap.siBrochure.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath#{roadmap.siBrochure.issue}
+        </a>.
+        UnitsML 2.0/ISQ-SMART alignment and UCUM interoperability with dual naming are tracked
+        in{' '}
+        <a href={roadmap.units.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          #{roadmap.units.issue}
+        </a>. These are open work, not shipped features.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="related">
+    <h2 id="related" class="text-2xl font-semibold tracking-tight">Related documentation</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/blog/2024-04-08-unitsml/" class="text-blue-700 hover:underline dark:text-blue-400">Blog: UnitsML support in Plurimath</a></li>
+      <li><a href="/guide/number-formats/" class="text-blue-700 hover:underline dark:text-blue-400">Number formats and authorities</a></li>
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Notations and formats: UnitsML</a></li>
+      <li><a href="/compare/unitsml-ucum/" class="text-blue-700 hover:underline dark:text-blue-400">Compare: UnitsML and UCUM</a></li>
+      <li><a href="/solutions/publishing-standards/" class="text-blue-700 hover:underline dark:text-blue-400">Publishing and standards bodies</a></li>
+      <li><a href="/demo/" class="text-blue-700 hover:underline dark:text-blue-400">Live demo</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

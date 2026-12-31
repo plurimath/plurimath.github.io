@@ -77,3 +77,8 @@ else such as an unreadable file or a parse error.
 
 - [API usage](/usage/) — the Ruby and JavaScript libraries
 - [Conversion matrix](/guide/conversions/) — what can convert to what
+
+## Related use cases
+
+- [Developers and APIs](/solutions/developers/) — runtimes and install guides
+- [AI and LLM pipelines](/solutions/ai-pipelines/) — host-side deterministic conversion

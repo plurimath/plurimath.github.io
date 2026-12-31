@@ -86,6 +86,62 @@ const CORE_ROUTES = [
     markers: ['About Plurimath', 'plurimath-ts'],
   },
   {
+    path: '/solutions/',
+    markers: ['Solutions', 'Solutions by audience', 'Publishing and standards bodies'],
+  },
+  {
+    path: '/solutions/publishing-standards/',
+    markers: ['Publishing and standards bodies', 'Publishing-authority number formats'],
+  },
+  {
+    path: '/solutions/developers/',
+    markers: ['Developers and APIs', 'Runtimes and install'],
+  },
+  {
+    path: '/solutions/ai-pipelines/',
+    markers: ['AI and LLM pipelines', 'Roadmap: the LLM/agent contract'],
+  },
+  {
+    path: '/solutions/word-office/',
+    markers: ['Word and Office documents', 'OMML read and write'],
+  },
+  {
+    path: '/solutions/accessibility/',
+    markers: ['Accessibility', 'What is not shipped yet'],
+  },
+  {
+    path: '/solutions/units-quantities/',
+    markers: ['Scientific units and quantities', 'UnitsML inside formulas'],
+  },
+  {
+    path: '/why-plurimath/',
+    markers: ['Why Plurimath', 'Where we are not yet SOTA'],
+  },
+  {
+    path: '/compare/',
+    markers: ['Compare Plurimath', 'How to read these comparisons'],
+  },
+  {
+    path: '/compare/texmath/',
+    markers: ['Plurimath and texmath (Pandoc)', 'At a glance'],
+  },
+  {
+    path: '/compare/mathjax-katex/',
+    markers: ['Plurimath, MathJax, and KaTeX', 'How they fit together'],
+  },
+  {
+    path: '/compare/mathcat/',
+    markers: ['Plurimath and MathCAT', 'How they fit together'],
+  },
+  {
+    path: '/compare/mathema/',
+    markers: ['Plurimath and mathema', 'Where mathema is stronger'],
+  },
+  {
+    path: '/compare/unitsml-ucum/',
+    markers: ['UnitsML and UCUM for formulas', 'How to read the comparison'],
+  },
+  {
     path: '/functions/',
     markers: ['Plurimath supported functions', 'Unary', 'Binary', 'Ternary'],
   },
@@ -730,7 +786,12 @@ async function runSymbolsPerformanceCheck(baseUrl) {
     const html = await res.text();
     const bytes = Buffer.byteLength(html, 'utf8');
     const rowCount = (html.match(/<tr[^>]*data-symbol-row/g) || []).length;
-    const hasMathjax = /mathjax/i.test(html);
+    // Detect a MathJax script/stylesheet load rather than any mention of the
+    // name: navigation links (for example the MathJax/KaTeX comparison) are
+    // expected to mention MathJax without loading the library.
+    const hasMathjax =
+      /<(?:script|link)\b[^>]*(?:src|href)\s*=\s*["'][^"']*mathjax/i.test(html) ||
+      /\/mathjax\/(?:es5|tex)/i.test(html);
 
     if (bytes < 200 * 1024) {
       recordPass('symbols: HTML weight', `${bytes} bytes (previously 862750)`);
@@ -828,6 +889,36 @@ async function runFunctionSymbolChecks(baseUrl) {
     }
   } catch (err) {
     recordFail('search: index payload', err.message);
+  }
+
+  try {
+    const res = await fetch(`${baseUrl}/search-index.json`);
+    const data = await res.json();
+    const expectedUrls = [
+      '/solutions/',
+      '/solutions/publishing-standards/',
+      '/solutions/developers/',
+      '/solutions/ai-pipelines/',
+      '/solutions/word-office/',
+      '/solutions/accessibility/',
+      '/solutions/units-quantities/',
+      '/why-plurimath/',
+      '/compare/',
+      '/compare/texmath/',
+      '/compare/mathjax-katex/',
+      '/compare/mathcat/',
+      '/compare/mathema/',
+      '/compare/unitsml-ucum/',
+    ];
+    const urls = new Set(Array.isArray(data) ? data.map((entry) => entry.url) : []);
+    const missing = expectedUrls.filter((url) => !urls.has(url));
+    if (res.status === 200 && Array.isArray(data) && missing.length === 0) {
+      recordPass('search: solutions and compare pages', `${expectedUrls.length} new page entries indexed`);
+    } else {
+      recordFail('search: solutions and compare pages', `missing: ${missing.join(', ')}`);
+    }
+  } catch (err) {
+    recordFail('search: solutions and compare pages', err.message);
   }
 }
 

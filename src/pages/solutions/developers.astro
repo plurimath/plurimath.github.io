@@ -1,0 +1,173 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import { roadmap } from '../../data/roadmap';
+import { runtimes } from '../../data/runtimes';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+
+const quickstartTabs = [
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+formula = Plurimath::Math.parse("sin(1)", :asciimath)
+puts formula.to_latex`,
+  },
+  {
+    label: 'TypeScript',
+    code: `import Plurimath from "@plurimath/plurimath";
+
+const formula = new Plurimath("x^2", "asciimath");
+console.log(formula.toLatex());`,
+  },
+  {
+    label: 'Python',
+    code: `import plurimath
+
+formula = plurimath.parse("sin(1)", "asciimath")
+print(formula.to_latex())`,
+  },
+  {
+    label: 'Rust',
+    code: `let result = plurimath::request_json(
+    br#"{"op":"parse","format":"asciimath","input":"x+y"}"#,
+);`,
+  },
+  {
+    label: 'CLI',
+    code: `printf 'frac(1)(2)' | plurimath convert --from asciimath --to mathml`,
+  },
+];
+
+const demoLink = `/demo/?from=asciimath&to=latex&formula=${encodeURIComponent('int_0^1 x^2 dx')}`;
+---
+
+<LandingLayout
+  title="Developers and APIs"
+  description="Ruby, TypeScript, Rust, Python, browser/WASM, and the command line — one formula model and the same conversions across every runtime."
+  canonicalPath="/solutions/developers/"
+  eyebrow="Solutions"
+  audience="Developer teams"
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: 'Developers and APIs' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/installation/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Install
+    </a>
+    <a href="/usage/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      API usage
+    </a>
+    <a href="/demo/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Live demo
+    </a>
+  </div>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem" class="text-2xl font-semibold tracking-tight">The job</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Formulas arrive in one notation and need to leave in another — LaTeX in a manuscript,
+        MathML on the web, OMML in a Word document. You want that conversion in the language
+        your service is written in, with the same behaviour on the server and in the browser.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="runtimes">
+    <h2 id="runtimes" class="text-2xl font-semibold tracking-tight">Runtimes and install</h2>
+    <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-300">
+      Pick a runtime, install the package, and call the writer you need. Full requirements and
+      options are in the <a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation guide</a>.
+    </p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {runtimes.map((runtime) => (
+        <a
+          href={runtime.href}
+          class="flex flex-col rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <h3 class="font-semibold">{runtime.name}</h3>
+          <p class="mt-1 font-mono text-xs text-blue-700 dark:text-blue-400">{runtime.packageName}</p>
+          <p class="mt-2 flex-1 text-sm text-gray-500 dark:text-gray-400">{runtime.description}</p>
+          <pre class="mt-3 overflow-x-auto rounded-lg bg-gray-900 px-3 py-2 text-xs leading-relaxed text-gray-100"><code>{runtime.install}</code></pre>
+          <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{runtime.requires}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="same-model">
+    <h2 id="same-model" class="text-2xl font-semibold tracking-tight">One model, six ways to run it</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        The Ruby gem is the reference implementation. The TypeScript package is a native port,
+        the Python wheel binds the Rust engines through PyO3, and the Rust crate exposes the
+        format facade and numeric evaluator. The browser module is a WebAssembly build of the
+        TypeScript port, and the CLI ships with both the Ruby gem and the npm package.
+      </p>
+      <p>
+        Notation coverage differs by runtime today: the Ruby and TypeScript packages cover the
+        reader and writer matrix, while Python and Rust format coverage is still filling out.
+        The Python wheel refuses an operation it has not ported with a typed{' '}
+        <code>unported_capability</code> error rather than guessing. See{' '}
+        <a href="/usage/">API usage</a> for the exact surface of each runtime.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart" class="text-2xl font-semibold tracking-tight">Quick start</h2>
+    <div class="mt-6 max-w-3xl">
+      <CodeTabs id="developers-quickstart" label="Developer quick start" tabs={quickstartTabs} />
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      More in <a href="/guide/quickstart/" class="text-blue-700 hover:underline dark:text-blue-400">Quick start</a>,{' '}
+      <a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">API usage</a>, and the{' '}
+      <a href="/guide/cli/" class="text-blue-700 hover:underline dark:text-blue-400">Command line guide</a>.{' '}
+      Try the conversion in the <a href={demoLink} class="text-blue-700 hover:underline dark:text-blue-400">live demo (AsciiMath → LaTeX)</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="more">
+    <h2 id="more" class="text-2xl font-semibold tracking-tight">Developer references</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">Function reference with examples in five notations</a></li>
+      <li><a href="/symbols/" class="text-blue-700 hover:underline dark:text-blue-400">Symbol table across AsciiMath, LaTeX, UnicodeMath, MathML, and OMML</a></li>
+      <li><a href="/guide/ractor-safety/" class="text-blue-700 hover:underline dark:text-blue-400">Ractor and thread safety (Ruby)</a></li>
+      <li><a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">Conversion matrix and options</a></li>
+      <li><a href="/guide/number-formats/" class="text-blue-700 hover:underline dark:text-blue-400">Number formats</a></li>
+      <li><a href="/specs/" class="text-blue-700 hover:underline dark:text-blue-400">Specifications and contracts</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="roadmap">
+    <h2 id="roadmap" class="text-2xl font-semibold tracking-tight">Roadmap</h2>
+    <div class="callout not-prose">
+      <p>
+        <strong>Roadmap.</strong> Cold-start performance, no-panic safety, distribution, and a
+        public conformance dashboard are tracked in{' '}
+        <a href={roadmap.performance.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath#{roadmap.performance.issue}
+        </a>.
+        OMML writer speed and fidelity are tracked in{' '}
+        <a href={roadmap.omml.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          #{roadmap.omml.issue}
+        </a>. These are open work, not shipped features.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>
