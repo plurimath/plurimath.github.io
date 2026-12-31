@@ -1,0 +1,81 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  eyebrow?: string;
+  crumbs: Crumb[];
+  /** Optional schema.org audience label for the page's JSON-LD. */
+  audience?: string;
+}
+
+const { title, description, canonicalPath, eyebrow, crumbs, audience } = Astro.props;
+
+const path = canonicalPath ?? Astro.url.pathname;
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://www.plurimath.org';
+const pageUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: pageUrl,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Plurimath',
+    url: siteOrigin,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Ribose Group Inc.',
+    url: 'https://www.ribose.com',
+  },
+  ...(audience ? { audience: { '@type': 'Audience', audienceType: audience } } : {}),
+  ...(crumbs.length > 0
+    ? {
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((crumb, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: crumb.label,
+            item: `${siteOrigin}${crumb.href ?? path}`,
+          })),
+        },
+      }
+    : {}),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={path}
+  ogType="website"
+  jsonLd={pageJsonLd}
+>
+  <div class="mx-auto max-w-6xl px-6 py-8 lg:py-12">
+    <Breadcrumbs items={crumbs} />
+    <header class="mb-10 max-w-3xl">
+      {eyebrow && <p class="eyebrow mb-2">{eyebrow}</p>}
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <p class="mt-4 text-lg text-gray-500 dark:text-gray-400">{description}</p>
+      <slot name="hero-actions" />
+    </header>
+    <div class="space-y-14">
+      <slot />
+    </div>
+    <div class="mt-16">
+      <slot name="footer" />
+    </div>
+  </div>
+</BaseLayout>

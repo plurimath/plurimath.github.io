@@ -24,24 +24,100 @@
         </span>
       </a>
 
-      <div class="hidden items-center gap-6 text-sm md:flex">
-        <a
-          v-for="item in navItems"
-          :key="item.url"
-          :href="item.url"
-          :class="[
-            'transition-colors',
-            isActive(item)
-              ? 'font-medium text-blue-700 dark:text-blue-400'
-              : 'text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white',
-          ]"
-          :aria-current="isActive(item) ? 'page' : undefined"
-        >
-          {{ item.title }}
-        </a>
+      <div class="hidden items-center gap-5 text-sm lg:flex">
+        <template v-for="item in navItems" :key="item.url">
+          <div
+            v-if="item.children"
+            class="relative"
+            @keydown="onSolutionsKeydown"
+            @focusout="onSolutionsFocusout"
+          >
+            <button
+              type="button"
+              :class="[
+                'inline-flex items-center gap-1 transition-colors',
+                isActive(item)
+                  ? 'font-medium text-blue-700 dark:text-blue-400'
+                  : 'text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white',
+              ]"
+              aria-controls="solutions-menu"
+              aria-haspopup="true"
+              :aria-expanded="solutionsOpen ? 'true' : 'false'"
+              @click="toggleSolutions"
+            >
+              {{ item.title }}
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                :class="['transition-transform', solutionsOpen && 'rotate-180']"
+                aria-hidden="true"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div
+              v-show="solutionsOpen"
+              id="solutions-menu"
+              class="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2"
+            >
+              <div class="w-80 rounded-xl border border-gray-200 bg-white p-2 shadow-xl dark:border-gray-700 dark:bg-gray-900">
+                <a
+                  :href="solutionsHub.url"
+                  :aria-current="currentPath === solutionsHub.url ? 'page' : undefined"
+                  class="flex items-center justify-between rounded-lg px-3 py-2 font-medium text-blue-700 transition-colors hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/60"
+                  @click="closeSolutions"
+                >
+                  {{ solutionsHub.title }}
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <div class="my-1 border-t border-gray-200 dark:border-gray-800"></div>
+                <a
+                  v-for="child in item.children"
+                  :key="child.url"
+                  :href="child.url"
+                  :aria-current="currentPath === child.url ? 'page' : undefined"
+                  :class="[
+                    'block rounded-lg px-3 py-2 transition-colors',
+                    currentPath === child.url
+                      ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950/60 dark:text-blue-400'
+                      : 'text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800/60',
+                  ]"
+                  @click="closeSolutions"
+                >
+                  {{ child.title }}
+                </a>
+              </div>
+            </div>
+          </div>
+          <a
+            v-else
+            :href="item.url"
+            :class="[
+              'transition-colors',
+              isActive(item)
+                ? 'font-medium text-blue-700 dark:text-blue-400'
+                : 'text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white',
+            ]"
+            :aria-current="isActive(item) ? 'page' : undefined"
+          >
+            {{ item.title }}
+          </a>
+        </template>
       </div>
 
       <div class="flex items-center gap-2">
+        <a
+          href="/guide/quickstart/"
+          class="hidden rounded-lg bg-blue-700 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-blue-800 lg:inline-flex"
+        >
+          Get started
+        </a>
         <button
           ref="searchTrigger"
           type="button"
@@ -124,7 +200,7 @@
         <button
           ref="hamburgerEl"
           type="button"
-          class="hamburger inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition hover:bg-gray-100 md:hidden dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900"
+          class="hamburger inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition hover:bg-gray-100 lg:hidden dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900"
           :aria-expanded="menuOpen ? 'true' : 'false'"
           aria-controls="mobile-nav"
           aria-label="Toggle site menu"
@@ -146,23 +222,63 @@
     <nav
       v-if="menuOpen"
       id="mobile-nav"
-      class="flex flex-col gap-1 border-t border-gray-200 px-6 py-3 text-sm md:hidden dark:border-gray-800"
+      class="flex flex-col gap-1 border-t border-gray-200 px-6 py-3 text-sm lg:hidden dark:border-gray-800"
       aria-label="Mobile navigation"
     >
+      <template v-for="item in navItems" :key="`mobile-${item.url}`">
+        <div v-if="item.children" class="flex flex-col gap-0.5">
+          <a
+            :href="item.url"
+            :aria-current="isActive(item) ? 'page' : undefined"
+            :class="[
+              'rounded px-2 py-1.5 transition-colors',
+              isActive(item)
+                ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-400'
+                : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
+            ]"
+            @click="closeMenu"
+          >
+            {{ item.title }}
+          </a>
+          <div class="ml-3 flex flex-col gap-0.5 border-l border-gray-200 pl-2 dark:border-gray-800">
+            <a
+              v-for="child in item.children"
+              :key="child.url"
+              :href="child.url"
+              :aria-current="currentPath === child.url ? 'page' : undefined"
+              :class="[
+                'rounded px-2 py-1.5 transition-colors',
+                currentPath === child.url
+                  ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-400'
+                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
+              ]"
+              @click="closeMenu"
+            >
+              {{ child.title }}
+            </a>
+          </div>
+        </div>
+        <a
+          v-else
+          :href="item.url"
+          :aria-current="isActive(item) ? 'page' : undefined"
+          :class="[
+            'rounded px-2 py-1.5 transition-colors',
+            isActive(item)
+              ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-400'
+              : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
+          ]"
+          @click="closeMenu"
+        >
+          {{ item.title }}
+        </a>
+      </template>
       <a
-        v-for="item in navItems"
-        :key="item.url"
-        :href="item.url"
-        :aria-current="isActive(item) ? 'page' : undefined"
-        :class="[
-          'rounded px-2 py-1.5 transition-colors',
-          isActive(item)
-            ? 'bg-blue-50 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-400'
-            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-white',
-        ]"
+        href="/guide/quickstart/"
+        class="mt-2 rounded-lg bg-blue-700 px-3 py-2 text-center font-medium text-white transition hover:bg-blue-800"
         @click="closeMenu"
       >
-        {{ item.title }}
+        Get started
       </a>
       <a
         href="https://github.com/plurimath/plurimath"
@@ -289,6 +405,7 @@
 
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue';
+import { solutionPages, solutionsHub } from '../data/solutions';
 
 const props = defineProps({
   currentPath: {
@@ -298,30 +415,103 @@ const props = defineProps({
 });
 
 const navItems = [
-  { title: 'Introduction', url: '/guide/introduction/' },
-  { title: 'Documentation', url: '/guide/' },
+  {
+    title: 'Solutions',
+    url: solutionsHub.url,
+    children: solutionPages.map((page) => ({
+      title: page.navTitle,
+      url: page.href,
+    })),
+  },
+  { title: 'Docs', url: '/guide/' },
   { title: 'Demo', url: '/demo/' },
+  { title: 'Compare', url: '/compare/' },
   { title: 'Blog', url: '/blog/' },
   { title: 'About', url: '/about/' },
 ];
 
 const menuOpen = ref(false);
+const solutionsOpen = ref(false);
 const theme = ref('light');
 const headerEl = ref(null);
 const hamburgerEl = ref(null);
 
+function matchesPrefix(path, prefix) {
+  return path === prefix || path.startsWith(prefix);
+}
+
 function isActive(item) {
   const path = props.currentPath;
   if (item.url === '/guide/') {
-    if (path.startsWith('/guide/introduction')) return false;
-    return ['/guide/', '/usage/', '/functions/', '/symbols/', '/specs/'].some(
-      (prefix) => path === prefix || path.startsWith(prefix),
+    return ['/guide/', '/usage/', '/functions/', '/symbols/', '/specs/', '/docs/'].some((prefix) =>
+      matchesPrefix(path, prefix),
     );
   }
-  if (item.url === '/guide/introduction/') {
-    return path === item.url || path.startsWith(item.url);
+  if (item.url === '/about/') {
+    return ['/about/', '/brand/'].some((prefix) => matchesPrefix(path, prefix));
   }
-  return path === item.url || path.startsWith(item.url);
+  return matchesPrefix(path, item.url);
+}
+
+function solutionsMenu() {
+  return headerEl.value?.querySelector('#solutions-menu');
+}
+
+function solutionsTrigger() {
+  return headerEl.value?.querySelector('[aria-controls="solutions-menu"]');
+}
+
+function openSolutions({ focusFirst = false } = {}) {
+  solutionsOpen.value = true;
+  if (focusFirst) {
+    nextTick(() => {
+      const first = solutionsMenu()?.querySelector('a');
+      if (first) first.focus();
+    });
+  }
+}
+
+function closeSolutions({ returnFocus = false } = {}) {
+  if (!solutionsOpen.value) return;
+  solutionsOpen.value = false;
+  if (returnFocus) solutionsTrigger()?.focus();
+}
+
+function toggleSolutions() {
+  if (solutionsOpen.value) closeSolutions();
+  else openSolutions();
+}
+
+function onSolutionsKeydown(event) {
+  if (event.key === 'Escape' && solutionsOpen.value) {
+    event.preventDefault();
+    event.stopPropagation();
+    closeSolutions({ returnFocus: true });
+    return;
+  }
+  if (event.key === 'ArrowDown') {
+    if (!solutionsOpen.value || event.target === solutionsTrigger()) {
+      event.preventDefault();
+      openSolutions({ focusFirst: true });
+    }
+  }
+}
+
+function onSolutionsFocusout(event) {
+  if (!solutionsOpen.value) return;
+  const next = event.relatedTarget;
+  if (next instanceof Node && event.currentTarget?.contains(next)) return;
+  closeSolutions();
+}
+
+function onDocumentClick(event) {
+  if (!solutionsOpen.value) return;
+  const target = event.target;
+  if (!(target instanceof Node)) return;
+  const trigger = solutionsTrigger();
+  const menu = solutionsMenu();
+  if (trigger?.contains(target) || menu?.contains(target)) return;
+  closeSolutions();
 }
 
 function applyTheme(next) {
@@ -565,11 +755,13 @@ onMounted(() => {
   isMac.value = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   window.addEventListener('keydown', onKeydown);
   window.addEventListener('keydown', onGlobalKeydown);
+  document.addEventListener('click', onDocumentClick);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown);
   window.removeEventListener('keydown', onGlobalKeydown);
+  document.removeEventListener('click', onDocumentClick);
   document.body.style.overflow = '';
 });
 </script>

@@ -72,3 +72,8 @@ while sharing the Ractor's reference tables and XML state.
 Parse and render errors raised inside a worker surface on
 `Ractor#value`/`#take` as `Ractor::RemoteError` wrapping the original
 Plurimath error.
+
+## Related use cases
+
+- [Developers and APIs](/solutions/developers/) — runtime overview and install guides
+- [Publishing and standards bodies](/solutions/publishing-standards/) — deterministic output in concurrent pipelines

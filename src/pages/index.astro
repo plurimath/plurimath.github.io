@@ -1,28 +1,28 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import yaml from 'js-yaml';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandMark from '../components/BrandMark.astro';
 import HomeDemo from '../components/HomeDemo.vue';
 import NotationTabs from '../components/NotationTabs.astro';
 import CodeTabs from '../components/CodeTabs.astro';
+import ProofBand from '../components/ProofBand.astro';
+import CtaBand from '../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import notationData from '../data/notation-tabs.json';
 import { CORE_NOTATION_COUNT_WORD } from '../lib/notations';
+import { loadSiteStats, proofStats } from '../lib/site-stats';
+import { solutionPages } from '../data/solutions';
+import { roadmap } from '../data/roadmap';
 
-const functions = await getCollection('functions');
 const allPosts = await getCollection('blog');
 const posts = allPosts
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
-const symbolsPath = path.join(process.cwd(), '_data', 'symbols_list.yml');
-const symbolCount = (yaml.load(fs.readFileSync(symbolsPath, 'utf8')) as unknown[]).length;
+const siteStats = await loadSiteStats();
 const stats = [
-  { value: '10', label: 'notations' },
-  { value: String(functions.length), label: 'functions' },
-  { value: symbolCount.toLocaleString('en-US'), label: 'symbols' },
-  { value: String(allPosts.length), label: 'blog posts' },
+  { value: String(siteStats.notations), label: 'notations' },
+  { value: String(siteStats.functions), label: 'functions' },
+  { value: siteStats.symbols.toLocaleString('en-US'), label: 'symbols' },
+  { value: String(siteStats.posts), label: 'blog posts' },
 ];
 
 const formatDate = (date: Date) =>
@@ -33,24 +33,36 @@ const formatDate = (date: Date) =>
     timeZone: 'UTC',
   });
 
-const features = [
+const usps = [
   {
-    title: 'A common formula model',
-    href: '/guide/introduction/',
+    title: 'One model, six runtimes',
+    href: '/why-plurimath/#one-model',
     description:
-      'Parse any supported notation into one Formula object, then write it out in any other. Conversion is always two steps, not a set of format-to-format translations.',
+      'Ruby, TypeScript, Rust, Python, browser/WASM, and the CLI parse into the same Formula model and write from it.',
   },
   {
-    title: 'Notations in and out',
-    href: '/guide/notations/',
+    title: 'Ten notations, one matrix',
+    href: '/why-plurimath/#notations',
     description:
-      'MathML, OMML, LaTeX math, AsciiMath, UnicodeMath, and HTML — plus UnitsML for units in formulas and OpenMath for semantic markup.',
+      'MathML 3/4, OMML, LaTeX, AsciiMath, UnicodeMath, HTML, UnitsML, OpenMath, Content MathML, and PMA.',
   },
   {
-    title: 'Ruby, TypeScript, and the browser',
-    href: '/guide/installation/',
+    title: 'Standards-publishing provenance',
+    href: '/why-plurimath/#provenance',
     description:
-      'The Ruby gem is the reference implementation, the native TypeScript port ships on npm, and the live demo on this site runs the converter locally.',
+      'Built for Metanorma, with publishing-authority number formats and structured parse and render errors.',
+  },
+  {
+    title: 'Units inside math',
+    href: '/why-plurimath/#units',
+    description:
+      'UnitsML parsed inside formulas and carried through conversion, with SI Brochure number formatting.',
+  },
+  {
+    title: 'Built for host-side math',
+    href: '/why-plurimath/#ai',
+    description:
+      'Strict parse, one canonical model, typed errors, and deterministic target notation — the host-compiler pattern.',
   },
 ];
 
@@ -73,7 +85,7 @@ const docs = [
   {
     title: 'Functions',
     href: '/functions/',
-    description: `${functions.length} supported functions, each with examples in ${CORE_NOTATION_COUNT_WORD} core notations.`,
+    description: `${siteStats.functions} supported functions, each with examples in ${CORE_NOTATION_COUNT_WORD} core notations.`,
   },
   {
     title: 'Symbols',
@@ -212,6 +224,10 @@ print(formula.to_latex())`,
       <a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation</a>{' '}
       &middot;{' '}
       <a href="/usage/" class="text-blue-700 hover:underline dark:text-blue-400">API usage</a>
+      &middot;{' '}
+      <a href="/why-plurimath/" class="text-blue-700 hover:underline dark:text-blue-400">Why Plurimath</a>
+      &middot;{' '}
+      <a href="/compare/" class="text-blue-700 hover:underline dark:text-blue-400">Compare</a>
     </p>
 
     <div class="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
@@ -251,22 +267,74 @@ print(formula.to_latex())`,
     <HomeDemo client:visible />
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 py-12">
-    <h2 class="mb-3 text-center text-2xl font-semibold">Why Plurimath</h2>
+  <section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="solutions-heading">
+    <h2 id="solutions-heading" class="mb-3 text-center text-2xl font-semibold">Solutions by audience</h2>
     <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
-      One formula model for every notation you publish in.
+      Find the entry point that matches your job.
     </p>
-    <div class="grid gap-6 md:grid-cols-3">
-      {features.map((feature) => (
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {solutionPages.map((page) => (
         <a
-          href={feature.href}
-          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+          href={page.href}
+          class="group rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
         >
-          <h3 class="mb-2 text-lg font-semibold">{feature.title}</h3>
-          <p class="text-sm text-gray-500 dark:text-gray-400">{feature.description}</p>
+          <h3 class="mb-2 text-lg font-semibold group-hover:text-blue-700 dark:group-hover:text-blue-400">
+            {page.title}
+          </h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">{page.summary}</p>
         </a>
       ))}
     </div>
+    <p class="mt-8 text-center text-sm">
+      <a href="/solutions/" class="text-blue-700 hover:underline dark:text-blue-400">
+        All solutions &rarr;
+      </a>
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="why-heading">
+    <h2 id="why-heading" class="mb-3 text-center text-2xl font-semibold">Why Plurimath</h2>
+    <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
+      One formula model for every notation you publish in.
+    </p>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {usps.map((usp) => (
+        <a
+          href={usp.href}
+          class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <h3 class="mb-2 text-lg font-semibold">{usp.title}</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400">{usp.description}</p>
+        </a>
+      ))}
+    </div>
+    <p class="mt-8 text-center text-sm">
+      <a href="/why-plurimath/" class="text-blue-700 hover:underline dark:text-blue-400">
+        Read why Plurimath &rarr;
+      </a>
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="proof-heading">
+    <h2 id="proof-heading" class="mb-3 text-center text-2xl font-semibold">Proof in the repository</h2>
+    <p class="mb-8 text-center text-gray-500 dark:text-gray-400">
+      Counts computed from the project's own data, not marketing figures.
+    </p>
+    <ProofBand
+      stats={proofStats(siteStats)}
+      heading="Plurimath by the numbers"
+      note="Derived from this site's function catalogue, symbol table, and blog collection; reader and writer counts follow the guide's notation inventory. Shared conformance fixtures live in plurimath-testsuite."
+    >
+      <p>
+        <a href="https://github.com/plurimath/plurimath-testsuite" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath-testsuite</a>
+        &middot;{' '}
+        <a href={roadmap.performance.url} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">Roadmap: public conformance proof (#{roadmap.performance.issue})</a>
+        &middot;{' '}
+        <a href="/why-plurimath/" class="text-blue-700 hover:underline dark:text-blue-400">Why Plurimath</a>
+        &middot;{' '}
+        <a href="/compare/" class="text-blue-700 hover:underline dark:text-blue-400">Compare</a>
+      </p>
+    </ProofBand>
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-12">
@@ -388,5 +456,9 @@ print(formula.to_latex())`,
         All posts &rarr;
       </a>
     </p>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pb-12">
+    <CtaBand />
   </section>
 </BaseLayout>

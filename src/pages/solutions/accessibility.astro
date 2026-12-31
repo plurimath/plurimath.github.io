@@ -1,0 +1,158 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+
+const quickstartTabs = [
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+formula = Plurimath::Math.parse("\\\\frac{a}{b}", :latex)
+puts formula.to_mathml(intent: true)`,
+  },
+  {
+    label: 'TypeScript',
+    code: `import { parse } from "@plurimath/plurimath";
+import { toMathml } from "@plurimath/plurimath/mathml";
+
+const formula = parse("\\\\frac{a}{b}", "latex");
+console.log(toMathml(formula, { intent: true }));`,
+  },
+];
+
+const demoLink = '/demo/?from=unicodemath&to=mathml&intent=1';
+---
+
+<LandingLayout
+  title="Accessibility"
+  description="MathML output with intent attributes for assistive technology, plus the roadmap for MathCAT speech and braille and WCAG 2.2 AA conformance."
+  canonicalPath="/solutions/accessibility/"
+  eyebrow="Solutions"
+  audience="Accessibility and assistive-technology teams"
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: 'Accessibility' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/conversions/#mathml-intent" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      MathML intent options
+    </a>
+    <a href="/compare/mathcat/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Compare with MathCAT
+    </a>
+  </div>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem" class="text-2xl font-semibold tracking-tight">The job</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Accessible math needs semantic markup: MathML tells assistive technology not only what
+        the formula looks like, but what it means. The same equation then has to reach that
+        technology as valid MathML — ideally carrying MathML 4 <code>intent</code> attributes —
+        and be consumable by speech and braille engines such as MathCAT.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ships">
+    <h2 id="ships" class="text-2xl font-semibold tracking-tight">What ships today</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">MathML 3 and MathML 4 output</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Plurimath reads and writes MathML 3 and MathML 4, including MathML intent attributes.
+          See <a href="/guide/notations/#mathml" class="text-blue-700 hover:underline dark:text-blue-400">Notations and formats</a>.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Intent option on the MathML writer</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <code>to_mathml(intent: true)</code> in Ruby and{' '}
+          <code>toMathml(formula, &#123; intent: true &#125;)</code> in TypeScript add MathML intent
+          attributes. UnicodeMath input can carry intent information through the conversion.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">Demo control and function reference</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          The live demo has a <strong>Display intent</strong> toggle, and the{' '}
+          <a href="/functions/intent/" class="text-blue-700 hover:underline dark:text-blue-400">intent function page</a>{' '}
+          shows its examples across the core notations.
+        </p>
+      </div>
+      <div class="rounded-xl border border-gray-200 p-6 dark:border-gray-800">
+        <h3 class="text-lg font-semibold">HTML output for simple statements</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Plurimath can read and write plain HTML markup for simple math statements, alongside
+          the MathML and OMML writers. See{' '}
+          <a href="/guide/notations/#html" class="text-blue-700 hover:underline dark:text-blue-400">HTML</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="not-yet">
+    <h2 id="not-yet" class="text-2xl font-semibold tracking-tight">What is not shipped yet</h2>
+    <div class="callout not-prose">
+      <p>
+        <strong>Plurimath is a converter, not a speech or braille engine.</strong> It does not
+        generate spoken math or braille today, and it does not claim WCAG 2.2 AA conformance.
+        The accessibility pipeline — MathML intent, a MathCAT speech/braille bridge, and a
+        WCAG 2.2 AA path — is an open roadmap item in{' '}
+        <a href={roadmap.accessibility.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath#{roadmap.accessibility.issue}
+        </a>.
+        MathML Core-safe output and MathML 4 qualification are tracked in{' '}
+        <a href={roadmap.mathml.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          #{roadmap.mathml.issue}
+        </a>.
+      </p>
+    </div>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Until those land, the practical pipeline is: author in any notation, convert with
+        Plurimath to MathML with intent, and hand that MathML to an assistive engine such as{' '}
+        <a href="/compare/mathcat/">MathCAT</a>.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart" class="text-2xl font-semibold tracking-tight">Quick start</h2>
+    <div class="mt-6 max-w-3xl">
+      <CodeTabs id="accessibility-quickstart" label="MathML intent quick start" tabs={quickstartTabs} />
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      Try the intent toggle in the{' '}
+      <a href={demoLink} class="text-blue-700 hover:underline dark:text-blue-400">live demo (UnicodeMath → MathML with intent)</a>.
+      Background: <a href="/blog/2024-09-18-intent-support/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath now supports MathML intent</a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="related">
+    <h2 id="related" class="text-2xl font-semibold tracking-tight">Related documentation</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/blog/2024-09-18-intent-support/" class="text-blue-700 hover:underline dark:text-blue-400">Blog: Plurimath now supports MathML intent</a></li>
+      <li><a href="/guide/conversions/#mathml-intent" class="text-blue-700 hover:underline dark:text-blue-400">Conversion matrix: MathML intent</a></li>
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Notations and formats</a></li>
+      <li><a href="/compare/mathcat/" class="text-blue-700 hover:underline dark:text-blue-400">Compare: Plurimath and MathCAT</a></li>
+      <li><a href="/specs/" class="text-blue-700 hover:underline dark:text-blue-400">Specifications: MathML 4 and intent</a></li>
+      <li><a href="/demo/" class="text-blue-700 hover:underline dark:text-blue-400">Live demo</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

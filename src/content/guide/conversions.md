@@ -101,3 +101,8 @@ the package. The command line reports the same failures through exit codes; see
   form. The [symbols](/symbols/) table lists what each notation supports.
 - An expression the source parser cannot read, or a writer cannot represent,
   raises an error rather than producing invalid output.
+
+## Related use cases
+
+- [Publishing and standards bodies](/solutions/publishing-standards/) — deterministic conversion for standards output
+- [Word and Office documents](/solutions/word-office/) — MathML and OMML conversion options

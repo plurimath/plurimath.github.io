@@ -1,0 +1,195 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CodeTabs from '../../components/CodeTabs.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+
+const quickstartTabs = [
+  {
+    label: 'Ruby',
+    code: `require "plurimath"
+
+formula = Plurimath::Math.parse("sin(1)", :asciimath)
+puts formula.to_mathml
+puts formula.to_omml`,
+  },
+  {
+    label: 'TypeScript',
+    code: `import Plurimath from "@plurimath/plurimath";
+
+const formula = new Plurimath("sin(1)", "asciimath");
+console.log(formula.toMathml());
+console.log(formula.toOmml());`,
+  },
+  {
+    label: 'CLI',
+    code: `printf 'sin(1)' | plurimath convert --from asciimath --to mathml`,
+  },
+];
+
+const quadratic = encodeURIComponent('\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}');
+const demoLinks = [
+  {
+    label: 'Quadratic formula: LaTeX → MathML',
+    href: `/demo/?from=latex&to=mathml&formula=${quadratic}`,
+  },
+  {
+    label: 'Sum of cubes: AsciiMath → OMML',
+    href: `/demo/?from=asciimath&to=omml&formula=${encodeURIComponent('sum_(i=1)^n i^3=((n(n+1))/2)^2')}`,
+  },
+];
+---
+
+<LandingLayout
+  title="Publishing and standards bodies"
+  description="One semantic model from authoring notation to MathML, OMML, and print-ready output, with publishing-authority number formats and a shared conformance corpus."
+  canonicalPath="/solutions/publishing-standards/"
+  eyebrow="Solutions"
+  audience="Publishing and standards bodies"
+  crumbs={[{ label: 'Solutions', href: '/solutions/' }, { label: 'Publishing and standards bodies' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/quickstart/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Quick start
+    </a>
+    <a href="/specs/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Specifications
+    </a>
+  </div>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem" class="text-2xl font-semibold tracking-tight">The job</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        A standards document has to present the same equation consistently across authoring
+        source, web MathML, Word OMML, and print output. Each notation has its own conventions,
+        and publishing rules govern how numbers and units appear. Retyping formulas for each
+        target, or maintaining pairwise format-to-format converters, drifts.
+      </p>
+      <p>
+        Plurimath was created for <a href="https://www.metanorma.org">Metanorma</a>, the open
+        source standards publication suite: one formula model in, any supported notation out.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="provides">
+    <h2 id="provides" class="text-2xl font-semibold tracking-tight">What Plurimath provides</h2>
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <a href="/guide/introduction/" class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="text-lg font-semibold">One semantic model</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Every reader produces the same <code>Formula</code> tree and every writer consumes it, so
+          conversion is a constant two-step operation instead of a set of pairwise translators.
+        </p>
+      </a>
+      <a href="/guide/notations/" class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="text-lg font-semibold">Broad notation coverage</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          MathML 3 and MathML 4 (including intent), OMML, LaTeX math, AsciiMath,
+          UnicodeMath/PMA, HTML, UnitsML, OpenMath 2/3, and Content MathML.
+        </p>
+      </a>
+      <a href="/guide/number-formats/" class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="text-lg font-semibold">Publishing-authority number formats</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Format numbers in formulas and standalone values by locale, grouping, precision,
+          notation, and authority — <code>metanorma</code>, <code>iso-80000-1</code>,{' '}
+          <code>iso-2533</code>, <code>itu</code>, <code>si-brochure</code>, and <code>plain</code>.
+        </p>
+      </a>
+      <a href="/guide/conversions/#errors" class="rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="text-lg font-semibold">Strict behaviour and structured errors</h3>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          Unreadable input raises a parse error and an unrepresentable formula raises a render
+          error rather than emitting invalid output. TypeScript errors carry stable codes such as{' '}
+          <code>PARSE_ERROR</code> and <code>RENDER_ERROR</code>.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Proof</h2>
+    <div class="mt-4">
+      <ProofBand
+        stats={proofStats(stats)}
+        heading="Repository counts"
+        note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+      />
+      <ul class="mt-6 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+        <li>
+          Shared conformance fixtures across implementations:{' '}
+          <a href="https://github.com/plurimath/plurimath-testsuite" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath-testsuite</a>
+        </li>
+        <li>
+          Standards references for every notation:{' '}
+          <a href="/specs/" class="text-blue-700 hover:underline dark:text-blue-400">Specifications</a>
+          {' '}and the{' '}
+          <a href="/docs/" class="text-blue-700 hover:underline dark:text-blue-400">specification register</a>
+        </li>
+        <li>
+          Formula and symbol inventory:{' '}
+          <a href="/functions/" class="text-blue-700 hover:underline dark:text-blue-400">Functions</a>
+          {' '}and{' '}
+          <a href="/symbols/" class="text-blue-700 hover:underline dark:text-blue-400">Symbols</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart" class="text-2xl font-semibold tracking-tight">Quick start</h2>
+    <p class="mt-2 max-w-3xl text-gray-600 dark:text-gray-300">
+      Parse a formula once, then write the notation each target needs. Install commands for
+      every runtime are in the <a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation guide</a>.
+    </p>
+    <div class="mt-6 max-w-3xl">
+      <CodeTabs id="publishing-quickstart" label="Publishing quick start" tabs={quickstartTabs} />
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      Try it in the live demo:{' '}
+      {demoLinks.map((link, index) => (
+        <>
+          {index > 0 && ' · '}
+          <a href={link.href} class="text-blue-700 hover:underline dark:text-blue-400">{link.label}</a>
+        </>
+      ))}
+    </p>
+  </section>
+
+  <section aria-labelledby="roadmap">
+    <h2 id="roadmap" class="text-2xl font-semibold tracking-tight">Roadmap</h2>
+    <div class="callout not-prose">
+      <p>
+        <strong>Roadmap.</strong> MathML Core-safe output and legacy MathML qualification are
+        tracked in{' '}
+        <a href={roadmap.mathml.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath#{roadmap.mathml.issue}
+        </a>.
+        Performance, distribution, and a public conformance dashboard are tracked in{' '}
+        <a href={roadmap.performance.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          #{roadmap.performance.issue}
+        </a>. These items are open work, not shipped features.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="related">
+    <h2 id="related" class="text-2xl font-semibold tracking-tight">Related documentation</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/guide/introduction/" class="text-blue-700 hover:underline dark:text-blue-400">Introduction: the common formula model</a></li>
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Notations and formats</a></li>
+      <li><a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">Conversion matrix and options</a></li>
+      <li><a href="/guide/number-formats/" class="text-blue-700 hover:underline dark:text-blue-400">Number formats and publishing authorities</a></li>
+      <li><a href="/blog/2023-08-11-introducing-plurimath/" class="text-blue-700 hover:underline dark:text-blue-400">Blog: Introducing Plurimath</a></li>
+      <li><a href="/blog/2025-04-10-split-on-linebreak/" class="text-blue-700 hover:underline dark:text-blue-400">Blog: Preserving line breaks across math formats</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

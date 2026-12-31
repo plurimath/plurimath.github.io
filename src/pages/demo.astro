@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FullDemo from '../components/FullDemo.vue';
+import { solutionPages } from '../data/solutions';
 ---
 
 <BaseLayout
@@ -69,5 +70,26 @@ import FullDemo from '../components/FullDemo.vue';
         </p>
       </div>
     </div>
+
+    <section class="mt-10" aria-labelledby="demo-use-cases">
+      <h2 id="demo-use-cases" class="text-xl font-semibold tracking-tight">Use-case guides</h2>
+      <p class="mt-1 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
+        Each solution page links back to a prepared example in this demo. The input notation,
+        output notation, and formula stay in the URL, so a conversion can be shared as a link.
+      </p>
+      <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        {solutionPages.map((page) => (
+          <li>
+            <a
+              href={page.href}
+              class="block h-full rounded-xl border border-gray-200 p-4 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+            >
+              <span class="font-semibold text-blue-700 dark:text-blue-400">{page.title}</span>
+              <span class="mt-1 block text-gray-500 dark:text-gray-400">{page.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </BaseLayout>
