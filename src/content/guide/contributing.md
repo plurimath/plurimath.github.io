@@ -99,3 +99,8 @@ npm run test:acceptance
 Website documentation is licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Software source code
 is licensed as stated in each repository.
+
+## Related use cases
+
+- [Why Plurimath](/why-plurimath/) — the positioning and roadmap
+- [Solutions](/solutions/) — audience entry points

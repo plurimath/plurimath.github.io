@@ -99,3 +99,9 @@ Plurimath can read and write
 The [function reference](/functions/) shows every supported function in all
 five main notations, and the [symbols](/symbols/) table maps symbols between
 them.
+
+## Related use cases
+
+- [Publishing and standards bodies](/solutions/publishing-standards/) — one model across MathML, OMML, LaTeX, AsciiMath, UnicodeMath, and UnitsML
+- [Word and Office documents](/solutions/word-office/) — MathML and OMML conversion
+- [Accessibility](/solutions/accessibility/) — MathML intent and the accessibility roadmap

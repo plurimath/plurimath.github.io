@@ -1,0 +1,152 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+---
+
+<LandingLayout
+  title="Plurimath and texmath (Pandoc)"
+  description="A factual comparison of texmath, the Haskell math converter used by Pandoc, and Plurimath across formats, runtimes, units, and provenance."
+  canonicalPath="/compare/texmath/"
+  eyebrow="Compare"
+  audience="Teams choosing a math conversion library"
+  crumbs={[{ label: 'Compare', href: '/compare/' }, { label: 'texmath / Pandoc' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/guide/notations/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Plurimath notations
+    </a>
+    <a href="/demo/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Live demo
+    </a>
+  </div>
+
+  <section aria-labelledby="at-a-glance">
+    <h2 id="at-a-glance" class="text-2xl font-semibold tracking-tight">At a glance</h2>
+    <p class="mt-2 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
+      Based on public documentation as of December 2026 and the SOTA 2027 research in{' '}
+      <a href={roadmap.sota.url} class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue}</a>.
+    </p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">Plurimath and texmath compared</caption>
+        <thead class="bg-gray-50 dark:bg-gray-900">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Dimension</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Plurimath</th>
+            <th scope="col" class="px-4 py-3 font-semibold">texmath</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Primary language</th>
+            <td class="px-4 py-3 align-top">Ruby reference implementation, native TypeScript, Rust, Python bindings, browser/WASM, CLI</td>
+            <td class="px-4 py-3 align-top">Haskell library, used by Pandoc (v0.13.x as of December 2026)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Formats</th>
+            <td class="px-4 py-3 align-top">MathML 3/4, OMML, LaTeX math, AsciiMath, UnicodeMath/PMA, HTML, UnitsML, OpenMath 2/3, Content MathML</td>
+            <td class="px-4 py-3 align-top">LaTeX, MathML, OMML, eqn, Typst, StarMath</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Runtimes</th>
+            <td class="px-4 py-3 align-top">Six: Ruby, TypeScript/JavaScript, Rust, Python, browser/WASM, CLI</td>
+            <td class="px-4 py-3 align-top">Haskell library and Pandoc CLI</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Shared model and conformance corpus</th>
+            <td class="px-4 py-3 align-top">One Formula model; shared fixtures in plurimath-testsuite</td>
+            <td class="px-4 py-3 align-top">Internal Haskell AST; tested within the texmath repository</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Units inside formulas</th>
+            <td class="px-4 py-3 align-top">UnitsML parsed inside formulas and carried through conversion; SI Brochure and ISO number authorities</td>
+            <td class="px-4 py-3 align-top">Not a feature in the published format list</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Accessibility</th>
+            <td class="px-4 py-3 align-top">MathML intent output today; speech/braille bridge on the roadmap (#838)</td>
+            <td class="px-4 py-3 align-top">Not a focus of the converter</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Performance</th>
+            <td class="px-4 py-3 align-top">Performance, cold-start, and public proof tracked in roadmap (#843)</td>
+            <td class="px-4 py-3 align-top">Recent work reports roughly a 6x faster OMML writer (December 2026 research)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="overlap">
+    <h2 id="overlap" class="text-2xl font-semibold tracking-tight">Where they overlap</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Both convert between major math formats — LaTeX math, MathML, and OMML — through an
+        intermediate representation rather than pairwise translators. Both are open source. For
+        a Pandoc-based publishing workflow, texmath is already on the path; for a
+        multi-language stack that also handles AsciiMath, UnicodeMath, UnitsML, and standards
+        publishing conventions, Plurimath covers the extra ground.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="differences">
+    <h2 id="differences" class="text-2xl font-semibold tracking-tight">Where Plurimath differs</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <ul>
+        <li><strong>Runtimes:</strong> the same model is shipped in Ruby, TypeScript, Rust, Python, browser/WASM, and the command line, instead of a single-language library.</li>
+        <li><strong>Notation breadth:</strong> AsciiMath, UnicodeMath/PMA, HTML, UnitsML, and OpenMath/Content MathML are included alongside LaTeX, MathML, and OMML.</li>
+        <li><strong>Standards-publishing conventions:</strong> publishing-authority number formats (<code>metanorma</code>, <code>iso-80000-1</code>, <code>iso-2533</code>, <code>itu</code>, <code>si-brochure</code>) and UnitsML inside formulas.</li>
+        <li><strong>Structured failures:</strong> unreadable input raises a parse error and an unrepresentable formula raises a render error; TypeScript errors carry stable codes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="texmath-stronger">
+    <h2 id="texmath-stronger" class="text-2xl font-semibold tracking-tight">Where texmath is stronger</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <ul>
+        <li><strong>Maturity and Pandoc integration:</strong> texmath is a long-standing Haskell library embedded directly in Pandoc's document conversion pipeline.</li>
+        <li><strong>Additional formats:</strong> Typst, eqn, and StarMath are covered by texmath but not by Plurimath.</li>
+        <li><strong>OMML writer speed:</strong> recent texmath work reports roughly a 6x faster OMML writer (December 2026 research).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources" class="text-2xl font-semibold tracking-tight">Sources</h2>
+    <ul class="mt-4 space-y-1 text-sm">
+      <li><a href="https://github.com/jgm/texmath" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">jgm/texmath on GitHub</a></li>
+      <li><a href="https://pandoc.org" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">Pandoc</a></li>
+      <li><a href={roadmap.sota.url} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue} — SOTA 2027 research</a></li>
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Notations and formats</a></li>
+      <li><a href="/guide/conversions/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Conversion matrix</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Plurimath by the numbers</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="try">
+    <h2 id="try" class="text-2xl font-semibold tracking-tight">Try Plurimath</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation for every runtime</a></li>
+      <li><a href="/guide/quickstart/" class="text-blue-700 hover:underline dark:text-blue-400">Quick start</a></li>
+      <li><a href="/demo/" class="text-blue-700 hover:underline dark:text-blue-400">Live demo</a></li>
+      <li><a href="/solutions/developers/" class="text-blue-700 hover:underline dark:text-blue-400">Developers and APIs</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

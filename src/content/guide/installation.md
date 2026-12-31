@@ -154,3 +154,7 @@ See [Command line](/guide/cli/) for the full option list and exit codes.
 - [Quick start](/guide/quickstart/)
 - [Notations and formats](/guide/notations/)
 - [Using Plurimath (Ruby, JavaScript, Python, Rust)](/usage/)
+
+## Related use cases
+
+- [Developers and APIs](/solutions/developers/) — runtime overview and install snippets in one place

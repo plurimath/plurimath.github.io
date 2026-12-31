@@ -1,12 +1,36 @@
 ---
 import BrandMark from './BrandMark.astro';
+import { solutionPages } from '../data/solutions';
+import { comparePages } from '../data/compare';
+import { runtimes } from '../data/runtimes';
 
 const year = new Date().getFullYear();
 const linkClass = 'transition-colors hover:text-gray-900 dark:hover:text-white';
+const columnHeading = 'mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400';
+const columnLink = 'block py-0.5 transition-colors hover:text-gray-900 dark:hover:text-white';
+
+const docsLinks = [
+  { title: 'Documentation', href: '/guide/' },
+  { title: 'Installation', href: '/guide/installation/' },
+  { title: 'Quick start', href: '/guide/quickstart/' },
+  { title: 'API usage', href: '/usage/' },
+  { title: 'Functions', href: '/functions/' },
+  { title: 'Symbols', href: '/symbols/' },
+  { title: 'Specifications', href: '/specs/' },
+  { title: 'Command line', href: '/guide/cli/' },
+  { title: 'Live demo', href: '/demo/' },
+];
+
+const projectLinks = [
+  { title: 'About', href: '/about/' },
+  { title: 'Why Plurimath', href: '/why-plurimath/' },
+  { title: 'Blog', href: '/blog/' },
+  { title: 'Brand', href: '/brand/' },
+];
 ---
 
 <footer class="mt-24 border-t border-gray-200 py-12 text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
-  <div class="mx-auto max-w-7xl space-y-6 px-6">
+  <div class="mx-auto max-w-7xl space-y-10 px-6">
     <div class="flex flex-col items-center gap-2">
       <a href="/" class="flex items-center gap-2" aria-label="Plurimath home">
         <BrandMark class="h-7 w-7" />
@@ -17,14 +41,63 @@ const linkClass = 'transition-colors hover:text-gray-900 dark:hover:text-white';
       <p class="text-xs tracking-wide text-gray-500 dark:text-gray-400">One formula, every notation.</p>
     </div>
 
-    <nav aria-label="Site" class="flex flex-wrap justify-center gap-x-5 gap-y-2">
-      <a href="/guide/" class={linkClass}>Documentation</a>
-      <a href="/functions/" class={linkClass}>Functions</a>
-      <a href="/symbols/" class={linkClass}>Symbols</a>
-      <a href="/demo/" class={linkClass}>Demo</a>
-      <a href="/blog/" class={linkClass}>Blog</a>
-      <a href="/brand/" class={linkClass}>Brand</a>
-    </nav>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+      <nav aria-label="Solutions">
+        <div class={columnHeading}>Solutions</div>
+        <ul>
+          <li><a href="/solutions/" class={`${columnLink} font-medium`}>All solutions</a></li>
+          {solutionPages.map((page) => (
+            <li><a href={page.href} class={columnLink}>{page.navTitle}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Compare">
+        <div class={columnHeading}>Compare</div>
+        <ul>
+          <li><a href="/compare/" class={`${columnLink} font-medium`}>All comparisons</a></li>
+          {comparePages.map((page) => (
+            <li><a href={page.href} class={columnLink}>{page.subject}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Documentation">
+        <div class={columnHeading}>Documentation</div>
+        <ul>
+          {docsLinks.map((link) => (
+            <li><a href={link.href} class={columnLink}>{link.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Runtimes">
+        <div class={columnHeading}>Runtimes</div>
+        <ul>
+          {runtimes.map((runtime) => (
+            <li><a href={runtime.href} class={columnLink}>{runtime.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Project">
+        <div class={columnHeading}>Project</div>
+        <ul>
+          {projectLinks.map((link) => (
+            <li><a href={link.href} class={columnLink}>{link.title}</a></li>
+          ))}
+          <li>
+            <a href="https://github.com/plurimath/plurimath" class={columnLink}>GitHub</a>
+          </li>
+          <li>
+            <a href="/rss.xml" class={columnLink}>RSS feed</a>
+          </li>
+          <li>
+            <a href="/news-data/newsml.xml" class={columnLink}>NewsML-G2 feed</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
 
     <div class="space-y-2 text-center">
       <p>

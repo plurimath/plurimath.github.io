@@ -1,0 +1,93 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { solutionPages } from '../../data/solutions';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+---
+
+<LandingLayout
+  title="Solutions"
+  description="Find the Plurimath entry point for your job — publishing and standards, application development, AI pipelines, Word documents, accessibility, or scientific units."
+  canonicalPath="/solutions/"
+  eyebrow="Use cases"
+  audience="Solutions by audience and use case"
+  crumbs={[{ label: 'Solutions' }]}
+>
+  <section aria-labelledby="solutions-intro">
+    <h2 id="solutions-intro" class="sr-only">Solutions by audience</h2>
+    <p class="max-w-3xl text-lg text-gray-600 dark:text-gray-300">
+      Plurimath is one formula model with readers and writers for ten notations, shipped as a
+      Ruby gem, a native TypeScript package, Rust and Python packages, a browser/WASM module,
+      and a command line. Pick the path that matches the work you are doing.
+    </p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {solutionPages.map((page) => (
+        <a
+          href={page.href}
+          class="group flex flex-col rounded-xl border border-gray-200 p-6 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400"
+        >
+          <h3 class="text-lg font-semibold group-hover:text-blue-700 dark:group-hover:text-blue-400">
+            {page.title}
+          </h3>
+          <p class="mt-2 flex-1 text-sm text-gray-500 dark:text-gray-400">{page.description}</p>
+          <span class="mt-4 text-sm font-medium text-blue-700 dark:text-blue-400" aria-hidden="true">
+            Explore {page.navTitle} &rarr;
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="solutions-proof">
+    <h2 id="solutions-proof" class="text-2xl font-semibold tracking-tight">Proof and provenance</h2>
+    <div class="mt-4">
+      <ProofBand
+        stats={proofStats(stats)}
+        heading="Repository counts"
+        note="Counts are derived from this site's function catalogue, symbol table, and blog collection. The shared conformance fixtures live in the plurimath-testsuite repository; a public conformance dashboard is tracked in the roadmap."
+      />
+      <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+        Shared conformance fixtures:{' '}
+        <a href="https://github.com/plurimath/plurimath-testsuite" class="text-blue-700 hover:underline dark:text-blue-400">
+          plurimath/plurimath-testsuite
+        </a>
+        &middot;{' '}
+        <a href={roadmap.performance.url} class="text-blue-700 hover:underline dark:text-blue-400">
+          Roadmap: public conformance proof (#{roadmap.performance.issue})
+        </a>
+        &middot;{' '}
+        <a href="/why-plurimath/" class="text-blue-700 hover:underline dark:text-blue-400">
+          Why Plurimath
+        </a>
+        &middot;{' '}
+        <a href="/compare/" class="text-blue-700 hover:underline dark:text-blue-400">
+          Compare
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="solutions-start">
+    <h2 id="solutions-start" class="text-2xl font-semibold tracking-tight">Not sure where to start?</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <a href="/guide/quickstart/" class="rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="font-semibold">Quick start</h3>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Parse a formula and convert it in a few lines.</p>
+      </a>
+      <a href="/demo/" class="rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="font-semibold">Live demo</h3>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Convert formulas in your browser, locally.</p>
+      </a>
+      <a href="/guide/installation/" class="rounded-xl border border-gray-200 p-5 transition hover:border-blue-500 dark:border-gray-800 dark:hover:border-blue-400">
+        <h3 class="font-semibold">Installation</h3>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Packages for every supported runtime.</p>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>

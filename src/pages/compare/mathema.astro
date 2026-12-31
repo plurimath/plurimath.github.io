@@ -1,0 +1,148 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import ProofBand from '../../components/ProofBand.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { roadmap } from '../../data/roadmap';
+import { loadSiteStats, proofStats } from '../../lib/site-stats';
+
+const stats = await loadSiteStats();
+---
+
+<LandingLayout
+  title="Plurimath and mathema"
+  description="Mathema is a Rust shared-AST math engine with rendering; Plurimath is a multi-runtime standards stack with a shared conformance corpus."
+  canonicalPath="/compare/mathema/"
+  eyebrow="Compare"
+  audience="Teams choosing a math conversion engine"
+  crumbs={[{ label: 'Compare', href: '/compare/' }, { label: 'mathema' }]}
+>
+  <div slot="hero-actions" class="mt-6 flex flex-wrap gap-3">
+    <a href="/solutions/developers/" class="rounded-lg bg-blue-700 px-5 py-2.5 font-medium text-white transition hover:bg-blue-800">
+      Developers and APIs
+    </a>
+    <a href="/specs/" class="rounded-lg border border-gray-300 px-5 py-2.5 font-medium transition hover:border-blue-500 dark:border-gray-700 dark:hover:border-blue-400">
+      Specifications
+    </a>
+  </div>
+
+  <section aria-labelledby="at-a-glance">
+    <h2 id="at-a-glance" class="text-2xl font-semibold tracking-tight">At a glance</h2>
+    <p class="mt-2 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
+      Based on public documentation as of December 2026 and the SOTA 2027 research in{' '}
+      <a href={roadmap.sota.url} class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue}</a>.
+    </p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+      <table class="w-full border-collapse text-left text-sm">
+        <caption class="sr-only">Plurimath and mathema compared</caption>
+        <thead class="bg-gray-50 dark:bg-gray-900">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Dimension</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Plurimath</th>
+            <th scope="col" class="px-4 py-3 font-semibold">mathema</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Language</th>
+            <td class="px-4 py-3 align-top">Ruby, TypeScript, Rust, Python, browser/WASM, CLI</td>
+            <td class="px-4 py-3 align-top">Rust</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Formats</th>
+            <td class="px-4 py-3 align-top">MathML 3/4, OMML, LaTeX math, AsciiMath, UnicodeMath/PMA, HTML, UnitsML, OpenMath 2/3, Content MathML</td>
+            <td class="px-4 py-3 align-top">LaTeX, MathML (content), OMML, MTEF, UnicodeMath</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Rendering</th>
+            <td class="px-4 py-3 align-top">Converters write notation; the Ruby CLI's optional <code>plurimath render</code> uses the lasem backend for SVG, PNG, PDF, and PS</td>
+            <td class="px-4 py-3 align-top">SVG and PNG rendering built into the engine</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">WASM / browser</th>
+            <td class="px-4 py-3 align-top">Browser/WASM build of the TypeScript port at <code>/javascript/plurimath.js</code>; powers this site's demo</td>
+            <td class="px-4 py-3 align-top">WASM package (<code>@devexzh/mathema</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Diagnostics</th>
+            <td class="px-4 py-3 align-top">Parse and render errors; TypeScript stable error codes</td>
+            <td class="px-4 py-3 align-top">Documented diagnostics and fidelity matrix</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Units inside formulas</th>
+            <td class="px-4 py-3 align-top">UnitsML parsed inside formulas; SI Brochure and ISO number authorities</td>
+            <td class="px-4 py-3 align-top">Not in the published format list</td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3 align-top font-medium">Provenance</th>
+            <td class="px-4 py-3 align-top">Built for Metanorma; shared conformance fixtures in plurimath-testsuite; specification register</td>
+            <td class="px-4 py-3 align-top">Rust crate with documented fidelity matrix</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="overlap">
+    <h2 id="overlap" class="text-2xl font-semibold tracking-tight">Where they overlap</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <p>
+        Both use a shared AST rather than pairwise translators, and both convert between LaTeX,
+        MathML, OMML, and UnicodeMath. Both publish a Rust component and a WebAssembly build.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="differences">
+    <h2 id="differences" class="text-2xl font-semibold tracking-tight">Where Plurimath differs</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <ul>
+        <li><strong>Runtimes and languages:</strong> Plurimath ships Ruby, TypeScript, Rust, Python, browser/WASM, and a CLI against one model, instead of a single-language Rust engine.</li>
+        <li><strong>Notation breadth:</strong> AsciiMath, UnicodeMath/PMA, HTML, UnitsML, and OpenMath/Content MathML alongside LaTeX, MathML, and OMML.</li>
+        <li><strong>Standards-publishing conventions:</strong> publishing-authority number formats (<code>metanorma</code>, <code>iso-80000-1</code>, <code>iso-2533</code>, <code>itu</code>, <code>si-brochure</code>) and a shared conformance fixture corpus.</li>
+        <li><strong>Specification register:</strong> the math model, uncertainty model, format interfaces, evaluation, and notation specifications are published at <code>/docs/</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="mathema-stronger">
+    <h2 id="mathema-stronger" class="text-2xl font-semibold tracking-tight">Where mathema is stronger</h2>
+    <div class="prose prose-lg mt-4 max-w-3xl dark:prose-invert">
+      <ul>
+        <li><strong>Built-in rendering:</strong> SVG and PNG rendering are part of the engine, not an optional external backend.</li>
+        <li><strong>MTEF:</strong> mathema lists MTEF among its formats; Plurimath does not.</li>
+        <li><strong>Documented fidelity matrix and diagnostics:</strong> mathema publishes them with the engine.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources" class="text-2xl font-semibold tracking-tight">Sources</h2>
+    <ul class="mt-4 space-y-1 text-sm">
+      <li><a href={roadmap.sota.url} rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath/plurimath#{roadmap.sota.issue} — SOTA 2027 research (mathema coverage)</a></li>
+      <li><a href="/guide/notations/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Notations and formats</a></li>
+      <li><a href="/guide/cli/" class="text-blue-700 hover:underline dark:text-blue-400">Plurimath: Command line (render backend)</a></li>
+      <li><a href="https://github.com/plurimath/plurimath-testsuite" rel="noopener" class="text-blue-700 hover:underline dark:text-blue-400">plurimath-testsuite</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof" class="text-2xl font-semibold tracking-tight">Plurimath by the numbers</h2>
+    <ProofBand
+      stats={proofStats(stats)}
+      heading="Repository counts"
+      note="Derived from the function catalogue, symbol table, and blog collection checked into this site; reader and writer counts follow the guide's notation inventory."
+    />
+  </section>
+
+  <section aria-labelledby="try">
+    <h2 id="try" class="text-2xl font-semibold tracking-tight">Try Plurimath</h2>
+    <ul class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <li><a href="/guide/installation/" class="text-blue-700 hover:underline dark:text-blue-400">Installation for every runtime</a></li>
+      <li><a href="/guide/quickstart/" class="text-blue-700 hover:underline dark:text-blue-400">Quick start</a></li>
+      <li><a href="/demo/" class="text-blue-700 hover:underline dark:text-blue-400">Live demo</a></li>
+      <li><a href="/solutions/developers/" class="text-blue-700 hover:underline dark:text-blue-400">Developers and APIs</a></li>
+    </ul>
+  </section>
+
+  <CtaBand slot="footer" />
+</LandingLayout>
