@@ -192,7 +192,7 @@ const CORE_ROUTES = [
   },
   {
     path: '/blog/2024-08-25-compatibility-wrappers/',
-    markers: ['Enhanced Symbol Compatibility in Plurimath'],
+    markers: ['Compatibility wrappers for math symbols in Plurimath'],
   },
   {
     path: '/blog/2024-09-16-formula-number-formatting/',

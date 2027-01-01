@@ -64,7 +64,7 @@ symbols as they appear visually.
 | Direct input of `∫` (U+222B INTEGRAL) | `\int` |
 | Direct input of `∞` (U+221E INFINITY) | `\infty` |
 
-This direct symbol usage significantly reduces the cognitive load on users,
+This direct symbol usage reduces the cognitive load on users,
 especially those who are not professional mathematicians or frequent users of
 mathematical typesetting systems. It allows for a more intuitive and visual
 approach to inputting mathematical expressions, closely mimicking how one might
@@ -80,12 +80,12 @@ For example:
 - Fractions can be written using `/`: `a/b` is interpreted as a fraction.
 
 This approach combines the visual intuitiveness of handwritten mathematics with
-the precision and standardization offered by Unicode, creating a powerful and
+the precision and standardization offered by Unicode, creating a practical and
 user-friendly system for mathematical notation in digital environments.
 
 #### Name syntax string notation
 
-While UnicodeMath primarily leverages the extensive set of mathematical symbols
+While UnicodeMath primarily uses the extensive set of mathematical symbols
 available in Unicode, there are instances where a desired symbol or operator may
 not have a direct Unicode representation.
 
@@ -111,7 +111,7 @@ Here are some examples of name syntax string notation in UnicodeMath:
 - `\naryand` represents the n-ary logical AND (⋀)
 - `\naryor` represents the n-ary logical OR (⋁)
 
-In practice, this notation seamlessly integrates with direct Unicode input.
+In practice, this notation integrates with direct Unicode input.
 
 **UnicodeMath in name syntax string notation**
 
@@ -132,11 +132,11 @@ For instance:
 
 This notation system strikes a balance between the direct visual input of
 Unicode symbols and the expressive power of named commands, providing users with
-a flexible and comprehensive tool for mathematical expression.
+a flexible tool for mathematical expression.
 
 It's worth noting that while Plurimath supports both Unicode string input and
 name syntax string input for UnicodeMath, the output is always in Unicode
-representation. This ensures consistency and leverages the full visual
+representation. This ensures consistency and uses the full visual
 capabilities of UnicodeMath across different platforms and applications.
 
 ### Origins of UnicodeMath: Murray Sargent
@@ -147,11 +147,10 @@ figure in developing math support for Microsoft Office applications, Sargent
 recognized the need for a more intuitive, readable, and universally compatible
 mathematical notation system.
 
-His work on UnicodeMath has revolutionized how users can input mathematical
-expressions directly into programs like Microsoft Word, PowerPoint, and OneNote.
-This innovation has significantly enhanced the user experience for students,
-educators, and professionals working with mathematical content in digital
-environments.
+His work on UnicodeMath shaped how users can input mathematical expressions
+directly into programs like Microsoft Word, PowerPoint, and OneNote. This
+innovation has improved the experience for students, educators, and
+professionals working with mathematical content in digital environments.
 
 ### Implementations
 
@@ -177,9 +176,9 @@ This integration, spearheaded by Murray Sargent himself, allows users to input
 mathematical expressions using UnicodeMath directly into their documents.
 
 The Microsoft Equation Editor interprets UnicodeMath in real-time, converting it
-into properly formatted mathematical expressions. This feature significantly
-enhances the user experience for anyone working with mathematical content in
-Microsoft Office, from students and educators to researchers and professionals.
+into properly formatted mathematical expressions. This feature improves the
+experience for anyone working with mathematical content in Microsoft Office,
+from students and educators to researchers and professionals.
 
 For example, typing `a^2 + b^2 = c^2` in the Equation Editor would automatically
 format it as a properly typeset mathematical equation, with superscripts and
@@ -191,7 +190,7 @@ UnicodeMath offers compelling advantages over traditional mathematical notation
 systems:
 
 <dl>
-<dt>Enhanced readability</dt>
+<dt>Readability</dt>
 <dd>UnicodeMath is encoded in a format that closely resembles displayed mathematics, making it intuitive to read and understand.</dd>
 <dt>Reduced learning curve</dt>
 <dd>For users new to mathematical typesetting, UnicodeMath presents a gentler learning curve compared to systems like LaTeX.</dd>
@@ -241,7 +240,7 @@ lacks the visual appeal of actual mathematical symbols.
 | LaTeX | `\int_0^\infty e^{-x^2} dx = \sqrt{\pi}/2` | Precise but requires more specialized knowledge to interpret. |
 | AsciiMath | `int_0^oo e^(-x^2) dx = sqrt(pi)/2` | Readable but uses text approximations for special symbols. |
 
-## Leveraging UnicodeMath with Plurimath
+## Using UnicodeMath with Plurimath
 
 ### General
 
@@ -275,7 +274,7 @@ while potentially adjusting spacing for clarity.
 
 While Plurimath supports both Unicode string input and name syntax string input
 for UnicodeMath, the output will **always** be in Unicode representation to
-maintain consistency and leverage the full visual capabilities of UnicodeMath.
+maintain consistency and use the full visual capabilities of UnicodeMath.
 
 ### Visualizing the parse tree
 
@@ -327,9 +326,9 @@ formula.to_asciimath
 
 ## Conclusion
 
-The addition of UnicodeMath support to Plurimath represents a significant step
-forward in the realm of digital mathematical notation, and is a testament to
-Plurimath's commitment to UnicodeMath as a math expression language.
+Plurimath now supports UnicodeMath as both an input and an output notation
+alongside MathML, LaTeX, AsciiMath, and OMML, and is a testament to Plurimath's
+commitment to UnicodeMath as a math expression language.
 
 > **Note:** Plurimath is the third major implementation of UnicodeMath and the second open-source implementation.
 

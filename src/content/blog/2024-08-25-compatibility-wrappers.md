@@ -1,5 +1,5 @@
 ---
-title: Enhanced Symbol Compatibility in Plurimath
+title: Compatibility wrappers for math symbols in Plurimath
 description: Plurimath now offers math compatibility wrappers, allowing the complete superset of all symbols across all supported languages.
 date: '2024-08-25T16:00:00.000Z'
 categories:
@@ -43,8 +43,8 @@ that it cannot be represented or round-tripped to AsciiMath or any other math
 language.
 
 Previously, the lack of support for certain symbols in specific languages has
-not been a significant concern since users can simply switch to another language
-that supports that particular symbol. However, with developers increasingly
+not mattered much since users can simply switch to another language that
+supports that particular symbol. However, with developers increasingly
 using Plurimath as a bridge between different math languages, this limitation
 has become more apparent.
 
@@ -78,7 +78,7 @@ The introduction of compatibility wrappers offers following benefits:
 - **Retained semantics:** Preserves the intended meaning of mathematical
   expressions when they are converted between different formats.
 
-- **Enhanced readability:** Improves the readability and clarity of mathematical
+- **Clear output:** Improves the readability and clarity of mathematical
   expressions, especially in educational and research contexts where precise
   symbol representation is critical.
 
@@ -108,6 +108,11 @@ need any wrapping.
 Compatibility wrappers are automatically applied when a symbol is not supported
 in a particular language. This means that users do not need to manually specify
 which symbols should be wrapped in a compatibility wrapper.
+
+Because the wrapper is plain text in the target language, the wrapped symbol
+appears as that text when the output is rendered outside Plurimath. Plurimath
+recognizes the wrapper when it parses the output again and restores the original
+symbol, which is what makes the round trip below work.
 
 The examples below illustrate how compatibility wrappers work.
 
@@ -194,9 +199,9 @@ formula == formula_am
 
 ## Conclusion
 
-The introduction of compatibility wrappers in **Plurimath** enables the seamless
-conversion between all math representation languages regardless of their
-inherent limitations in handling certain math symbols.
+The introduction of compatibility wrappers in **Plurimath** enables conversion
+between all math representation languages regardless of their inherent
+limitations in handling certain math symbols.
 
 This gives users the confidence that their mathematical expressions will be
 accurately represented and interpreted across different formats, ensuring that
