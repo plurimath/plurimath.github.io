@@ -115,7 +115,7 @@ const CORE_ROUTES = [
   },
   {
     path: '/why-plurimath/',
-    markers: ['Why Plurimath', 'Where we are not yet SOTA'],
+    markers: ['Why Plurimath', 'Where we are not yet leading'],
   },
   {
     path: '/compare/',
