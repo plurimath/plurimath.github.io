@@ -23,14 +23,13 @@ schemaType: BlogPosting
 
 ## What is Plurimath?
 
-**Plurimath** is a comprehensive and efficient tool that enhances the way
-mathematical content is converted between different formats. It is designed to
-work with various markup languages such as **MathML**, **LaTeX**, **AsciiMath**, **OMML**,
-**UnicodeMath**, and **UnitsML** making it a versatile and adaptable tool.
+**Plurimath** is a Ruby library that converts mathematical content between
+different formats. It works with various markup languages such as **MathML**,
+**LaTeX**, **AsciiMath**, **OMML**, **UnicodeMath**, and **UnitsML**, making it
+a versatile and adaptable tool.
 
-One significant advantage is that users don't have to deal with the
-inconvenience of installing and managing multiple libraries for these different
-languages. **Plurimath** encompasses them all within a single solution.
+One advantage is that you don't have to install and manage a separate library
+for each of these languages. **Plurimath** covers them all in a single gem.
 
 This approach simplifies and improves the process of converting mathematical
 content between markup languages, making it easier and more reliable.
@@ -62,8 +61,8 @@ then run following command:
 bundle install
 ```
 
-Once it's incorporated, you can seamlessly convert mathematical expressions
-between various markup languages.
+Once it's installed, you can convert mathematical expressions between the
+markup languages.
 
 ### Understanding Plurimath
 
@@ -256,8 +255,7 @@ formula.to_asciimath # >> "sum_(i=1)^n i^3"
 **LaTeX** encompasses an extensive array of symbols and functions, catering to
 various mathematical expressions.
 
-We support a comprehensive list of these functions and symbols, which you can
-see at
+We support a wide range of these functions and symbols, which you can see at
 [Supported **LaTeX** Data](https://github.com/plurimath/plurimath/blob/main/Latex-Supported-Data.adoc).
 
 #### OMML to AsciiMath

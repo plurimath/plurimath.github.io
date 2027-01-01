@@ -38,10 +38,9 @@ like MathML, OMML, AsciiMath and UnicodeMath. That means that formulas generated
 by Plurimath in math representation languages have numbers that cannot be
 formatted correctly.
 
-We are excited to announce that number formatting is now supported in Plurimath
-formulas (`Plurimath::Formula`) for all math representation languages. This
-allows users to handle numbers more efficiently and effortlessly within math
-representation languages.
+Number formatting is now supported in Plurimath formulas
+(`Plurimath::Formula`) for all math representation languages. This allows you to
+format numbers in formulas written in any of the supported languages.
 
 The languages Plurimath supports include:
 
@@ -83,6 +82,11 @@ The following code applies number formatting to a LaTeX math formula.
 3. The `Formula.to_latex` method is called with the `formatter` option to
 format the formula.
 
+The same formatter can be passed to any `Formula.to_*` writer. The writers for
+MathML, OMML, LaTeX, AsciiMath and UnicodeMath all read the number formatting
+settings from the `formatter` option, so one formatter instance formats the same
+formula in every output language.
+
 We will look at how to create a number formatter and how to change the standard
 configuration in the following sections.
 
@@ -93,7 +97,7 @@ contains the configuration for formatting numbers, such as the number of digits
 in a group, the decimal separator, and the group separator.
 
 Plurimath offers a standard formatter class called
-`Plurimath::Formatter::Standard` that includes a comprehensive
+`Plurimath::Formatter::Standard` with a
 [standard configuration](#standard_configuration).
 
 **Creating a standard `Plurimath::Formatter::Standard` object**

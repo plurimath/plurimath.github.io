@@ -126,8 +126,8 @@ MathML to provide both visual and semantic representation of math.
 
 Unfortunately, the complexity and verbosity of Content MathML and OpenMath have
 limited their adoption — it is already difficult enough to encode expressions
-for visual presentation, requiring an additional content encoding increases
-the burden significantly.
+for visual presentation, and requiring an additional content encoding adds to
+the burden.
 
 Due to a similar history, other math representation languages have also been
 solely focused on visual representation, with little emphasis on semantic
@@ -183,7 +183,7 @@ The full list of intent operators can be found at the
 ### Introduction
 
 **UnicodeMath** is a plain text representation of mathematical notation that
-leverages Unicode characters to encode mathematical symbols and structures.
+uses Unicode characters to encode mathematical symbols and structures.
 Plurimath has supported UnicodeMath in all releases since April 2024.
 
 The creator of UnicodeMath,
@@ -385,5 +385,5 @@ Plurimath is one of the first math libraries that provide full support for
 intent encoding, including in the understanding of intent in both MathML and
 UnicodeMath.
 
-By leveraging the power of semantic math, Plurimath makes math more accessible
-and understandable for everyone.
+Encoding the meaning of a formula alongside its presentation lets software
+read and process the mathematical content, not just display it.
