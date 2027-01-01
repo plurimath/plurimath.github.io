@@ -1,5 +1,5 @@
 /**
- * The SOTA 2027 roadmap issues in plurimath/plurimath. Every roadmap item on
+ * The 2027 roadmap issues in plurimath/plurimath. Every roadmap item on
  * the site links to one of these so a reader can check the current state.
  * See plurimath/plurimath#844 for the umbrella research issue.
  */
@@ -67,11 +67,11 @@ export const roadmap = {
     summary:
       'Cold-start and throughput work across runtimes, no-panic guarantees, and public conformance dashboards.',
   },
-  sota: {
-    key: 'sota',
+  research: {
+    key: 'research',
     issue: 844,
     url: issueUrl(844),
-    title: 'SOTA 2027: industry research, USP and roadmap to lead math/units conversion',
+    title: '2027 roadmap: industry research, USP and tracks to lead math/units conversion',
     summary:
       'The industry research and positioning that the roadmap issues implement.',
   },
