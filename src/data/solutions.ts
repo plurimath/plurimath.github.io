@@ -68,7 +68,7 @@ export const solutionPages: SolutionPage[] = [
     description:
       'MathML output with intent attributes for assistive technology, plus the roadmap for MathCAT speech and braille and WCAG 2.2 AA conformance.',
     summary:
-      'Write MathML with intent attributes today; the MathCAT speech/braille bridge and WCAG path are planned in the SOTA roadmap.',
+      'Write MathML with intent attributes today; the MathCAT speech/braille bridge and WCAG path are planned in the 2027 roadmap.',
     keywords:
       'accessibility a11y MathML intent MathCAT speech braille WCAG assistive technology screen reader',
   },

@@ -102,8 +102,8 @@ const CORE_PAGES: SearchEntry[] = [
     url: '/why-plurimath/',
     kind: 'Page',
     description:
-      'What sets Plurimath apart: one model across runtimes, notation breadth, standards provenance, units inside math, and the roadmap to SOTA.',
-    keywords: 'why plurimath usp positioning roadmap sota compare',
+      'What sets Plurimath apart: one model across runtimes, notation breadth, standards provenance, units inside math, and the 2027 roadmap.',
+    keywords: 'why plurimath usp positioning roadmap 2027 compare',
   },
   {
     title: solutionsHub.title,
